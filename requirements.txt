@@ -19,3 +19,5 @@ kaggle==2.2.5
 six==1.17.0
 soundfile==0.14.0
 ImageHash==5.0.3
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
