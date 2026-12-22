@@ -1,0 +1,113 @@
+{
+  "generated_at_utc": "2026-12-22T10:03:11.708321+00:00",
+  "project_root": "D:\\ooty hacks",
+  "system": {
+    "os": {
+      "system": "Windows",
+      "release": "11",
+      "version": "10.0.26300",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "architecture": "AMD64"
+    },
+    "cpu": {
+      "model": "13th Gen Intel(R) Core(TM) i5-13420H",
+      "physical_cores": 8,
+      "logical_cores": 12
+    },
+    "memory": {
+      "total_gb": 15.64,
+      "available_gb": 3.51,
+      "used_percent": 77.6
+    },
+    "gpu": {
+      "available": true,
+      "gpus": [
+        {
+          "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+          "memory_total_mib": 6141,
+          "driver_version": "610.91"
+        }
+      ],
+      "cuda_driver_version": "13.3"
+    },
+    "storage": {
+      "workspace_drive_free_gb": 226.73,
+      "workspace_drive_total_gb": 234.37,
+      "partitions": [
+        {
+          "device": "C:\\",
+          "mountpoint": "C:\\",
+          "fstype": "NTFS",
+          "total_gb": 241.53,
+          "free_gb": 44.62,
+          "used_percent": 81.5
+        },
+        {
+          "device": "D:\\",
+          "mountpoint": "D:\\",
+          "fstype": "NTFS",
+          "total_gb": 234.37,
+          "free_gb": 226.73,
+          "used_percent": 3.3
+        }
+      ]
+    },
+    "toolchain": {
+      "python_version": "3.12.10",
+      "python_executable": "D:\\ooty hacks\\.venv\\Scripts\\python.exe",
+      "pip_version": "pip 26.3.1 from D:\\ooty hacks\\.venv\\Lib\\site-packages\\pip (python 3.12)",
+      "git_version": "git version 2.52.0.windows.1",
+      "node_version": "v24.12.0",
+      "npm_version": "11.6.2"
+    }
+  },
+  "virtual_environment": {
+    "venv_dir_exists": true,
+    "venv_python_exists": true,
+    "running_inside_any_venv": true,
+    "running_inside_project_venv": true,
+    "sys_prefix": "D:\\ooty hacks\\.venv",
+    "expected_venv_prefix": "D:\\ooty hacks\\.venv"
+  },
+  "dependencies": {
+    "required_count": 14,
+    "installed_count": 14,
+    "installed": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.10.0",
+      "matplotlib": "3.11.2",
+      "seaborn": "0.13.2",
+      "pyyaml": "6.0.5",
+      "python-dotenv": "1.2.4",
+      "tqdm": "4.70.2",
+      "requests": "2.34.2",
+      "psutil": "7.2.2",
+      "pillow": "13.0.0",
+      "pytest": "9.2.0",
+      "pypdf": "7.4.2"
+    },
+    "missing": [],
+    "all_installed": true
+  },
+  "directories": {
+    "expected_count": 47,
+    "present_count": 47,
+    "missing": [],
+    "all_present": true
+  },
+  "configurations": {
+    "checked_files": [
+      "configs/config.yaml",
+      "configs/species.yaml",
+      "configs/datasets.yaml",
+      "configs/training.yaml"
+    ],
+    "valid": true,
+    "error": null,
+    "random_seed": 42,
+    "species_count": 14
+  },
+  "overall_status": "PASS"
+}

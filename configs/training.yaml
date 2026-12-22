@@ -1,0 +1,57 @@
+# ECHOES Training and Evaluation Configuration (Phase 1 Baseline Spec)
+# No deep learning frameworks are installed or run during Phase 1.
+
+reproducibility:
+  random_seed: 42
+  deterministic: true
+
+hardware:
+  device: "auto" # Resolved at runtime to CUDA GPU (RTX 4050 6GB) or CPU
+  max_vram_gb: 6.0
+  recommended_strategy: "hybrid_local_gpu_and_cloud"
+  gradient_accumulation_steps: 2
+  mixed_precision_fp16: true
+
+training_defaults:
+  batch_size: 16
+  eval_batch_size: 32
+  num_epochs: 30
+  early_stopping_patience: 5
+  learning_rate: 0.0003
+  weight_decay: 0.01
+  optimizer: "adamw"
+  scheduler: "cosine"
+
+modalities:
+  audio:
+    sample_rate_hz: 32000
+    clip_duration_sec: 5.0
+    representation: "log_mel_spectrogram"
+    n_mels: 128
+  vision:
+    image_size: [224, 224]
+    channels: 3
+  fusion:
+    strategy: "late_and_representation_fusion"
+    uncertainty_calibration: "temperature_scaling"
+
+open_set_and_clustering:
+  unknown_detection_methods:
+    - "energy_score"
+    - "msp_threshold"
+    - "embedding_mahalanobis_or_cosine_distance"
+  clustering_methods:
+    - "hdbscan_or_agglomerative"
+  require_human_review_for_unfamiliar_clusters: true
+
+evaluation:
+  metrics:
+    - "macro_f1"
+    - "top1_accuracy"
+    - "auroc_open_set"
+    - "fpr_at_95_tpr"
+    - "expected_calibration_error"
+    - "cluster_purity_and_silhouette"
+  checkpoints_dir: "models/checkpoints"
+  trained_models_dir: "models/trained"
+  pretrained_dir: "models/pretrained"

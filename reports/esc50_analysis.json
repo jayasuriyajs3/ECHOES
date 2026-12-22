@@ -1,0 +1,27 @@
+{
+  "source_url": "https://github.com/karolpiczak/ESC-50",
+  "total_metadata_rows": 2000,
+  "validated_audio_count": 2000,
+  "invalid_audio_count": 0,
+  "unique_categories": 50,
+  "group_distribution": {
+    "OTHER": 800,
+    "ANTHROPOGENIC": 440,
+    "NON_TARGET_BIOLOGICAL": 320,
+    "NATURAL_ENVIRONMENTAL": 280,
+    "BIRD_RELATED": 160
+  },
+  "clean_non_bird_augmentation_eligible": 720,
+  "bird_related_excluded_count": 160,
+  "non_target_biological_count": 320,
+  "total_duration_hours": 2.7778,
+  "total_storage_mb": 841.22,
+  "sha256_duplicates": 0,
+  "folds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ]
+}

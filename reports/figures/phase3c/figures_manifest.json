@@ -1,0 +1,15 @@
+{
+  "generated_figures": [
+    "01_species_observation_distribution.png",
+    "02_state_wise_species_distribution.png",
+    "03_monthly_observation_heatmap.png",
+    "04_western_ghats_nilgiris_coverage.png",
+    "05_known_vs_unfamiliar_reference_availability.png",
+    "07_soundscape_coverage_before_after.png",
+    "08_aggregated_observation_density_map.png"
+  ],
+  "skipped_figures": {
+    "06_elevation_distribution.png": "Insufficient GBIF elevation metadata (0 records across 0 species with >=10 samples); omitted rather than interpolating missing elevation."
+  },
+  "output_dir": "D:\\ooty hacks\\reports\\figures\\phase3c"
+}

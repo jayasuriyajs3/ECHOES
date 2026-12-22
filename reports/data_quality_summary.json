@@ -1,0 +1,71 @@
+{
+  "generated_at": "2026-12-22T09:58:02.772875+00:00",
+  "thresholds": {
+    "audio": {
+      "empty_rms_max": 0.0001,
+      "silence_frame_rms_max": 0.002,
+      "high_silence_pct": 50.0,
+      "clipping_abs_min": 0.99,
+      "clipping_pct_flag": 0.1,
+      "short_duration_sec": 5.0,
+      "very_short_duration_sec": 2.0
+    },
+    "image": {
+      "low_res_min_dim_px": 256,
+      "low_light_mean_luminance": 45.0,
+      "overexposed_mean_luminance": 225.0,
+      "low_contrast_std": 20.0,
+      "blurry_laplacian_var": 100.0,
+      "extreme_blur_laplacian_var": 30.0,
+      "laplacian_eval_max_dim": 512
+    }
+  },
+  "audio": {
+    "total_assessed": 3869,
+    "decode_ok": 3869,
+    "corrupted_count": 0,
+    "empty_or_near_silent_count": 1,
+    "total_duration_hours": 30.774,
+    "mean_silence_pct": 14.63,
+    "quality_flag_counts": {
+      "CLIPPING_DETECTED": 226,
+      "HIGH_SILENCE_GT_50PCT": 560,
+      "IS_EMPTY_OR_NEAR_SILENT": 1,
+      "MISSING_COORDINATES": 2031,
+      "SECONDARY_UNFAMILIAR_QUARANTINE": 5,
+      "SHORT_DURATION_LT_5S": 67,
+      "VERY_SHORT_LT_2S": 7
+    }
+  },
+  "image": {
+    "total_assessed": 2000,
+    "decode_ok": 2000,
+    "corrupted_count": 0,
+    "mean_blur_laplacian_var": 1315.72,
+    "median_blur_laplacian_var": 705.22,
+    "quality_flag_counts": {
+      "BLURRY_LAPLACIAN_LT_100": 102,
+      "CAMERA_BUCKET_EMPTY_FRAME": 60,
+      "CAMERA_BUCKET_LOW_LIGHT_OR_IR": 60,
+      "CAMERA_BUCKET_PARTIAL_OR_DIFFICULT": 60,
+      "COORDINATES_OBSCURED": 54,
+      "EXTREME_BLUR_LT_30": 15,
+      "LOW_CONTRAST_STD_LT_20": 62,
+      "LOW_LIGHT_LT_45": 56,
+      "LOW_RESOLUTION_LT_256PX": 4,
+      "MISSING_COORDINATES": 300,
+      "OVEREXPOSED_GT_225": 18
+    }
+  },
+  "duplicates_and_conflicts": {
+    "duplicate_pairs_detected": 19,
+    "duplicate_match_type_counts": {
+      "IMAGE_PHASH_NEAR_DUPLICATE": 11,
+      "AUDIO_FINGERPRINT_NEAR_DUPLICATE": 7,
+      "SOURCE_ID_DUPLICATE": 1
+    },
+    "label_conflicts_total_rows": 6,
+    "primary_label_conflicts": 2,
+    "quarantined_secondary_unfamiliar": 5
+  }
+}

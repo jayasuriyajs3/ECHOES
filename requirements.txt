@@ -1,0 +1,21 @@
+# ECHOES Core Dependencies (Python 3.12.10, Phase 1–3A)
+# Full reproducible transitive snapshot is stored in requirements-lock.txt
+
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.10.0
+matplotlib==3.11.2
+seaborn==0.13.2
+pyyaml==6.0.5
+python-dotenv==1.2.4
+tqdm==4.70.2
+requests==2.34.2
+psutil==7.2.2
+pillow==13.0.0
+pytest==9.2.0
+pypdf==7.4.2
+kaggle==2.2.5
+six==1.17.0
+soundfile==0.14.0
+ImageHash==5.0.3

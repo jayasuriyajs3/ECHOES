@@ -1,0 +1,124 @@
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Python caches & artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Datasets (raw, interim, processed, synthetic, adaption, splits)
+datasets/raw/**
+datasets/interim/**
+datasets/processed/**
+datasets/synthetic/**
+datasets/adaption/**
+datasets/splits/**
+!datasets/**/.gitkeep
+
+# Trained models, pretrained weights & checkpoints
+models/pretrained/**
+models/trained/**
+models/checkpoints/**
+!models/**/.gitkeep
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.ckpt
+*.h5
+*.tflite
+*.joblib
+*.pkl
+
+# Logs, experiments & large artifacts
+logs/
+*.log
+experiments/runs/
+experiments/artifacts/
+ghost_population/outputs/**
+!ghost_population/outputs/.gitkeep
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Frontend / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# API credentials
+kaggle.json
+credentials.json
+secrets.json
+token.json
+.kaggle/
+
+# Downloaded and generated dataset metadata
+datasets/metadata/*.csv
+datasets/metadata/*.json
+datasets/metadata/*.parquet
+
+# Large archives
+*.zip
+*.tar
+*.tar.gz
+*.gz
+*.7z
+*.rar
+*.part
+
+# Generated numerical arrays
+*.npy
+*.npz
+
+# ML training caches and logs
+.cache/
+wandb/
+runs/
+lightning_logs/
+tensorboard/
+
+# Generated detailed reports
+reports/audio_quality_assessment.csv
+reports/image_quality_assessment.csv
+reports/duplicate_analysis.csv
+reports/label_conflicts.csv
+reports/*predictions.csv
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+
+# Additional OS files
+desktop.ini
+
+# Dataset metadata caches
+datasets/metadata/cache/

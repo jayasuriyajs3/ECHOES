@@ -1,0 +1,133 @@
+{
+  "generated_at": "2026-12-22T09:44:53.959603+00:00",
+  "inputs": {
+    "raw_csv": "D:\\ooty hacks\\datasets\\raw\\ecological\\gbif\\gbif_occurrences_raw.csv",
+    "image_manifest_csv": "D:\\ooty hacks\\datasets\\metadata\\image_download_manifest.csv",
+    "indexed_inat_observation_ids": 1700
+  },
+  "outputs": {
+    "cleaned_csv": "D:\\ooty hacks\\datasets\\processed\\ecological\\gbif_cleaned.csv",
+    "excluded_csv": "D:\\ooty hacks\\datasets\\processed\\ecological\\gbif_excluded.csv"
+  },
+  "total_raw_records": 17736,
+  "valid_records": 16622,
+  "excluded_records": 1114,
+  "retention_rate": 0.9372,
+  "exclusion_reason_counts": {
+    "duplicate_underlying_observation": 761,
+    "excessive_coordinate_uncertainty": 24,
+    "inaturalist_image_overlap": 325,
+    "missing_coordinates": 4
+  },
+  "soft_flag_counts_all_records": {
+    "missing_coordinate_uncertainty": 13236,
+    "missing_elevation": 17736,
+    "missing_habitat": 17658
+  },
+  "missing_fields_raw": {
+    "latitude": 4,
+    "longitude": 4,
+    "observation_date": 0,
+    "month": 0,
+    "year": 0,
+    "elevation": 17736,
+    "habitat": 17658,
+    "coordinate_uncertainty": 13236
+  },
+  "missing_fields_cleaned": {
+    "latitude": 0,
+    "longitude": 0,
+    "observation_date": 0,
+    "month": 0,
+    "year": 0,
+    "elevation": 16622,
+    "habitat": 16549,
+    "coordinate_uncertainty": 12694
+  },
+  "per_species": {
+    "ashpri1": {
+      "raw_records": 1338,
+      "valid_records": 1265,
+      "excluded_records": 73,
+      "inaturalist_overlap_excluded": 9
+    },
+    "asikoe2": {
+      "raw_records": 1334,
+      "valid_records": 1247,
+      "excluded_records": 87,
+      "inaturalist_overlap_excluded": 39
+    },
+    "bladro1": {
+      "raw_records": 1353,
+      "valid_records": 1278,
+      "excluded_records": 75,
+      "inaturalist_overlap_excluded": 18
+    },
+    "blhori1": {
+      "raw_records": 1403,
+      "valid_records": 1294,
+      "excluded_records": 109,
+      "inaturalist_overlap_excluded": 40
+    },
+    "comior1": {
+      "raw_records": 1252,
+      "valid_records": 1157,
+      "excluded_records": 95,
+      "inaturalist_overlap_excluded": 32
+    },
+    "grejun2": {
+      "raw_records": 1007,
+      "valid_records": 947,
+      "excluded_records": 60,
+      "inaturalist_overlap_excluded": 5
+    },
+    "gybpri1": {
+      "raw_records": 1337,
+      "valid_records": 1226,
+      "excluded_records": 111,
+      "inaturalist_overlap_excluded": 32
+    },
+    "houcro1": {
+      "raw_records": 1403,
+      "valid_records": 1333,
+      "excluded_records": 70,
+      "inaturalist_overlap_excluded": 17
+    },
+    "mawthr1": {
+      "raw_records": 1032,
+      "valid_records": 981,
+      "excluded_records": 51,
+      "inaturalist_overlap_excluded": 11
+    },
+    "putbab1": {
+      "raw_records": 1232,
+      "valid_records": 1140,
+      "excluded_records": 92,
+      "inaturalist_overlap_excluded": 28
+    },
+    "ruftre2": {
+      "raw_records": 1354,
+      "valid_records": 1282,
+      "excluded_records": 72,
+      "inaturalist_overlap_excluded": 42
+    },
+    "tibfly3": {
+      "raw_records": 1265,
+      "valid_records": 1163,
+      "excluded_records": 102,
+      "inaturalist_overlap_excluded": 32
+    },
+    "whcbar1": {
+      "raw_records": 1044,
+      "valid_records": 990,
+      "excluded_records": 54,
+      "inaturalist_overlap_excluded": 9
+    },
+    "whtkin2": {
+      "raw_records": 1382,
+      "valid_records": 1319,
+      "excluded_records": 63,
+      "inaturalist_overlap_excluded": 11
+    }
+  }
+}

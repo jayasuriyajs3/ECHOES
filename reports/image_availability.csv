@@ -1,0 +1,40 @@
+primary_label,query_scientific_name,query_common_name,matched,match_type,inat_taxon_id,inat_scientific_name,inat_common_name,inat_rank,inat_global_observations,total_observations,research_grade_observations,research_grade_with_photos,eligible_licensed_photo_obs,india_eligible_photo_obs,western_ghats_eligible_photo_obs,downloaded_validated_images,api_status
+rewbul,Pycnonotus jocosus,Red-whiskered Bulbul,True,exact_scientific,14591,Pycnonotus jocosus,Red-whiskered Bulbul,species,29374,29378,27212,26852,18950,5199,3843,0,VERIFIED
+revbul,Pycnonotus cafer,Red-vented Bulbul,True,exact_scientific,14593,Pycnonotus cafer,Red-vented Bulbul,species,23562,23564,21216,21015,15693,9277,4885,0,VERIFIED
+whcbar1,Psilopogon viridis,White-cheeked Barbet,True,exact_scientific,367536,Psilopogon viridis,White-cheeked Barbet,species,3132,3132,2787,2595,1886,1879,1868,0,VERIFIED
+copbar1,Psilopogon haemacephalus,Coppersmith Barbet,True,exact_scientific,367521,Psilopogon haemacephalus,Coppersmith Barbet,species,11166,11168,9999,9665,6606,2926,1883,0,VERIFIED
+mawthr1,Myophonus horsfieldii,Malabar Whistling-Thrush,True,exact_scientific,59848,Myophonus horsfieldii,Malabar Whistling-Thrush,species,699,699,599,569,399,399,386,0,VERIFIED
+asikoe2,Eudynamys scolopaceus,Asian Koel,True,exact_scientific,204510,Eudynamys scolopaceus,Asian Koel,species,17216,17221,14566,13183,9184,3554,2124,0,VERIFIED
+grecou1,Centropus sinensis,Greater Coucal,True,exact_scientific,1677,Centropus sinensis,Greater Coucal,species,11679,11683,9907,9713,6842,3344,2002,0,VERIFIED
+commyn,Acridotheres tristis,Common Myna,True,exact_scientific,204454,Acridotheres tristis,Common Myna,species,76129,76137,69684,69156,51900,8802,4021,0,VERIFIED
+whtkin2,Halcyon smyrnensis,White-throated Kingfisher,True,exact_scientific,204519,Halcyon smyrnensis,White-throated Kingfisher,species,29261,29264,27173,26923,18850,8612,4754,0,VERIFIED
+magrob,Copsychus saularis,Oriental Magpie-Robin,True,exact_scientific,204491,Copsychus saularis,Oriental Magpie-Robin,species,46190,46201,42851,42129,30449,6453,3524,0,VERIFIED
+nilfly2,Eumyias albicaudatus,Nilgiri Flycatcher,True,exact_scientific,72846,Eumyias albicaudatus,Nilgiri Flycatcher,species,385,385,329,327,220,220,220,0,VERIFIED
+crfbar1,Psilopogon malabaricus,Malabar Barbet,True,exact_scientific,367519,Psilopogon malabaricus,Malabar Barbet,species,344,344,296,291,212,211,211,0,VERIFIED
+yebbul3,Iole indica,Yellow-browed Bulbul,True,synonym_or_matched_term,495192,Acritillas indica,Yellow-browed Bulbul,species,1546,1546,1347,1333,978,730,721,0,VERIFIED
+nillau1,Montecincla cachinnans,Nilgiri Laughingthrush,True,exact_scientific,602390,Montecincla cachinnans,Nilgiri Laughingthrush,species,101,101,92,90,51,51,51,0,VERIFIED
+comtai1,Orthotomus sutorius,Common Tailorbird,True,exact_scientific,15347,Orthotomus sutorius,Common Tailorbird,species,14621,14622,12113,11321,7767,2505,1348,0,VERIFIED
+grewar3,Phylloscopus trochiloides,Greenish Warbler,True,exact_scientific,117054,Phylloscopus trochiloides,Greenish Warbler,species,5195,5197,3501,2616,2143,406,222,0,VERIFIED
+putbab1,Pellorneum ruficeps,Puff-throated Babbler,True,exact_scientific,15093,Pellorneum ruficeps,Puff-throated Babbler,species,2172,2172,1906,1831,1305,694,410,0,VERIFIED
+rorpar,Psittacula krameri,Rose-ringed Parakeet,True,exact_scientific,18911,Psittacula krameri,Rose-ringed Parakeet,species,51312,51315,44229,42729,31527,6670,2986,0,VERIFIED
+grtdro1,Dicrurus paradiseus,Greater Racket-tailed Drongo,True,exact_scientific,204502,Dicrurus paradiseus,Greater Racket-tailed Drongo,species,9388,9391,8526,8345,5684,1545,1156,0,VERIFIED
+comior1,Aegithina tiphia,Common Iora,True,exact_scientific,7938,Aegithina tiphia,Common Iora,species,8310,8312,7193,7020,4801,1726,1145,0,VERIFIED
+bkwsti,Himantopus himantopus,Black-winged Stilt,True,exact_scientific,4835,Himantopus himantopus,Black-winged Stilt,species,67883,67886,63670,63504,47689,4462,2423,0,VERIFIED
+blhori1,Oriolus xanthornus,Black-hooded Oriole,True,exact_scientific,7875,Oriolus xanthornus,Black-hooded Oriole,species,4533,4533,3970,3919,2671,1604,772,0,VERIFIED
+blakit1,Milvus migrans,Black Kite,True,exact_scientific,5268,Milvus migrans,Black Kite,species,135363,135368,123448,123246,99568,7491,4114,0,VERIFIED
+labcro1,Corvus macrorhynchos,Large-billed Crow,True,exact_scientific,8026,Corvus macrorhynchos,Large-billed Crow,species,31086,31088,23705,23482,16963,2908,1646,0,VERIFIED
+ruftre2,Dendrocitta vagabunda,Rufous Treepie,True,exact_scientific,8305,Dendrocitta vagabunda,Rufous Treepie,species,6480,6481,5691,5519,3900,3558,1414,0,VERIFIED
+houcro1,Corvus splendens,House Crow,True,exact_scientific,8031,Corvus splendens,House Crow,species,23352,23364,20604,20419,15168,6779,3550,0,VERIFIED
+grnwar1,Phylloscopus nitidus,Green Warbler,True,exact_scientific,144925,Phylloscopus nitidus,Green Warbler,species,1048,1048,559,509,397,155,123,0,VERIFIED
+bladro1,Dicrurus macrocercus,Black Drongo,True,exact_scientific,8277,Dicrurus macrocercus,Black Drongo,species,26510,26514,22219,22094,15873,7013,3926,0,VERIFIED
+insbab1,Pomatorhinus horsfieldii,Indian Scimitar-Babbler,True,exact_scientific,15270,Pomatorhinus horsfieldii,Indian Scimitar-Babbler,species,313,313,269,243,153,153,140,0,VERIFIED
+ashpri1,Prinia socialis,Ashy Prinia,True,exact_scientific,7711,Prinia socialis,Ashy Prinia,species,6812,6813,5545,5340,3948,3772,2676,0,VERIFIED
+rewlap1,Vanellus indicus,Red-wattled Lapwing,True,exact_scientific,4871,Vanellus indicus,Red-wattled Lapwing,species,19067,19069,17486,17250,12519,7338,3752,0,VERIFIED
+blnmon1,Hypothymis azurea,Black-naped Monarch,True,exact_scientific,204523,Hypothymis azurea,Black-naped Monarch,species,6475,6477,5747,5556,3812,885,488,0,VERIFIED
+brnhao1,Ninox scutulata,Brown Boobook,True,exact_scientific,204550,Ninox scutulata,Brown Boobook,species,1625,1625,1474,1305,906,321,145,0,VERIFIED
+crseag1,Spilornis cheela,Crested Serpent-Eagle,True,exact_scientific,5158,Spilornis cheela,Crested Serpent-Eagle,species,17174,17177,15740,15541,10907,2361,995,0,VERIFIED
+tibfly3,Cyornis tickelliae,Tickell's Blue Flycatcher,True,exact_scientific,979677,Cyornis tickelliae,Tickell's Blue Flycatcher,species,3679,3681,3169,3126,2175,1953,1571,0,VERIFIED
+gybpri1,Prinia hodgsonii,Gray-breasted Prinia,True,exact_scientific,7724,Prinia hodgsonii,Gray-breasted Prinia,species,2452,2453,1861,1821,1293,983,564,0,VERIFIED
+whbwat1,Amaurornis phoenicurus,White-breasted Waterhen,True,exact_scientific,199,Amaurornis phoenicurus,White-breasted Waterhen,species,22488,22488,20738,20421,14727,3209,1642,0,VERIFIED
+stbkin1,Pelargopsis capensis,Stork-billed Kingfisher,True,exact_scientific,2366,Pelargopsis capensis,Stork-billed Kingfisher,species,5435,5437,5037,4955,3468,833,478,0,VERIFIED
+grejun2,Gallus sonneratii,Gray Junglefowl,True,exact_scientific,880,Gallus sonneratii,Grey Junglefowl,species,928,928,791,761,550,550,474,0,VERIFIED

@@ -1,0 +1,67 @@
+# ECHOES Dataset Directories and Source Placeholders
+# No datasets are downloaded or fabricated during Phase 1.
+
+directories:
+  root: "datasets"
+  raw:
+    audio: "datasets/raw/audio"
+    images: "datasets/raw/images"
+    noise: "datasets/raw/noise"
+    soundscapes: "datasets/raw/soundscapes"
+    ecological: "datasets/raw/ecological"
+  interim: "datasets/interim"
+  processed: "datasets/processed"
+  synthetic: "datasets/synthetic"
+  adaption:
+    input: "datasets/adaption/input"
+    output: "datasets/adaption/output"
+  splits: "datasets/splits"
+  metadata: "datasets/metadata"
+
+splits:
+  random_seed: 42
+  strategy: "stratified_grouped" # Prevent recording/site leakage across train/val/test
+  ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  keep_test_untouched_for_adaption_comparison: true
+
+sources:
+  audio:
+    # Example candidate sources to verify in Phase 2 (none acquired yet)
+    candidates:
+      - name: "Xeno-canto"
+        type: "bird_vocalizations"
+        status: "unverified"
+        acquired: false
+      - name: "iNaturalist / GBIF Audio"
+        type: "bird_vocalizations"
+        status: "unverified"
+        acquired: false
+  images:
+    candidates:
+      - name: "iNaturalist / GBIF Observations"
+        type: "bird_imagery"
+        status: "unverified"
+        acquired: false
+  soundscapes_and_noise:
+    candidates:
+      - name: "ESC-50 / Environmental Noise Benchmarks"
+        type: "background_noise"
+        status: "unverified"
+        acquired: false
+      - name: "Western Ghats Passive Acoustic Soundscapes"
+        type: "soundscapes"
+        status: "unverified"
+        acquired: false
+  ecological_metadata:
+    candidates:
+      - name: "GBIF Occurrence & Elevation/Habitat Metadata"
+        type: "ecological_context"
+        status: "unverified"
+        acquired: false
+      - name: "eBird / Regional Checklists (Nilgiris & Western Ghats)"
+        type: "phenology_and_range"
+        status: "unverified"
+        acquired: false

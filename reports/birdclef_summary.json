@@ -1,0 +1,124 @@
+{
+  "dataset": "BirdCLEF 2024 train_metadata",
+  "source_file": "D:\\ooty hacks\\datasets\\metadata\\train_metadata.csv",
+  "total_recordings": 24459,
+  "unique_primary_species": 182,
+  "secondary_labels_not_in_primary": [
+    "asfblu1",
+    "bltmun1",
+    "indwhe1",
+    "lotshr1",
+    "magrob",
+    "orhthr1"
+  ],
+  "unique_authors_total": 1937,
+  "recordings_with_secondary_labels": 1892,
+  "geographical_distribution": {
+    "recordings_with_coords": 24081,
+    "recordings_missing_coords": 378,
+    "india_bbox_recordings": 4798,
+    "western_ghats_bbox_recordings": 2522,
+    "nilgiris_bbox_recordings": 185,
+    "bounds_used": {
+      "india": {
+        "lat_min": 6.5,
+        "lat_max": 37.5,
+        "lon_min": 68.0,
+        "lon_max": 97.5
+      },
+      "western_ghats": {
+        "lat_min": 8.0,
+        "lat_max": 21.5,
+        "lon_min": 72.5,
+        "lon_max": 78.5
+      },
+      "nilgiris": {
+        "lat_min": 11.0,
+        "lat_max": 11.8,
+        "lon_min": 76.2,
+        "lon_max": 77.2
+      }
+    }
+  },
+  "rating_distribution": {
+    "0.0": 603,
+    "0.5": 41,
+    "1.0": 250,
+    "1.5": 233,
+    "2.0": 797,
+    "2.5": 1029,
+    "3.0": 3177,
+    "3.5": 2480,
+    "4.0": 7169,
+    "4.5": 2131,
+    "5.0": 6549
+  },
+  "license_distribution": {
+    "Creative Commons Attribution-NonCommercial-ShareAlike 4.0": 22344,
+    "Creative Commons Attribution-NonCommercial-ShareAlike 3.0": 1886,
+    "Creative Commons Attribution-ShareAlike 4.0": 198,
+    "Creative Commons Attribution-ShareAlike 3.0": 31
+  },
+  "missing_values": {
+    "primary_label": 0,
+    "secondary_labels": 0,
+    "type": 0,
+    "latitude": 378,
+    "longitude": 378,
+    "scientific_name": 0,
+    "common_name": 0,
+    "author": 0,
+    "license": 0,
+    "rating": 0,
+    "url": 0,
+    "filename": 0
+  },
+  "missing_percentages": {
+    "primary_label": 0.0,
+    "secondary_labels": 0.0,
+    "type": 0.0,
+    "latitude": 1.5454,
+    "longitude": 1.5454,
+    "scientific_name": 0.0,
+    "common_name": 0.0,
+    "author": 0.0,
+    "license": 0.0,
+    "rating": 0.0,
+    "url": 0.0,
+    "filename": 0.0
+  },
+  "duplicates": {
+    "exact_duplicate_rows": 0,
+    "duplicate_filenames": 0,
+    "duplicate_filename_examples": [],
+    "duplicate_urls": 1
+  },
+  "class_imbalance": {
+    "min_primary_recordings": 5,
+    "max_primary_recordings": 500,
+    "mean_primary_recordings": 134.39,
+    "median_primary_recordings": 60.5,
+    "imbalance_ratio_max_to_min": 100.0,
+    "gini_coefficient": 0.5728,
+    "species_ge_100_primary": 74,
+    "species_ge_50_primary": 101,
+    "species_lt_20_primary": 26
+  },
+  "taxonomy": {
+    "loaded": true,
+    "total_rows": 16753,
+    "missing_values": {
+      "TAXON_ORDER": 0,
+      "CATEGORY": 0,
+      "SPECIES_CODE": 0,
+      "PRIMARY_COM_NAME": 0,
+      "SCI_NAME": 0,
+      "ORDER1": 2,
+      "FAMILY": 13,
+      "SPECIES_GROUP": 16537,
+      "REPORT_AS": 12877
+    },
+    "duplicate_species_codes": 0
+  },
+  "species_missing_from_ebird_taxonomy": []
+}

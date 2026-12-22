@@ -1,0 +1,770 @@
+generated_by: scripts/select_species.py
+selection_summary:
+  selected_known:
+  - blhori1
+  - ruftre2
+  - houcro1
+  - bladro1
+  - gybpri1
+  - tibfly3
+  - asikoe2
+  - comior1
+  - putbab1
+  - whtkin2
+  selected_unfamiliar:
+  - mawthr1
+  - ashpri1
+  - whcbar1
+  - grejun2
+  similar_unfamiliar:
+  - mawthr1
+  - ashpri1
+  distinct_unfamiliar:
+  - whcbar1
+  - grejun2
+  known_count: 10
+  unfamiliar_count: 4
+  reserve_count: 19
+  unverified_count: 0
+candidates:
+- primary_label: blhori1
+  common_name: Black-hooded Oriole
+  scientific_name: Oriolus xanthornus
+  ebird_order: Passeriformes
+  ebird_family: Oriolidae (Old World Orioles)
+  inat_taxon_id: 7875
+  role: KNOWN
+  verified_audio_primary: 141
+  verified_audio_secondary_only: 16
+  verified_audio_authors: 64
+  verified_audio_wg_bbox: 50
+  verified_inat_eligible_photos: 2671
+  verified_inat_india_photos: 1604
+  verified_inat_wg_photos: 772
+  downloaded_validated_images: 0
+  composite_score: 98.66
+  selection_status: SELECTED_KNOWN
+  selection_reason: 'Selected KNOWN: 141 primary audio (64 authors, 50 WG), 2,671
+    eligible photos (772 WG), score=98.66.'
+- primary_label: ruftre2
+  common_name: Rufous Treepie
+  scientific_name: Dendrocitta vagabunda
+  ebird_order: Passeriformes
+  ebird_family: Corvidae (Crows, Jays, and Magpies)
+  inat_taxon_id: 8305
+  role: KNOWN
+  verified_audio_primary: 127
+  verified_audio_secondary_only: 7
+  verified_audio_authors: 66
+  verified_audio_wg_bbox: 42
+  verified_inat_eligible_photos: 3900
+  verified_inat_india_photos: 3558
+  verified_inat_wg_photos: 1414
+  downloaded_validated_images: 0
+  composite_score: 97.34
+  selection_status: SELECTED_KNOWN
+  selection_reason: 'Selected KNOWN: 127 primary audio (66 authors, 42 WG), 3,900
+    eligible photos (1,414 WG), score=97.34.'
+- primary_label: houcro1
+  common_name: House Crow
+  scientific_name: Corvus splendens
+  ebird_order: Passeriformes
+  ebird_family: Corvidae (Crows, Jays, and Magpies)
+  inat_taxon_id: 8031
+  role: KNOWN
+  verified_audio_primary: 139
+  verified_audio_secondary_only: 179
+  verified_audio_authors: 67
+  verified_audio_wg_bbox: 37
+  verified_inat_eligible_photos: 15168
+  verified_inat_india_photos: 6779
+  verified_inat_wg_photos: 3550
+  downloaded_validated_images: 0
+  composite_score: 94.91
+  selection_status: SELECTED_KNOWN
+  selection_reason: 'Selected KNOWN: 139 primary audio (67 authors, 37 WG), 15,168
+    eligible photos (3,550 WG), score=94.91.'
+- primary_label: bladro1
+  common_name: Black Drongo
+  scientific_name: Dicrurus macrocercus
+  ebird_order: Passeriformes
+  ebird_family: Dicruridae (Drongos)
+  inat_taxon_id: 8277
+  role: KNOWN
+  verified_audio_primary: 125
+  verified_audio_secondary_only: 7
+  verified_audio_authors: 68
+  verified_audio_wg_bbox: 34
+  verified_inat_eligible_photos: 15873
+  verified_inat_india_photos: 7013
+  verified_inat_wg_photos: 3926
+  downloaded_validated_images: 0
+  composite_score: 94.62
+  selection_status: SELECTED_KNOWN
+  selection_reason: 'Selected KNOWN: 125 primary audio (68 authors, 34 WG), 15,873
+    eligible photos (3,926 WG), score=94.62.'
+- primary_label: gybpri1
+  common_name: Gray-breasted Prinia
+  scientific_name: Prinia hodgsonii
+  ebird_order: Passeriformes
+  ebird_family: Cisticolidae (Cisticolas and Allies)
+  inat_taxon_id: 7724
+  role: KNOWN
+  verified_audio_primary: 115
+  verified_audio_secondary_only: 8
+  verified_audio_authors: 46
+  verified_audio_wg_bbox: 33
+  verified_inat_eligible_photos: 1293
+  verified_inat_india_photos: 983
+  verified_inat_wg_photos: 564
+  downloaded_validated_images: 0
+  composite_score: 94.55
+  selection_status: SELECTED_KNOWN
+  selection_reason: 'Selected KNOWN: 115 primary audio (46 authors, 33 WG), 1,293
+    eligible photos (564 WG), score=94.55.'
+- primary_label: tibfly3
+  common_name: Tickell's Blue Flycatcher
+  scientific_name: Cyornis tickelliae
+  ebird_order: Passeriformes
+  ebird_family: Muscicapidae (Old World Flycatchers)
+  inat_taxon_id: 979677
+  role: KNOWN
+  verified_audio_primary: 104
+  verified_audio_secondary_only: 12
+  verified_audio_authors: 48
+  verified_audio_wg_bbox: 38
+  verified_inat_eligible_photos: 2175
+  verified_inat_india_photos: 1953
+  verified_inat_wg_photos: 1571
+  downloaded_validated_images: 0
+  composite_score: 94.34
+  selection_status: SELECTED_KNOWN
+  selection_reason: 'Selected KNOWN: 104 primary audio (48 authors, 38 WG), 2,175
+    eligible photos (1,571 WG), score=94.34.'
+- primary_label: asikoe2
+  common_name: Asian Koel
+  scientific_name: Eudynamys scolopaceus
+  ebird_order: Cuculiformes
+  ebird_family: Cuculidae (Cuckoos)
+  inat_taxon_id: 204510
+  role: KNOWN
+  verified_audio_primary: 275
+  verified_audio_secondary_only: 95
+  verified_audio_authors: 148
+  verified_audio_wg_bbox: 59
+  verified_inat_eligible_photos: 9184
+  verified_inat_india_photos: 3554
+  verified_inat_wg_photos: 2124
+  downloaded_validated_images: 0
+  composite_score: 94.21
+  selection_status: SELECTED_KNOWN
+  selection_reason: 'Selected KNOWN: 275 primary audio (148 authors, 59 WG), 9,184
+    eligible photos (2,124 WG), score=94.21.'
+- primary_label: comior1
+  common_name: Common Iora
+  scientific_name: Aegithina tiphia
+  ebird_order: Passeriformes
+  ebird_family: Aegithinidae (Ioras)
+  inat_taxon_id: 7938
+  role: KNOWN
+  verified_audio_primary: 219
+  verified_audio_secondary_only: 28
+  verified_audio_authors: 85
+  verified_audio_wg_bbox: 42
+  verified_inat_eligible_photos: 4801
+  verified_inat_india_photos: 1726
+  verified_inat_wg_photos: 1145
+  downloaded_validated_images: 0
+  composite_score: 93.3
+  selection_status: SELECTED_KNOWN
+  selection_reason: 'Selected KNOWN: 219 primary audio (85 authors, 42 WG), 4,801
+    eligible photos (1,145 WG), score=93.3.'
+- primary_label: putbab1
+  common_name: Puff-throated Babbler
+  scientific_name: Pellorneum ruficeps
+  ebird_order: Passeriformes
+  ebird_family: Pellorneidae (Ground Babblers and Allies)
+  inat_taxon_id: 15093
+  role: KNOWN
+  verified_audio_primary: 224
+  verified_audio_secondary_only: 23
+  verified_audio_authors: 90
+  verified_audio_wg_bbox: 52
+  verified_inat_eligible_photos: 1305
+  verified_inat_india_photos: 694
+  verified_inat_wg_photos: 410
+  downloaded_validated_images: 0
+  composite_score: 93.28
+  selection_status: SELECTED_KNOWN
+  selection_reason: 'Selected KNOWN: 224 primary audio (90 authors, 52 WG), 1,305
+    eligible photos (410 WG), score=93.28.'
+- primary_label: whtkin2
+  common_name: White-throated Kingfisher
+  scientific_name: Halcyon smyrnensis
+  ebird_order: Coraciiformes
+  ebird_family: Alcedinidae (Kingfishers)
+  inat_taxon_id: 204519
+  role: KNOWN
+  verified_audio_primary: 185
+  verified_audio_secondary_only: 39
+  verified_audio_authors: 97
+  verified_audio_wg_bbox: 36
+  verified_inat_eligible_photos: 18850
+  verified_inat_india_photos: 8612
+  verified_inat_wg_photos: 4754
+  downloaded_validated_images: 0
+  composite_score: 93.2
+  selection_status: SELECTED_KNOWN
+  selection_reason: 'Selected KNOWN: 185 primary audio (97 authors, 36 WG), 18,850
+    eligible photos (4,754 WG), score=93.2.'
+- primary_label: comtai1
+  common_name: Common Tailorbird
+  scientific_name: Orthotomus sutorius
+  ebird_order: Passeriformes
+  ebird_family: Cisticolidae (Cisticolas and Allies)
+  inat_taxon_id: 15347
+  role: RESERVE
+  verified_audio_primary: 302
+  verified_audio_secondary_only: 81
+  verified_audio_authors: 117
+  verified_audio_wg_bbox: 49
+  verified_inat_eligible_photos: 7767
+  verified_inat_india_photos: 2505
+  verified_inat_wg_photos: 1348
+  downloaded_validated_images: 0
+  composite_score: 93.1
+  selection_status: CANDIDATE_RESERVE
+  selection_reason: Strong verified backup candidate (audio=302, photos=7,767, wg_audio=49,
+    score=93.1).
+- primary_label: ashpri1
+  common_name: Ashy Prinia
+  scientific_name: Prinia socialis
+  ebird_order: Passeriformes
+  ebird_family: Cisticolidae (Cisticolas and Allies)
+  inat_taxon_id: 7711
+  role: UNFAMILIAR (similar_to_known_family)
+  verified_audio_primary: 96
+  verified_audio_secondary_only: 26
+  verified_audio_authors: 45
+  verified_audio_wg_bbox: 45
+  verified_inat_eligible_photos: 3948
+  verified_inat_india_photos: 3772
+  verified_inat_wg_photos: 2676
+  downloaded_validated_images: 0
+  composite_score: 92.86
+  selection_status: SELECTED_UNFAMILIAR
+  selection_reason: 'Selected UNFAMILIAR (similar_to_known_family): 96 primary audio
+    (45 authors, 45 WG), 3,948 eligible photos (2,676 WG).'
+- primary_label: rewbul
+  common_name: Red-whiskered Bulbul
+  scientific_name: Pycnonotus jocosus
+  ebird_order: Passeriformes
+  ebird_family: Pycnonotidae (Bulbuls)
+  inat_taxon_id: 14591
+  role: RESERVE
+  verified_audio_primary: 189
+  verified_audio_secondary_only: 53
+  verified_audio_authors: 74
+  verified_audio_wg_bbox: 36
+  verified_inat_eligible_photos: 18950
+  verified_inat_india_photos: 5199
+  verified_inat_wg_photos: 3843
+  downloaded_validated_images: 0
+  composite_score: 92.78
+  selection_status: CANDIDATE_RESERVE
+  selection_reason: Strong verified backup candidate (audio=189, photos=18,950, wg_audio=36,
+    score=92.78).
+- primary_label: rewlap1
+  common_name: Red-wattled Lapwing
+  scientific_name: Vanellus indicus
+  ebird_order: Charadriiformes
+  ebird_family: Charadriidae (Plovers and Lapwings)
+  inat_taxon_id: 4871
+  role: RESERVE
+  verified_audio_primary: 135
+  verified_audio_secondary_only: 20
+  verified_audio_authors: 72
+  verified_audio_wg_bbox: 28
+  verified_inat_eligible_photos: 12519
+  verified_inat_india_photos: 7338
+  verified_inat_wg_photos: 3752
+  downloaded_validated_images: 0
+  composite_score: 91.99
+  selection_status: CANDIDATE_RESERVE
+  selection_reason: Strong verified backup candidate (audio=135, photos=12,519, wg_audio=28,
+    score=91.99).
+- primary_label: grtdro1
+  common_name: Greater Racket-tailed Drongo
+  scientific_name: Dicrurus paradiseus
+  ebird_order: Passeriformes
+  ebird_family: Dicruridae (Drongos)
+  inat_taxon_id: 204502
+  role: RESERVE
+  verified_audio_primary: 278
+  verified_audio_secondary_only: 24
+  verified_audio_authors: 91
+  verified_audio_wg_bbox: 36
+  verified_inat_eligible_photos: 5684
+  verified_inat_india_photos: 1545
+  verified_inat_wg_photos: 1156
+  downloaded_validated_images: 0
+  composite_score: 91.37
+  selection_status: CANDIDATE_RESERVE
+  selection_reason: Strong verified backup candidate (audio=278, photos=5,684, wg_audio=36,
+    score=91.37).
+- primary_label: brnhao1
+  common_name: Brown Boobook
+  scientific_name: Ninox scutulata
+  ebird_order: Strigiformes
+  ebird_family: Strigidae (Owls)
+  inat_taxon_id: 204550
+  role: RESERVE
+  verified_audio_primary: 122
+  verified_audio_secondary_only: 5
+  verified_audio_authors: 72
+  verified_audio_wg_bbox: 29
+  verified_inat_eligible_photos: 906
+  verified_inat_india_photos: 321
+  verified_inat_wg_photos: 145
+  downloaded_validated_images: 0
+  composite_score: 90.86
+  selection_status: CANDIDATE_RESERVE
+  selection_reason: Strong verified backup candidate (audio=122, photos=906, wg_audio=29,
+    score=90.86).
+- primary_label: grnwar1
+  common_name: Green Warbler
+  scientific_name: Phylloscopus nitidus
+  ebird_order: Passeriformes
+  ebird_family: Phylloscopidae (Leaf Warblers)
+  inat_taxon_id: 144925
+  role: RESERVE
+  verified_audio_primary: 142
+  verified_audio_secondary_only: 13
+  verified_audio_authors: 57
+  verified_audio_wg_bbox: 36
+  verified_inat_eligible_photos: 397
+  verified_inat_india_photos: 155
+  verified_inat_wg_photos: 123
+  downloaded_validated_images: 0
+  composite_score: 90.8
+  selection_status: CANDIDATE_RESERVE
+  selection_reason: Strong verified backup candidate (audio=142, photos=397, wg_audio=36,
+    score=90.8).
+- primary_label: stbkin1
+  common_name: Stork-billed Kingfisher
+  scientific_name: Pelargopsis capensis
+  ebird_order: Coraciiformes
+  ebird_family: Alcedinidae (Kingfishers)
+  inat_taxon_id: 2366
+  role: RESERVE
+  verified_audio_primary: 122
+  verified_audio_secondary_only: 3
+  verified_audio_authors: 66
+  verified_audio_wg_bbox: 22
+  verified_inat_eligible_photos: 3468
+  verified_inat_india_photos: 833
+  verified_inat_wg_photos: 478
+  downloaded_validated_images: 0
+  composite_score: 90.64
+  selection_status: CANDIDATE_RESERVE
+  selection_reason: Strong verified backup candidate (audio=122, photos=3,468, wg_audio=22,
+    score=90.64).
+- primary_label: grecou1
+  common_name: Greater Coucal
+  scientific_name: Centropus sinensis
+  ebird_order: Cuculiformes
+  ebird_family: Cuculidae (Cuckoos)
+  inat_taxon_id: 1677
+  role: RESERVE
+  verified_audio_primary: 163
+  verified_audio_secondary_only: 33
+  verified_audio_authors: 68
+  verified_audio_wg_bbox: 35
+  verified_inat_eligible_photos: 6842
+  verified_inat_india_photos: 3344
+  verified_inat_wg_photos: 2002
+  downloaded_validated_images: 0
+  composite_score: 90.57
+  selection_status: CANDIDATE_RESERVE
+  selection_reason: Strong verified backup candidate (audio=163, photos=6,842, wg_audio=35,
+    score=90.57).
+- primary_label: copbar1
+  common_name: Coppersmith Barbet
+  scientific_name: Psilopogon haemacephalus
+  ebird_order: Piciformes
+  ebird_family: Megalaimidae (Asian Barbets)
+  inat_taxon_id: 367521
+  role: RESERVE
+  verified_audio_primary: 124
+  verified_audio_secondary_only: 30
+  verified_audio_authors: 69
+  verified_audio_wg_bbox: 23
+  verified_inat_eligible_photos: 6606
+  verified_inat_india_photos: 2926
+  verified_inat_wg_photos: 1883
+  downloaded_validated_images: 0
+  composite_score: 89.56
+  selection_status: CANDIDATE_RESERVE
+  selection_reason: Strong verified backup candidate (audio=124, photos=6,606, wg_audio=23,
+    score=89.56).
+- primary_label: revbul
+  common_name: Red-vented Bulbul
+  scientific_name: Pycnonotus cafer
+  ebird_order: Passeriformes
+  ebird_family: Pycnonotidae (Bulbuls)
+  inat_taxon_id: 14593
+  role: RESERVE
+  verified_audio_primary: 101
+  verified_audio_secondary_only: 69
+  verified_audio_authors: 42
+  verified_audio_wg_bbox: 21
+  verified_inat_eligible_photos: 15693
+  verified_inat_india_photos: 9277
+  verified_inat_wg_photos: 4885
+  downloaded_validated_images: 0
+  composite_score: 88.65
+  selection_status: CANDIDATE_RESERVE
+  selection_reason: Strong verified backup candidate (audio=101, photos=15,693, wg_audio=21,
+    score=88.65).
+- primary_label: commyn
+  common_name: Common Myna
+  scientific_name: Acridotheres tristis
+  ebird_order: Passeriformes
+  ebird_family: Sturnidae (Starlings)
+  inat_taxon_id: 204454
+  role: RESERVE
+  verified_audio_primary: 237
+  verified_audio_secondary_only: 109
+  verified_audio_authors: 86
+  verified_audio_wg_bbox: 23
+  verified_inat_eligible_photos: 51900
+  verified_inat_india_photos: 8802
+  verified_inat_wg_photos: 4021
+  downloaded_validated_images: 0
+  composite_score: 88.51
+  selection_status: CANDIDATE_RESERVE
+  selection_reason: Strong verified backup candidate (audio=237, photos=51,900, wg_audio=23,
+    score=88.51).
+- primary_label: rorpar
+  common_name: Rose-ringed Parakeet
+  scientific_name: Psittacula krameri
+  ebird_order: Psittaciformes
+  ebird_family: Psittaculidae (Old World Parrots)
+  inat_taxon_id: 18911
+  role: RESERVE
+  verified_audio_primary: 420
+  verified_audio_secondary_only: 77
+  verified_audio_authors: 155
+  verified_audio_wg_bbox: 29
+  verified_inat_eligible_photos: 31527
+  verified_inat_india_photos: 6670
+  verified_inat_wg_photos: 2986
+  downloaded_validated_images: 0
+  composite_score: 88.24
+  selection_status: CANDIDATE_RESERVE
+  selection_reason: Strong verified backup candidate (audio=420, photos=31,527, wg_audio=29,
+    score=88.24).
+- primary_label: blnmon1
+  common_name: Black-naped Monarch
+  scientific_name: Hypothymis azurea
+  ebird_order: Passeriformes
+  ebird_family: Monarchidae (Monarch Flycatchers)
+  inat_taxon_id: 204523
+  role: RESERVE
+  verified_audio_primary: 173
+  verified_audio_secondary_only: 11
+  verified_audio_authors: 67
+  verified_audio_wg_bbox: 19
+  verified_inat_eligible_photos: 3812
+  verified_inat_india_photos: 885
+  verified_inat_wg_photos: 488
+  downloaded_validated_images: 0
+  composite_score: 87.4
+  selection_status: CANDIDATE_RESERVE
+  selection_reason: Strong verified backup candidate (audio=173, photos=3,812, wg_audio=19,
+    score=87.4).
+- primary_label: crseag1
+  common_name: Crested Serpent-Eagle
+  scientific_name: Spilornis cheela
+  ebird_order: Accipitriformes
+  ebird_family: Accipitridae (Hawks, Eagles, and Kites)
+  inat_taxon_id: 5158
+  role: RESERVE
+  verified_audio_primary: 153
+  verified_audio_secondary_only: 8
+  verified_audio_authors: 82
+  verified_audio_wg_bbox: 18
+  verified_inat_eligible_photos: 10907
+  verified_inat_india_photos: 2361
+  verified_inat_wg_photos: 995
+  downloaded_validated_images: 0
+  composite_score: 86.43
+  selection_status: CANDIDATE_RESERVE
+  selection_reason: Strong verified backup candidate (audio=153, photos=10,907, wg_audio=18,
+    score=86.43).
+- primary_label: labcro1
+  common_name: Large-billed Crow
+  scientific_name: Corvus macrorhynchos
+  ebird_order: Passeriformes
+  ebird_family: Corvidae (Crows, Jays, and Magpies)
+  inat_taxon_id: 8026
+  role: REJECTED
+  verified_audio_primary: 235
+  verified_audio_secondary_only: 71
+  verified_audio_authors: 91
+  verified_audio_wg_bbox: 9
+  verified_inat_eligible_photos: 16963
+  verified_inat_india_photos: 2908
+  verified_inat_wg_photos: 1646
+  downloaded_validated_images: 0
+  composite_score: 86.16
+  selection_status: REJECTED_LOW_WG_REPRESENTATION
+  selection_reason: Lower Western Ghats regional concentration (wg_audio=9, wg_photos=1646)
+    than selected species.
+- primary_label: grewar3
+  common_name: Greenish Warbler
+  scientific_name: Phylloscopus trochiloides
+  ebird_order: Passeriformes
+  ebird_family: Phylloscopidae (Leaf Warblers)
+  inat_taxon_id: 117054
+  role: RESERVE
+  verified_audio_primary: 500
+  verified_audio_secondary_only: 25
+  verified_audio_authors: 199
+  verified_audio_wg_bbox: 20
+  verified_inat_eligible_photos: 2143
+  verified_inat_india_photos: 406
+  verified_inat_wg_photos: 222
+  downloaded_validated_images: 0
+  composite_score: 85.52
+  selection_status: CANDIDATE_RESERVE
+  selection_reason: Strong verified backup candidate (audio=500, photos=2,143, wg_audio=20,
+    score=85.52).
+- primary_label: whbwat1
+  common_name: White-breasted Waterhen
+  scientific_name: Amaurornis phoenicurus
+  ebird_order: Gruiformes
+  ebird_family: Rallidae (Rails, Gallinules, and Coots)
+  inat_taxon_id: 199
+  role: RESERVE
+  verified_audio_primary: 167
+  verified_audio_secondary_only: 4
+  verified_audio_authors: 79
+  verified_audio_wg_bbox: 11
+  verified_inat_eligible_photos: 14727
+  verified_inat_india_photos: 3209
+  verified_inat_wg_photos: 1642
+  downloaded_validated_images: 0
+  composite_score: 84.99
+  selection_status: CANDIDATE_RESERVE
+  selection_reason: Strong verified backup candidate (audio=167, photos=14,727, wg_audio=11,
+    score=84.99).
+- primary_label: bkwsti
+  common_name: Black-winged Stilt
+  scientific_name: Himantopus himantopus
+  ebird_order: Charadriiformes
+  ebird_family: Recurvirostridae (Stilts and Avocets)
+  inat_taxon_id: 4835
+  role: RESERVE
+  verified_audio_primary: 500
+  verified_audio_secondary_only: 39
+  verified_audio_authors: 168
+  verified_audio_wg_bbox: 12
+  verified_inat_eligible_photos: 47689
+  verified_inat_india_photos: 4462
+  verified_inat_wg_photos: 2423
+  downloaded_validated_images: 0
+  composite_score: 84.64
+  selection_status: CANDIDATE_RESERVE
+  selection_reason: Strong verified backup candidate (audio=500, photos=47,689, wg_audio=12,
+    score=84.64).
+- primary_label: blakit1
+  common_name: Black Kite
+  scientific_name: Milvus migrans
+  ebird_order: Accipitriformes
+  ebird_family: Accipitridae (Hawks, Eagles, and Kites)
+  inat_taxon_id: 5268
+  role: RESERVE
+  verified_audio_primary: 231
+  verified_audio_secondary_only: 10
+  verified_audio_authors: 94
+  verified_audio_wg_bbox: 14
+  verified_inat_eligible_photos: 99568
+  verified_inat_india_photos: 7491
+  verified_inat_wg_photos: 4114
+  downloaded_validated_images: 0
+  composite_score: 84.14
+  selection_status: CANDIDATE_RESERVE
+  selection_reason: Strong verified backup candidate (audio=231, photos=99,568, wg_audio=14,
+    score=84.14).
+- primary_label: whcbar1
+  common_name: White-cheeked Barbet
+  scientific_name: Psilopogon viridis
+  ebird_order: Piciformes
+  ebird_family: Megalaimidae (Asian Barbets)
+  inat_taxon_id: 367536
+  role: UNFAMILIAR (taxonomically_distinct)
+  verified_audio_primary: 56
+  verified_audio_secondary_only: 44
+  verified_audio_authors: 34
+  verified_audio_wg_bbox: 55
+  verified_inat_eligible_photos: 1886
+  verified_inat_india_photos: 1879
+  verified_inat_wg_photos: 1868
+  downloaded_validated_images: 0
+  composite_score: 83.16
+  selection_status: SELECTED_UNFAMILIAR
+  selection_reason: 'Selected UNFAMILIAR (taxonomically_distinct): 56 primary audio
+    (34 authors, 55 WG), 1,886 eligible photos (1,868 WG).'
+- primary_label: insbab1
+  common_name: Indian Scimitar-Babbler
+  scientific_name: Pomatorhinus horsfieldii
+  ebird_order: Passeriformes
+  ebird_family: Timaliidae (Tree-Babblers, Scimitar-Babblers, and Allies)
+  inat_taxon_id: 15270
+  role: RESERVE
+  verified_audio_primary: 63
+  verified_audio_secondary_only: 7
+  verified_audio_authors: 38
+  verified_audio_wg_bbox: 57
+  verified_inat_eligible_photos: 153
+  verified_inat_india_photos: 153
+  verified_inat_wg_photos: 140
+  downloaded_validated_images: 0
+  composite_score: 80.34
+  selection_status: CANDIDATE_RESERVE
+  selection_reason: Strong verified backup candidate (audio=63, photos=153, wg_audio=57,
+    score=80.34).
+- primary_label: grejun2
+  common_name: Gray Junglefowl
+  scientific_name: Gallus sonneratii
+  ebird_order: Galliformes
+  ebird_family: Phasianidae (Pheasants, Grouse, and Allies)
+  inat_taxon_id: 880
+  role: UNFAMILIAR (taxonomically_distinct)
+  verified_audio_primary: 51
+  verified_audio_secondary_only: 8
+  verified_audio_authors: 27
+  verified_audio_wg_bbox: 49
+  verified_inat_eligible_photos: 550
+  verified_inat_india_photos: 550
+  verified_inat_wg_photos: 474
+  downloaded_validated_images: 0
+  composite_score: 79.78
+  selection_status: SELECTED_UNFAMILIAR
+  selection_reason: 'Selected UNFAMILIAR (taxonomically_distinct): 51 primary audio
+    (27 authors, 49 WG), 550 eligible photos (474 WG).'
+- primary_label: mawthr1
+  common_name: Malabar Whistling-Thrush
+  scientific_name: Myophonus horsfieldii
+  ebird_order: Passeriformes
+  ebird_family: Muscicapidae (Old World Flycatchers)
+  inat_taxon_id: 59848
+  role: UNFAMILIAR (similar_to_known_family)
+  verified_audio_primary: 46
+  verified_audio_secondary_only: 7
+  verified_audio_authors: 26
+  verified_audio_wg_bbox: 43
+  verified_inat_eligible_photos: 399
+  verified_inat_india_photos: 399
+  verified_inat_wg_photos: 386
+  downloaded_validated_images: 0
+  composite_score: 78.65
+  selection_status: SELECTED_UNFAMILIAR
+  selection_reason: 'Selected UNFAMILIAR (similar_to_known_family): 46 primary audio
+    (26 authors, 43 WG), 399 eligible photos (386 WG).'
+- primary_label: yebbul3
+  common_name: Yellow-browed Bulbul
+  scientific_name: Iole indica
+  ebird_order: Passeriformes
+  ebird_family: Pycnonotidae (Bulbuls)
+  inat_taxon_id: 495192
+  role: REJECTED
+  verified_audio_primary: 30
+  verified_audio_secondary_only: 1
+  verified_audio_authors: 19
+  verified_audio_wg_bbox: 17
+  verified_inat_eligible_photos: 978
+  verified_inat_india_photos: 730
+  verified_inat_wg_photos: 721
+  downloaded_validated_images: 0
+  composite_score: 68.47
+  selection_status: REJECTED_LOW_AUDIO_SUPPORT
+  selection_reason: Insufficient independent audio for reliable splits (primary=30,
+    authors=19).
+- primary_label: nilfly2
+  common_name: Nilgiri Flycatcher
+  scientific_name: Eumyias albicaudatus
+  ebird_order: Passeriformes
+  ebird_family: Muscicapidae (Old World Flycatchers)
+  inat_taxon_id: 72846
+  role: REJECTED
+  verified_audio_primary: 8
+  verified_audio_secondary_only: 0
+  verified_audio_authors: 5
+  verified_audio_wg_bbox: 8
+  verified_inat_eligible_photos: 220
+  verified_inat_india_photos: 220
+  verified_inat_wg_photos: 220
+  downloaded_validated_images: 0
+  composite_score: 60.22
+  selection_status: REJECTED_LOW_AUDIO_SUPPORT
+  selection_reason: Insufficient independent audio for reliable splits (primary=8,
+    authors=5).
+- primary_label: crfbar1
+  common_name: Malabar Barbet
+  scientific_name: Psilopogon malabaricus
+  ebird_order: Piciformes
+  ebird_family: Megalaimidae (Asian Barbets)
+  inat_taxon_id: 367519
+  role: REJECTED
+  verified_audio_primary: 13
+  verified_audio_secondary_only: 1
+  verified_audio_authors: 9
+  verified_audio_wg_bbox: 13
+  verified_inat_eligible_photos: 212
+  verified_inat_india_photos: 211
+  verified_inat_wg_photos: 211
+  downloaded_validated_images: 0
+  composite_score: 59.24
+  selection_status: REJECTED_LOW_AUDIO_SUPPORT
+  selection_reason: Insufficient independent audio for reliable splits (primary=13,
+    authors=9).
+- primary_label: magrob
+  common_name: Oriental Magpie-Robin
+  scientific_name: Copsychus saularis
+  ebird_order: Passeriformes
+  ebird_family: Muscicapidae (Old World Flycatchers)
+  inat_taxon_id: 204491
+  role: REJECTED
+  verified_audio_primary: 0
+  verified_audio_secondary_only: 15
+  verified_audio_authors: 0
+  verified_audio_wg_bbox: 0
+  verified_inat_eligible_photos: 30449
+  verified_inat_india_photos: 6453
+  verified_inat_wg_photos: 3524
+  downloaded_validated_images: 0
+  composite_score: 27.0
+  selection_status: REJECTED_NO_PRIMARY_AUDIO
+  selection_reason: 0 primary BirdCLEF recordings (secondary_only=15); unsuitable
+    for supervised training.
+- primary_label: nillau1
+  common_name: Nilgiri Laughingthrush
+  scientific_name: Montecincla cachinnans
+  ebird_order: ''
+  ebird_family: ''
+  inat_taxon_id: 602390
+  role: REJECTED
+  verified_audio_primary: 0
+  verified_audio_secondary_only: 0
+  verified_audio_authors: 0
+  verified_audio_wg_bbox: 0
+  verified_inat_eligible_photos: 51
+  verified_inat_india_photos: 51
+  verified_inat_wg_photos: 51
+  downloaded_validated_images: 0
+  composite_score: 8.93
+  selection_status: REJECTED_NO_PRIMARY_AUDIO
+  selection_reason: 0 primary BirdCLEF recordings (secondary_only=0); unsuitable for
+    supervised training.

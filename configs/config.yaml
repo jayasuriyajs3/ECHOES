@@ -1,0 +1,74 @@
+# ECHOES - Multimodal Biodiversity Discovery and Investigation Platform
+# Primary Project Configuration (Phase 1)
+
+project:
+  name: "ECHOES"
+  subtitle: "Multimodal Biodiversity Discovery and Investigation Platform"
+  hackathon: "Ooty Hacks 2026"
+  mission: "Mission 02 - Beyond the Canopy"
+  version: "0.1.0"
+  phase: 1
+  random_seed: 42
+
+paths:
+  root: "."
+  references: "references"
+  datasets: "datasets"
+  models: "models"
+  logs: "logs"
+  reports: "reports"
+  experiments: "experiments"
+  docs: "docs"
+  src: "src/echoes"
+  ghost_population: "ghost_population"
+  backend: "backend"
+  frontend: "frontend"
+
+compute:
+  device: "auto" # Options: "auto", "cuda", "cpu"
+  prefer_gpu: true
+  num_workers: 4
+  pin_memory: true
+  mixed_precision: true
+
+taxonomy_and_decisions:
+  allowed_observation_categories:
+    - "KNOWN"
+    - "POTENTIALLY_UNFAMILIAR"
+    - "NOISE"
+    - "AMBIGUOUS"
+  allow_automatic_new_species_claim: false
+  require_ecological_plausibility_check: true
+
+adaption_ai:
+  enabled: false # Activated in later phases after capability & credential verification
+  api_base_url: "${ADAPTION_API_BASE_URL}"
+  api_key_env_var: "ADAPTION_API_KEY"
+  workspace_id_env_var: "ADAPTION_WORKSPACE_ID"
+  input_dir: "datasets/adaption/input"
+  output_dir: "datasets/adaption/output"
+  intended_capabilities:
+    - "Invent a Dataset"
+    - "Improve Data Quality"
+    - "Expand Your Dataset"
+    - "Train with AutoScientist"
+    - "Visualize Data"
+    - "Deploy a Self-Improving Model"
+  evaluation_protocol:
+    compare_against_baseline: true
+    shared_untouched_test_split: "datasets/splits"
+
+ghost_population_module:
+  enabled: true
+  isolated_from_primary_pipeline: true
+  root_dir: "ghost_population"
+  outputs_dir: "ghost_population/outputs"
+  site_partitions:
+    - "CAL"
+    - "BLIND"
+  offline_inference_supported: true
+
+logging:
+  level: "INFO"
+  log_dir: "logs"
+  save_json_reports: true

@@ -1,0 +1,16 @@
+{
+  "generated_figures": [
+    "01_train_val_test_distribution.png",
+    "02_species_wise_split_distribution.png",
+    "03_audio_duration_distribution.png",
+    "04_image_resolution_distribution.png",
+    "05_audio_silence_percentage.png",
+    "06_image_blur_distribution.png",
+    "07_duplicate_and_quarantine_stats.png",
+    "08_training_class_imbalance.png",
+    "09_noise_split_distribution.png",
+    "10_sample_training_spectrograms.png",
+    "11_image_preprocessing_comparisons.png"
+  ],
+  "output_dir": "D:\\ooty hacks\\reports\\figures\\phase3d"
+}

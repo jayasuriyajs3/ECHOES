@@ -1,0 +1,38 @@
+{
+  "total_registered_records": 5869,
+  "phase3a_preserved_records": 3442,
+  "missing_files_count": 0,
+  "decode_errors_count": 0,
+  "duplicate_observation_ids": 0,
+  "duplicate_local_paths": 0,
+  "esc50_internal_sha256_duplicates": 0,
+  "quarantine_training_violations": 0,
+  "unfamiliar_training_violations": 0,
+  "biological_noise_augmentation_violations": 0,
+  "supplementary_species_forcing_violations": 0,
+  "soundscape_training_violations": 0,
+  "camera_trap_training_violations": 0,
+  "missing_licences_count": 0,
+  "all_splits_unassigned": false,
+  "phase3d_splits_assigned": true,
+  "splits_valid": true,
+  "known_species_in_registry": [
+    "asikoe2",
+    "bladro1",
+    "blhori1",
+    "comior1",
+    "gybpri1",
+    "houcro1",
+    "putbab1",
+    "ruftre2",
+    "tibfly3",
+    "whtkin2"
+  ],
+  "unfamiliar_species_in_registry": [
+    "ashpri1",
+    "grejun2",
+    "mawthr1",
+    "whcbar1"
+  ],
+  "overall_integrity_pass": true
+}

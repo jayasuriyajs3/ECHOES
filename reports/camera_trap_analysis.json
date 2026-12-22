@@ -1,0 +1,20 @@
+{
+  "dataset_source": "LILA-CaltechCameraTraps",
+  "source_url": "https://lila.science/datasets/caltech-camera-traps",
+  "requested_images": 300,
+  "validated_images": 300,
+  "failed_images": 0,
+  "bucket_distribution": {
+    "EMPTY_FRAME": 60,
+    "LOW_LIGHT_OR_IR": 60,
+    "MULTI_ANIMAL": 60,
+    "PARTIAL_OR_DIFFICULT": 60,
+    "SINGLE_ANIMAL": 60
+  },
+  "unique_locations": 103,
+  "unique_sequences": 300,
+  "bird_tagged_images": 79,
+  "empty_frame_images": 60,
+  "sha256_duplicates": 0,
+  "total_storage_mb": 125.79
+}
