@@ -1,0 +1,233 @@
+{
+  "image_errors": {
+    "total": 231,
+    "incorrect_total": 46,
+    "incorrect_high_conf_ge_070": 13,
+    "correct_low_conf_lt_050": 3,
+    "mean_entropy_correct": 0.259,
+    "mean_entropy_incorrect": 0.9953,
+    "mean_margin_correct": 0.8539,
+    "mean_margin_incorrect": 0.3857,
+    "blur_bins": [
+      {
+        "bin": "blurry_<100",
+        "count": 16,
+        "accuracy": 0.875,
+        "mean_confidence": 0.9165
+      },
+      {
+        "bin": "moderate_100_500",
+        "count": 105,
+        "accuracy": 0.8476,
+        "mean_confidence": 0.868
+      },
+      {
+        "bin": "sharp_500_1500",
+        "count": 76,
+        "accuracy": 0.8026,
+        "mean_confidence": 0.8578
+      },
+      {
+        "bin": "very_sharp_>=1500",
+        "count": 34,
+        "accuracy": 0.6176,
+        "mean_confidence": 0.7925
+      }
+    ],
+    "brightness_bins": [
+      {
+        "bin": "dark_<60",
+        "count": 7,
+        "accuracy": 0.7143,
+        "mean_confidence": 0.8239
+      },
+      {
+        "bin": "dim_60_110",
+        "count": 63,
+        "accuracy": 0.7937,
+        "mean_confidence": 0.8687
+      },
+      {
+        "bin": "normal_110_170",
+        "count": 134,
+        "accuracy": 0.8134,
+        "mean_confidence": 0.8487
+      },
+      {
+        "bin": "bright_>=170",
+        "count": 27,
+        "accuracy": 0.7778,
+        "mean_confidence": 0.8788
+      }
+    ]
+  },
+  "audio_errors": {
+    "total": 239,
+    "incorrect_total": 53,
+    "incorrect_high_conf_ge_070": 29,
+    "correct_low_conf_lt_050": 4,
+    "mean_entropy_correct": 0.1704,
+    "mean_entropy_incorrect": 0.7175,
+    "mean_margin_correct": 0.8985,
+    "mean_margin_incorrect": 0.553,
+    "silence_bins": [
+      {
+        "bin": "low_0_10%",
+        "count": 185,
+        "accuracy": 0.7622,
+        "mean_confidence": 0.8943
+      },
+      {
+        "bin": "mod_10_30%",
+        "count": 17,
+        "accuracy": 0.7647,
+        "mean_confidence": 0.888
+      },
+      {
+        "bin": "elevated_30_50%",
+        "count": 12,
+        "accuracy": 0.9167,
+        "mean_confidence": 0.9614
+      },
+      {
+        "bin": "high_>=50%",
+        "count": 25,
+        "accuracy": 0.84,
+        "mean_confidence": 0.8646
+      }
+    ],
+    "duration_bins": [
+      {
+        "bin": "short_<5s",
+        "count": 10,
+        "accuracy": 0.7,
+        "mean_confidence": 0.9089
+      },
+      {
+        "bin": "medium_5_15s",
+        "count": 39,
+        "accuracy": 0.7949,
+        "mean_confidence": 0.8834
+      },
+      {
+        "bin": "long_15_45s",
+        "count": 122,
+        "accuracy": 0.7951,
+        "mean_confidence": 0.9041
+      },
+      {
+        "bin": "very_long_>=45s",
+        "count": 68,
+        "accuracy": 0.75,
+        "mean_confidence": 0.8801
+      }
+    ],
+    "clipping_affected": {
+      "count": 2,
+      "accuracy": 1.0
+    }
+  },
+  "focus_species_deep_dive": {
+    "bladro1": {
+      "image": {
+        "support": 22,
+        "correct": 12,
+        "accuracy": 0.5455,
+        "mean_conf_correct": 0.908,
+        "mean_conf_incorrect": 0.6562,
+        "mean_blur_correct": 421.135,
+        "mean_blur_incorrect": 1114.628,
+        "confused_with": {
+          "houcro1": 6,
+          "asikoe2": 4
+        }
+      },
+      "audio": {
+        "support": 20,
+        "correct": 12,
+        "accuracy": 0.6,
+        "mean_conf_correct": 0.9507,
+        "mean_conf_incorrect": 0.7523,
+        "mean_silence_correct": 19.7208,
+        "mean_silence_incorrect": 10.8313,
+        "mean_dur_correct": 42.894,
+        "mean_dur_incorrect": 28.0545,
+        "confused_with": {
+          "comior1": 3,
+          "gybpri1": 2,
+          "houcro1": 1,
+          "putbab1": 1,
+          "blhori1": 1
+        }
+      }
+    },
+    "houcro1": {
+      "image": {
+        "support": 25,
+        "correct": 16,
+        "accuracy": 0.64,
+        "mean_conf_correct": 0.8533,
+        "mean_conf_incorrect": 0.6263,
+        "mean_blur_correct": 771.6662,
+        "mean_blur_incorrect": 1236.2444,
+        "confused_with": {
+          "bladro1": 4,
+          "asikoe2": 2,
+          "gybpri1": 1,
+          "blhori1": 1,
+          "ruftre2": 1
+        }
+      },
+      "audio": {
+        "support": 21,
+        "correct": 15,
+        "accuracy": 0.7143,
+        "mean_conf_correct": 0.9681,
+        "mean_conf_incorrect": 0.5988,
+        "mean_silence_correct": 4.5133,
+        "mean_silence_incorrect": 5.9733,
+        "mean_dur_correct": 28.8161,
+        "mean_dur_incorrect": 38.1985,
+        "confused_with": {
+          "blhori1": 3,
+          "bladro1": 2,
+          "ruftre2": 1
+        }
+      }
+    },
+    "comior1": {
+      "image": {
+        "support": 23,
+        "correct": 20,
+        "accuracy": 0.8696,
+        "mean_conf_correct": 0.9133,
+        "mean_conf_incorrect": 0.5734,
+        "mean_blur_correct": 725.347,
+        "mean_blur_incorrect": 974.3267,
+        "confused_with": {
+          "bladro1": 1,
+          "blhori1": 1,
+          "asikoe2": 1
+        }
+      },
+      "audio": {
+        "support": 26,
+        "correct": 15,
+        "accuracy": 0.5769,
+        "mean_conf_correct": 0.8442,
+        "mean_conf_incorrect": 0.6818,
+        "mean_silence_correct": 0.7073,
+        "mean_silence_incorrect": 5.6018,
+        "mean_dur_correct": 35.3068,
+        "mean_dur_incorrect": 48.5891,
+        "confused_with": {
+          "blhori1": 4,
+          "bladro1": 3,
+          "putbab1": 2,
+          "whtkin2": 1,
+          "gybpri1": 1
+        }
+      }
+    }
+  }
+}

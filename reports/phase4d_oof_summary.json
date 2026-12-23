@@ -1,0 +1,304 @@
+{
+  "leakage_audit_status": "PASS",
+  "total_oof_observations": 2051,
+  "image_oof": {
+    "modality": "image",
+    "total_observations": 1042,
+    "unique_observations": 1042,
+    "oof_accuracy": 0.754319,
+    "oof_macro_f1": 0.754919,
+    "oof_raw_ece": 0.02236,
+    "oof_cal_ece": 0.02299,
+    "mean_inner_temperature": 1.047413,
+    "fold_summaries": [
+      {
+        "fold_id": 0,
+        "inner_val_fold": 1,
+        "inner_train_count": 624,
+        "inner_val_count": 209,
+        "best_epoch": 13,
+        "best_inner_val_macro_f1": 0.7239914906544246,
+        "inner_fitted_temperature": 1.2826883444957122,
+        "batch_size_used": 16,
+        "outer_fold_count": 209,
+        "outer_accuracy": 0.818182,
+        "outer_macro_f1": 0.820665,
+        "outer_raw_ece": 0.06734,
+        "outer_cal_ece": 0.08994
+      },
+      {
+        "fold_id": 1,
+        "inner_val_fold": 2,
+        "inner_train_count": 625,
+        "inner_val_count": 208,
+        "best_epoch": 8,
+        "best_inner_val_macro_f1": 0.7414167597899766,
+        "inner_fitted_temperature": 1.0420675527169911,
+        "batch_size_used": 16,
+        "outer_fold_count": 209,
+        "outer_accuracy": 0.722488,
+        "outer_macro_f1": 0.722858,
+        "outer_raw_ece": 0.07449,
+        "outer_cal_ece": 0.07052
+      },
+      {
+        "fold_id": 2,
+        "inner_val_fold": 3,
+        "inner_train_count": 626,
+        "inner_val_count": 208,
+        "best_epoch": 15,
+        "best_inner_val_macro_f1": 0.8058766592378565,
+        "inner_fitted_temperature": 1.1836144605881749,
+        "batch_size_used": 16,
+        "outer_fold_count": 208,
+        "outer_accuracy": 0.735577,
+        "outer_macro_f1": 0.731991,
+        "outer_raw_ece": 0.09219,
+        "outer_cal_ece": 0.07524
+      },
+      {
+        "fold_id": 3,
+        "inner_val_fold": 4,
+        "inner_train_count": 626,
+        "inner_val_count": 208,
+        "best_epoch": 6,
+        "best_inner_val_macro_f1": 0.7399260988522101,
+        "inner_fitted_temperature": 0.8177991706155672,
+        "batch_size_used": 16,
+        "outer_fold_count": 208,
+        "outer_accuracy": 0.798077,
+        "outer_macro_f1": 0.796129,
+        "outer_raw_ece": 0.11441,
+        "outer_cal_ece": 0.06073
+      },
+      {
+        "fold_id": 4,
+        "inner_val_fold": 0,
+        "inner_train_count": 625,
+        "inner_val_count": 209,
+        "best_epoch": 9,
+        "best_inner_val_macro_f1": 0.8069514818988501,
+        "inner_fitted_temperature": 0.9108954181967193,
+        "batch_size_used": 16,
+        "outer_fold_count": 208,
+        "outer_accuracy": 0.697115,
+        "outer_macro_f1": 0.699043,
+        "outer_raw_ece": 0.05168,
+        "outer_cal_ece": 0.06994
+      }
+    ]
+  },
+  "audio_oof": {
+    "modality": "audio",
+    "total_observations": 1009,
+    "unique_observations": 1009,
+    "oof_accuracy": 0.704658,
+    "oof_macro_f1": 0.698973,
+    "oof_raw_ece": 0.14682,
+    "oof_cal_ece": 0.02605,
+    "mean_inner_temperature": 2.098531,
+    "fold_summaries": [
+      {
+        "fold_id": 0,
+        "inner_val_fold": 1,
+        "inner_train_recordings": 605,
+        "inner_val_recordings": 202,
+        "fold_norm_mean": -7.915786,
+        "fold_norm_std": 1.451305,
+        "best_epoch": 30,
+        "best_inner_val_macro_f1": 0.7858209974841595,
+        "inner_fitted_temperature": 1.8621530099165005,
+        "batch_size_used": 4,
+        "outer_fold_count": 202,
+        "outer_accuracy": 0.69802,
+        "outer_macro_f1": 0.69232,
+        "outer_raw_ece": 0.16278,
+        "outer_cal_ece": 0.0592
+      },
+      {
+        "fold_id": 1,
+        "inner_val_fold": 2,
+        "inner_train_recordings": 605,
+        "inner_val_recordings": 202,
+        "fold_norm_mean": -7.938866,
+        "fold_norm_std": 1.432563,
+        "best_epoch": 22,
+        "best_inner_val_macro_f1": 0.705585011291729,
+        "inner_fitted_temperature": 2.1937782745127636,
+        "batch_size_used": 4,
+        "outer_fold_count": 202,
+        "outer_accuracy": 0.762376,
+        "outer_macro_f1": 0.750565,
+        "outer_raw_ece": 0.09834,
+        "outer_cal_ece": 0.10313
+      },
+      {
+        "fold_id": 2,
+        "inner_val_fold": 3,
+        "inner_train_recordings": 605,
+        "inner_val_recordings": 202,
+        "fold_norm_mean": -7.926408,
+        "fold_norm_std": 1.411812,
+        "best_epoch": 29,
+        "best_inner_val_macro_f1": 0.7163056292366636,
+        "inner_fitted_temperature": 2.143367159031399,
+        "batch_size_used": 4,
+        "outer_fold_count": 202,
+        "outer_accuracy": 0.69802,
+        "outer_macro_f1": 0.696999,
+        "outer_raw_ece": 0.16254,
+        "outer_cal_ece": 0.04653
+      },
+      {
+        "fold_id": 3,
+        "inner_val_fold": 4,
+        "inner_train_recordings": 606,
+        "inner_val_recordings": 201,
+        "fold_norm_mean": -7.911869,
+        "fold_norm_std": 1.410218,
+        "best_epoch": 29,
+        "best_inner_val_macro_f1": 0.6968882617590012,
+        "inner_fitted_temperature": 2.3963563828477854,
+        "batch_size_used": 4,
+        "outer_fold_count": 202,
+        "outer_accuracy": 0.683168,
+        "outer_macro_f1": 0.674239,
+        "outer_raw_ece": 0.17418,
+        "outer_cal_ece": 0.09291
+      },
+      {
+        "fold_id": 4,
+        "inner_val_fold": 0,
+        "inner_train_recordings": 606,
+        "inner_val_recordings": 202,
+        "fold_norm_mean": -7.885515,
+        "fold_norm_std": 1.454306,
+        "best_epoch": 18,
+        "best_inner_val_macro_f1": 0.70128087594865,
+        "inner_fitted_temperature": 1.8970019145790145,
+        "batch_size_used": 4,
+        "outer_fold_count": 201,
+        "outer_accuracy": 0.681592,
+        "outer_macro_f1": 0.673853,
+        "outer_raw_ece": 0.14403,
+        "outer_cal_ece": 0.09852
+      }
+    ]
+  },
+  "species_oof_breakdown": [
+    {
+      "species_code": "asikoe2",
+      "image_count": 105,
+      "image_oof_f1": 0.6602,
+      "audio_count": 192,
+      "audio_oof_f1": 0.7868
+    },
+    {
+      "species_code": "bladro1",
+      "image_count": 103,
+      "image_oof_f1": 0.6603,
+      "audio_count": 84,
+      "audio_oof_f1": 0.6296
+    },
+    {
+      "species_code": "blhori1",
+      "image_count": 105,
+      "image_oof_f1": 0.7882,
+      "audio_count": 97,
+      "audio_oof_f1": 0.6829
+    },
+    {
+      "species_code": "comior1",
+      "image_count": 105,
+      "image_oof_f1": 0.7547,
+      "audio_count": 106,
+      "audio_oof_f1": 0.5411
+    },
+    {
+      "species_code": "gybpri1",
+      "image_count": 101,
+      "image_oof_f1": 0.7767,
+      "audio_count": 72,
+      "audio_oof_f1": 0.7838
+    },
+    {
+      "species_code": "houcro1",
+      "image_count": 103,
+      "image_oof_f1": 0.7196,
+      "audio_count": 96,
+      "audio_oof_f1": 0.8449
+    },
+    {
+      "species_code": "putbab1",
+      "image_count": 105,
+      "image_oof_f1": 0.8421,
+      "audio_count": 110,
+      "audio_oof_f1": 0.8
+    },
+    {
+      "species_code": "ruftre2",
+      "image_count": 105,
+      "image_oof_f1": 0.7248,
+      "audio_count": 89,
+      "audio_oof_f1": 0.4773
+    },
+    {
+      "species_code": "tibfly3",
+      "image_count": 105,
+      "image_oof_f1": 0.84,
+      "audio_count": 59,
+      "audio_oof_f1": 0.7863
+    },
+    {
+      "species_code": "whtkin2",
+      "image_count": 105,
+      "image_oof_f1": 0.7826,
+      "audio_count": 104,
+      "audio_oof_f1": 0.657
+    }
+  ],
+  "audio_segment_disagreement": {
+    "mean_disagreement_correct": 0.2318,
+    "mean_disagreement_incorrect": 0.4036,
+    "recordings_with_any_disagreement": 716
+  },
+  "ecological_plausibility_counts": {
+    "SUPPORTED": 1055,
+    "UNUSUAL": 973,
+    "INSUFFICIENT_EVIDENCE": 23
+  },
+  "instruction_dataset": {
+    "total_rows": 2051,
+    "adaption_train_rows": 1709,
+    "adaption_eval_holdout_rows": 342,
+    "assessment_counts": {
+      "AMBIGUOUS": 1475,
+      "KNOWN": 576
+    },
+    "scenario_counts": {
+      "ecologically_unusual_observation": 973,
+      "supported_known_species": 576,
+      "ambiguous_low_confidence": 235,
+      "ambiguous_conflicting_evidence": 126,
+      "additional_verification_required": 118,
+      "insufficient_observation_quality": 23
+    },
+    "priority_counts": {
+      "HIGH": 973,
+      "LOW": 576,
+      "MEDIUM_HIGH": 324,
+      "MEDIUM": 178
+    }
+  },
+  "visualizations_generated": [
+    "adaption_dataset_modality_balance.png",
+    "audio_oof_fold_performance.png",
+    "audio_segment_disagreement_distribution.png",
+    "ecological_plausibility_outcomes.png",
+    "image_oof_fold_performance.png",
+    "instruction_assessment_distribution.png",
+    "instruction_priority_distribution.png",
+    "oof_confidence_distributions.png",
+    "species_oof_f1_comparison.png"
+  ]
+}

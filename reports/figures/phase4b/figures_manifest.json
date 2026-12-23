@@ -1,0 +1,17 @@
+{
+  "generated_figures": [
+    "01_train_vs_val_accuracy.png",
+    "02_train_vs_val_loss.png",
+    "03_validation_macro_f1.png",
+    "04_confusion_matrix.png",
+    "05_normalized_confusion_matrix.png",
+    "06_per_species_performance.png",
+    "07_confidence_distribution.png",
+    "08_calibration_reliability_diagram.png",
+    "09_correctly_classified_spectrograms.png",
+    "10_incorrectly_classified_spectrograms.png",
+    "11_audio_embedding_pca.png",
+    "12_segment_prediction_timeline.png"
+  ],
+  "output_dir": "D:\\ooty hacks\\reports\\figures\\phase4b"
+}

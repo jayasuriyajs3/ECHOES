@@ -1,0 +1,11 @@
+species_code,common_name,scientific_name,precision,recall,f1_score,support
+asikoe2,Asian Koel,Eudynamys scolopaceus,0.925,0.9024,0.9136,41
+bladro1,Black Drongo,Dicrurus macrocercus,0.6316,0.6,0.6154,20
+blhori1,Black-hooded Oriole,Oriolus xanthornus,0.6667,0.9524,0.7843,21
+comior1,Common Iora,Aegithina tiphia,0.5357,0.5769,0.5556,26
+gybpri1,Gray-breasted Prinia,Prinia hodgsonii,0.84,0.913,0.875,23
+houcro1,House Crow,Corvus splendens,0.75,0.7143,0.7317,21
+putbab1,Puff-throated Babbler,Pellorneum ruficeps,0.8,0.6957,0.7442,23
+ruftre2,Rufous Treepie,Dendrocitta vagabunda,0.8095,0.8947,0.85,19
+tibfly3,Tickell's Blue Flycatcher,Cyornis tickelliae,1.0,0.7727,0.8718,22
+whtkin2,White-throated Kingfisher,Halcyon smyrnensis,0.8421,0.6957,0.7619,23

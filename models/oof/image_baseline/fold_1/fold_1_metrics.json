@@ -1,0 +1,160 @@
+{
+  "fold_id": 1,
+  "inner_val_fold": 2,
+  "inner_train_count": 625,
+  "inner_val_count": 208,
+  "best_epoch": 8,
+  "best_inner_val_macro_f1": 0.7414167597899766,
+  "inner_fitted_temperature": 1.0420675527169911,
+  "batch_size_used": 16,
+  "history": [
+    {
+      "epoch": 1,
+      "stage": 1,
+      "train_loss": 1.76702734375,
+      "train_acc": 0.4736,
+      "val_loss": 1.3046886737530048,
+      "val_acc": 0.6682692307692307,
+      "val_macro_f1": 0.6679863650734695,
+      "duration_sec": 15.08,
+      "peak_gpu_mb": 137.9
+    },
+    {
+      "epoch": 2,
+      "stage": 1,
+      "train_loss": 1.0215482421875,
+      "train_acc": 0.76,
+      "val_loss": 0.9835604154146634,
+      "val_acc": 0.6971153846153846,
+      "val_macro_f1": 0.694702269074286,
+      "duration_sec": 15.22,
+      "peak_gpu_mb": 137.9
+    },
+    {
+      "epoch": 3,
+      "stage": 1,
+      "train_loss": 0.7502728454589844,
+      "train_acc": 0.8512,
+      "val_loss": 0.8862831409160907,
+      "val_acc": 0.7211538461538461,
+      "val_macro_f1": 0.7176482653495037,
+      "duration_sec": 14.5,
+      "peak_gpu_mb": 137.9
+    },
+    {
+      "epoch": 4,
+      "stage": 1,
+      "train_loss": 0.6367804397583008,
+      "train_acc": 0.8656,
+      "val_loss": 0.8485562251164362,
+      "val_acc": 0.7403846153846154,
+      "val_macro_f1": 0.7372880885628806,
+      "duration_sec": 14.27,
+      "peak_gpu_mb": 137.9
+    },
+    {
+      "epoch": 5,
+      "stage": 1,
+      "train_loss": 0.5829376525878907,
+      "train_acc": 0.8864,
+      "val_loss": 0.8397771028371958,
+      "val_acc": 0.7403846153846154,
+      "val_macro_f1": 0.7373162731804976,
+      "duration_sec": 15.93,
+      "peak_gpu_mb": 137.9
+    },
+    {
+      "epoch": 6,
+      "stage": 2,
+      "train_loss": 0.5473428695678711,
+      "train_acc": 0.8672,
+      "val_loss": 0.7685772455655612,
+      "val_acc": 0.7355769230769231,
+      "val_macro_f1": 0.7333211617698668,
+      "duration_sec": 15.01,
+      "peak_gpu_mb": 186.1
+    },
+    {
+      "epoch": 7,
+      "stage": 2,
+      "train_loss": 0.43105542068481445,
+      "train_acc": 0.8912,
+      "val_loss": 0.7431562130267804,
+      "val_acc": 0.7403846153846154,
+      "val_macro_f1": 0.7375351057686597,
+      "duration_sec": 14.32,
+      "peak_gpu_mb": 186.1
+    },
+    {
+      "epoch": 8,
+      "stage": 2,
+      "train_loss": 0.39225350189208985,
+      "train_acc": 0.9056,
+      "val_loss": 0.7317464168255146,
+      "val_acc": 0.7451923076923077,
+      "val_macro_f1": 0.7414167597899766,
+      "duration_sec": 14.61,
+      "peak_gpu_mb": 186.1
+    },
+    {
+      "epoch": 9,
+      "stage": 2,
+      "train_loss": 0.3469284885406494,
+      "train_acc": 0.912,
+      "val_loss": 0.7320197958212632,
+      "val_acc": 0.7355769230769231,
+      "val_macro_f1": 0.7310534529980983,
+      "duration_sec": 14.61,
+      "peak_gpu_mb": 186.1
+    },
+    {
+      "epoch": 10,
+      "stage": 2,
+      "train_loss": 0.29081990852355954,
+      "train_acc": 0.928,
+      "val_loss": 0.7393993735313416,
+      "val_acc": 0.7403846153846154,
+      "val_macro_f1": 0.7355231858888838,
+      "duration_sec": 14.6,
+      "peak_gpu_mb": 186.1
+    },
+    {
+      "epoch": 11,
+      "stage": 2,
+      "train_loss": 0.26454096603393557,
+      "train_acc": 0.9328,
+      "val_loss": 0.7384053262380453,
+      "val_acc": 0.7403846153846154,
+      "val_macro_f1": 0.7347743287317771,
+      "duration_sec": 14.3,
+      "peak_gpu_mb": 186.1
+    },
+    {
+      "epoch": 12,
+      "stage": 2,
+      "train_loss": 0.23895261306762694,
+      "train_acc": 0.9552,
+      "val_loss": 0.7450142319385822,
+      "val_acc": 0.7307692307692307,
+      "val_macro_f1": 0.7247090717090716,
+      "duration_sec": 14.24,
+      "peak_gpu_mb": 186.1
+    },
+    {
+      "epoch": 13,
+      "stage": 2,
+      "train_loss": 0.19898266773223877,
+      "train_acc": 0.9616,
+      "val_loss": 0.7516752573160025,
+      "val_acc": 0.7355769230769231,
+      "val_macro_f1": 0.7279585390679008,
+      "duration_sec": 14.76,
+      "peak_gpu_mb": 186.1
+    }
+  ],
+  "outer_fold_count": 209,
+  "outer_accuracy": 0.722488,
+  "outer_macro_f1": 0.722858,
+  "outer_raw_ece": 0.07449,
+  "outer_cal_ece": 0.07052
+}

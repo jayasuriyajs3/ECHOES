@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-22T16:36:50.125557+00:00",
+  "method": "scalar_temperature_scaling",
+  "validation_caveat": "Known validation data was also used for early stopping and checkpoint selection; both grouped cross-fitted out-of-fold validation estimates and full-validation final deployment temperatures are reported separately.",
+  "image": {
+    "final_temperature": 1.25628,
+    "cross_fitted_mean_temperature": 1.25301,
+    "fold_temperatures": [
+      1.24562,
+      1.19533,
+      1.19801,
+      1.29709,
+      1.32901
+    ],
+    "validation_samples": 231
+  },
+  "audio": {
+    "final_temperature": 2.33808,
+    "cross_fitted_mean_temperature": 2.3205,
+    "fold_temperatures": [
+      2.45354,
+      1.94734,
+      2.43896,
+      2.41989,
+      2.34279
+    ],
+    "validation_samples": 239
+  }
+}

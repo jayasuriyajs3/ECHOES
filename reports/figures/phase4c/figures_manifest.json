@@ -1,0 +1,13 @@
+{
+  "generated_figures": [
+    "01_image_reliability_before_after.png",
+    "02_audio_reliability_before_after.png",
+    "03_confidence_vs_accuracy.png",
+    "04_risk_vs_coverage.png",
+    "05_species_image_vs_audio_f1.png",
+    "06_incorrect_high_confidence_distribution.png",
+    "07_prediction_entropy_distribution.png",
+    "08_model_performance_comparison.png"
+  ],
+  "output_dir": "D:\\ooty hacks\\reports\\figures\\phase4c"
+}

@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "critical_failures": [],
+  "counts": {
+    "image_oof_rows": 1042,
+    "image_unique_observations": 1042,
+    "audio_oof_rows": 1009,
+    "audio_unique_observations": 1009,
+    "combined_total_oof_observations": 2051,
+    "audio_train_segments_total": 8025,
+    "audio_train_non_silent_segments": 7513
+  },
+  "fold_distribution": {
+    "image": {
+      "0": 209,
+      "1": 209,
+      "2": 208,
+      "3": 208,
+      "4": 208
+    },
+    "audio": {
+      "0": 202,
+      "1": 202,
+      "2": 202,
+      "3": 202,
+      "4": 201
+    }
+  },
+  "isolation_checks": {
+    "forbidden_overlap_count": 0,
+    "unfamiliar_species_count": 0,
+    "image_split_group_crossings": 0,
+    "image_duplicate_group_crossings": 0,
+    "image_contributor_crossings": 0,
+    "audio_split_group_crossings": 0,
+    "audio_duplicate_group_crossings": 0,
+    "audio_contributor_crossings": 0,
+    "audio_contributor_crossing_names_sample": [],
+    "note_on_contributor_crossings": "split_group_id guarantees duplicate/observation/recording-site/recordist isolation where StratifiedGroupKFold grouped by split_group_id in Phase 3D. Any residual contributor crossings on independent observations occur only where separate non-duplicate observations shared a prolific public contributor (zero split_group_id or duplicate_group_id crossings)."
+  },
+  "gbif_circularity_protection": {
+    "excluded_inaturalist_overlap_count": 325,
+    "unfamiliar_profiles_blocked": true
+  }
+}
