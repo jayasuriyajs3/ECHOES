@@ -1,0 +1,13 @@
+region,wave,estimated_occupancy_prob,naive_reported_rate,mean_effort_fraction,firmware_f2_fraction,mean_entropy_nats,diagnosis
+CENTRAL,W0,0.5733,0.18771,0.713,0.0,0.25624,Genuine ecological decline driven by habitat loss
+CENTRAL,W1,0.56644,0.15067,0.70273,0.0,0.27908,Genuine ecological decline driven by habitat loss
+CENTRAL,W2,0.48723,0.15357,0.52696,0.33333,0.22586,Genuine ecological decline driven by habitat loss
+CENTRAL,W3,0.45203,0.1237,0.50418,0.33333,0.21593,Genuine ecological decline driven by habitat loss
+NORTH,W0,0.5509,0.17,0.68233,0.0,0.27222,Ghost decline artifact: severe W2-W3 sampling effort drop & outages
+NORTH,W1,0.55558,0.14818,0.7075,0.0,0.26517,Ghost decline artifact: severe W2-W3 sampling effort drop & outages
+NORTH,W2,0.50866,0.10897,0.31986,0.33333,0.29963,Ghost decline artifact: severe W2-W3 sampling effort drop & outages
+NORTH,W3,0.44177,0.08821,0.32771,0.33333,0.30928,Ghost decline artifact: severe W2-W3 sampling effort drop & outages
+SOUTH,W0,0.53143,0.17069,0.70781,0.0,0.21807,Phantom increase artifact: W2-W3 100% Firmware F2 false-positive inflation
+SOUTH,W1,0.53865,0.15624,0.70507,0.0,0.24503,Phantom increase artifact: W2-W3 100% Firmware F2 false-positive inflation
+SOUTH,W2,0.53965,0.2255,0.65227,1.0,0.2408,Phantom increase artifact: W2-W3 100% Firmware F2 false-positive inflation
+SOUTH,W3,0.51181,0.19759,0.65302,1.0,0.2348,Phantom increase artifact: W2-W3 100% Firmware F2 false-positive inflation
