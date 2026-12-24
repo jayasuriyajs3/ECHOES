@@ -8,6 +8,7 @@ ENV/
 .env
 .env.*
 !.env.example
+!.env.production.example
 *.pem
 *.key
 secrets/
@@ -53,6 +54,10 @@ models/checkpoints/**
 # Logs, experiments & large artifacts
 logs/
 *.log
+data/
+*.db
+*.db-wal
+*.db-shm
 experiments/runs/
 experiments/artifacts/
 ghost_population/outputs/**
@@ -65,6 +70,8 @@ ghost_population/outputs/**
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
+frontend/test-results/
+*.tsbuildinfo
 
 # OS & IDE files
 .DS_Store

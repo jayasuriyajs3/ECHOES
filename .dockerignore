@@ -1,0 +1,44 @@
+# Exclude local dev, datasets, training runs & credentials from Docker build context
+.git/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+!.env.example
+data/
+logs/
+reports/
+notebooks/
+experiments/
+tests/
+frontend/
+ghost_population/
+docs/
+references/
+
+# Exclude large training/evaluation datasets while keeping exact required runtime files
+datasets/raw/
+datasets/interim/
+datasets/splits/
+datasets/synthetic/
+datasets/adaption/
+datasets/processed/embeddings/
+datasets/processed/ecological/
+datasets/metadata/*.csv
+datasets/metadata/unfamiliar_ecological_profiles.json
+datasets/metadata/species_ecological_profiles.json
+
+# Exclude OOF checkpoints & training logs while preserving inference checkpoints
+models/oof/
+models/checkpoints/
+models/pretrained/
+**/last_checkpoint.pt
+models/trained/image_baseline/*.json
+!models/trained/image_baseline/class_mapping.json
+models/trained/image_baseline/*.csv
+models/trained/audio_baseline/*.json
+!models/trained/audio_baseline/class_mapping.json
+models/trained/audio_baseline/*.csv

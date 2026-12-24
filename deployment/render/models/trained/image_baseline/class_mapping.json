@@ -1,0 +1,90 @@
+{
+  "num_classes": 10,
+  "closed_set_known_only": true,
+  "species_to_idx": {
+    "asikoe2": 0,
+    "bladro1": 1,
+    "blhori1": 2,
+    "comior1": 3,
+    "gybpri1": 4,
+    "houcro1": 5,
+    "putbab1": 6,
+    "ruftre2": 7,
+    "tibfly3": 8,
+    "whtkin2": 9
+  },
+  "idx_to_species": {
+    "0": "asikoe2",
+    "1": "bladro1",
+    "2": "blhori1",
+    "3": "comior1",
+    "4": "gybpri1",
+    "5": "houcro1",
+    "6": "putbab1",
+    "7": "ruftre2",
+    "8": "tibfly3",
+    "9": "whtkin2"
+  },
+  "species_metadata": {
+    "asikoe2": {
+      "class_idx": 0,
+      "common_name": "Asian Koel",
+      "scientific_name": "Eudynamys scolopaceus",
+      "role": "KNOWN"
+    },
+    "bladro1": {
+      "class_idx": 1,
+      "common_name": "Black Drongo",
+      "scientific_name": "Dicrurus macrocercus",
+      "role": "KNOWN"
+    },
+    "blhori1": {
+      "class_idx": 2,
+      "common_name": "Black-hooded Oriole",
+      "scientific_name": "Oriolus xanthornus",
+      "role": "KNOWN"
+    },
+    "comior1": {
+      "class_idx": 3,
+      "common_name": "Common Iora",
+      "scientific_name": "Aegithina tiphia",
+      "role": "KNOWN"
+    },
+    "gybpri1": {
+      "class_idx": 4,
+      "common_name": "Gray-breasted Prinia",
+      "scientific_name": "Prinia hodgsonii",
+      "role": "KNOWN"
+    },
+    "houcro1": {
+      "class_idx": 5,
+      "common_name": "House Crow",
+      "scientific_name": "Corvus splendens",
+      "role": "KNOWN"
+    },
+    "putbab1": {
+      "class_idx": 6,
+      "common_name": "Puff-throated Babbler",
+      "scientific_name": "Pellorneum ruficeps",
+      "role": "KNOWN"
+    },
+    "ruftre2": {
+      "class_idx": 7,
+      "common_name": "Rufous Treepie",
+      "scientific_name": "Dendrocitta vagabunda",
+      "role": "KNOWN"
+    },
+    "tibfly3": {
+      "class_idx": 8,
+      "common_name": "Tickell's Blue Flycatcher",
+      "scientific_name": "Cyornis tickelliae",
+      "role": "KNOWN"
+    },
+    "whtkin2": {
+      "class_idx": 9,
+      "common_name": "White-throated Kingfisher",
+      "scientific_name": "Halcyon smyrnensis",
+      "role": "KNOWN"
+    }
+  }
+}

@@ -7,9 +7,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-import pandas as pd
 from PIL import Image, ImageOps
-from tqdm import tqdm
 
 IMAGENET_MEAN = (0.485, 0.456, 0.406)
 IMAGENET_STD = (0.229, 0.224, 0.225)
@@ -109,6 +107,9 @@ def fit_training_image_normalization_stats(
     show_progress: bool = True,
 ) -> dict[str, Any]:
     """Compute exact per-channel RGB mean & std strictly from the image_train split."""
+    import pandas as pd
+    from tqdm import tqdm
+
     if image_train_df.empty:
         return {
             "config": asdict(cfg),
@@ -174,6 +175,8 @@ class LazyPreprocessedImageDataset:
         cfg: ImagePreprocessConfig | None = None,
         label_to_idx: dict[str, int] | None = None,
     ) -> None:
+        import pandas as pd
+
         self.df = pd.read_csv(manifest_csv, low_memory=False)
         self.project_root = Path(project_root)
         self.cfg = cfg or ImagePreprocessConfig()

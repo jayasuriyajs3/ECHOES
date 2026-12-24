@@ -1,0 +1,342 @@
+export type AssessmentCategory =
+  | 'KNOWN'
+  | 'AMBIGUOUS'
+  | 'POTENTIALLY_UNFAMILIAR'
+  | 'NOISE'
+  | 'INSUFFICIENT_EVIDENCE';
+
+export type PriorityLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
+
+export interface ApiEnvelope<T> {
+  success: boolean;
+  request_id: string;
+  timestamp: string;
+  session_id: string | null;
+  data: T;
+}
+
+export interface ApiErrorEnvelope {
+  success: false;
+  request_id: string;
+  timestamp: string;
+  error: {
+    code: string;
+    message: string;
+    details?: unknown;
+  };
+}
+
+export interface HealthData {
+  status: string;
+  service: string;
+  version: string;
+  environment: string;
+  torch_version: string;
+}
+
+export interface ReadyData {
+  ready: boolean;
+  database_connected: boolean;
+  artifacts_verified: boolean;
+  verified_artifact_count: number;
+  models_loaded: {
+    image: boolean;
+    audio: boolean;
+  };
+  device: string;
+}
+
+export interface SpeciesItem {
+  species_code: string;
+  class_idx: number;
+  common_name: string;
+  scientific_name: string;
+  order: string;
+  family: string;
+  role: string;
+}
+
+export interface SpeciesResponseData {
+  region_focus: string[];
+  total_known_species: number;
+  open_set_categories: AssessmentCategory[];
+  species: SpeciesItem[];
+}
+
+export interface ModelInfoData {
+  device: string;
+  num_known_classes: number;
+  classes: string[];
+  image_model: {
+    architecture: string;
+    checkpoint: string;
+    temperature: number;
+    input_size: number[];
+    open_set_thresholds: Record<string, unknown>;
+  };
+  audio_model: {
+    architecture: string;
+    checkpoint: string;
+    temperature: number;
+    sample_rate_hz: number;
+    n_mels: number;
+    segment_duration_sec: number;
+    open_set_thresholds: Record<string, unknown>;
+  };
+  ecological_lookup: {
+    source: string;
+    unfamiliar_profiles_blocked: boolean;
+  };
+  explanation_provider: {
+    configured_mode: string;
+    active_provider: string;
+    adaption_ai_connected: boolean;
+    adaption_dataset_validation?: {
+      available: boolean;
+      dataset_name?: string;
+      dataset_id?: string;
+      adaption_inference_model_connected?: boolean;
+      fine_tuning_started?: boolean;
+      platform_reported_metrics?: Record<string, unknown>;
+      locally_measured_metrics?: Record<string, unknown>;
+      fine_tuning_readiness?: Record<string, unknown>;
+      final_curated_dataset?: {
+        available?: boolean;
+        composition?: {
+          original_training_total?: number;
+          baseline_retained?: number;
+          enhanced_incorporated?: number;
+          final_dataset_total?: number;
+        };
+        validation?: {
+          unique_contexts?: number;
+          duplicate_contexts?: number;
+          holdout_rows?: number;
+          holdout_leakage_count?: number;
+          valid_chat_records?: number;
+        };
+        fine_tuning_readiness?: {
+          ready_for_offline_sft?: boolean;
+          dataset_enhancement_only?: boolean;
+          recommended_export_format?: string;
+        };
+      };
+    };
+  };
+}
+
+export interface SpeciesPrediction {
+  species_code: string;
+  common_name: string;
+  scientific_name: string;
+  calibrated_prob: number;
+  raw_prob: number;
+}
+
+export interface QualityReport {
+  decoding_status: string;
+  severity: 'OK' | 'CAUTION' | 'POOR' | 'CORRUPTED';
+  flags: string[];
+  metrics: Record<string, number | string | null>;
+}
+
+export interface AudioSegmentStats {
+  total_segments: number;
+  usable_non_silent_segments: number;
+  silent_segments: number;
+  segment_agreement_ratio: number;
+  segment_disagreement_score: number;
+  segment_mean_entropy: number;
+  segment_unique_top1_classes: number;
+  has_segment_disagreement: boolean;
+}
+
+export interface ModalityPrediction {
+  modality: 'image' | 'audio';
+  status: 'OK' | 'MISSING' | 'ERROR';
+  source_path: string | null;
+  predicted_species: string | null;
+  common_name: string | null;
+  scientific_name: string | null;
+  top3_predictions: SpeciesPrediction[];
+  calibrated_confidence: number | null;
+  raw_confidence: number | null;
+  margin_top1_vs_top2: number | null;
+  entropy: number | null;
+  normalized_entropy: number | null;
+  raw_logits: number[] | null;
+  embedding_dim: number | null;
+  nearest_prototype_species: string | null;
+  max_prototype_cosine_similarity: number | null;
+  prototype_cosine_distance: number | null;
+  predicted_class_cosine_distance: number | null;
+  audio_segment_stats: AudioSegmentStats | null;
+  quality: QualityReport;
+  temperature_used: number | null;
+  latency_ms: number | null;
+  checkpoint_path: string | null;
+  error_message: string | null;
+}
+
+export interface OpenSetDecision {
+  modality: 'image' | 'audio';
+  assessment: AssessmentCategory;
+  novelty_score: number;
+  confidence_uncertainty: number;
+  entropy_component: number;
+  prototype_distance_component: number;
+  calibrated_confidence: number;
+  margin_top1_vs_top2: number;
+  prototype_cosine_distance: number;
+  thresholds_used: Record<string, unknown>;
+  reasons: string[];
+}
+
+export interface EcologicalSummary {
+  species_code: string | null;
+  interpretation: string;
+  geographic_support: string;
+  seasonal_support: string;
+  elevation_compatibility: string;
+  habitat_support: string;
+  reference_sample_size: number;
+  data_completeness: Record<string, number>;
+  supporting_evidence: string[];
+  limitations: string[];
+}
+
+export interface InvestigationData {
+  observation_id: string;
+  assessment: AssessmentCategory;
+  candidate_species: string | null;
+  common_name: string | null;
+  scientific_name: string | null;
+  top3_per_modality: Record<string, SpeciesPrediction[]>;
+  top_three_candidates?: Record<string, SpeciesPrediction[]>;
+  confidence: number;
+  uncertainty_entropy: number;
+  uncertainty_margin: number;
+  image_evidence: ModalityPrediction | null;
+  audio_evidence: ModalityPrediction | null;
+  image_open_set: OpenSetDecision | null;
+  audio_open_set: OpenSetDecision | null;
+  ecological_plausibility: EcologicalSummary | null;
+  evidence_agreement: string;
+  investigation_priority: PriorityLevel;
+  explanation: string;
+  explanation_source: string;
+  recommended_next_action: string;
+  model_and_threshold_provenance: Record<string, unknown>;
+  warnings: string[];
+  created_at?: string;
+  latitude?: number | null;
+  longitude?: number | null;
+  location_name?: string | null;
+  observation_timestamp?: string | null;
+  user_notes?: string | null;
+  processing_time_ms?: number;
+}
+
+export interface ObservationListItem {
+  observation_id: string;
+  created_at: string;
+  modality: 'image' | 'audio' | 'multimodal';
+  image_filename: string | null;
+  audio_filename: string | null;
+  location_name: string | null;
+  observation_timestamp: string | null;
+  assessment: AssessmentCategory;
+  candidate_species: string | null;
+  common_name: string | null;
+  scientific_name: string | null;
+  confidence: number;
+  evidence_agreement: string;
+  investigation_priority: PriorityLevel;
+  recommended_action: string;
+  processing_time_ms: number;
+}
+
+export interface PaginatedObservationsData {
+  total: number;
+  limit: number;
+  offset: number;
+  items: ObservationListItem[];
+}
+
+export interface DashboardSummaryData {
+  total_observations: number;
+  known_observations: number;
+  potentially_unfamiliar_observations: number;
+  ambiguous_observations: number;
+  noise_observations: number;
+  insufficient_evidence_observations: number;
+  high_priority_investigations: number;
+  unfamiliar_clusters_count: number;
+  recurring_unfamiliar_clusters_count: number;
+  active_alerts_count: number;
+  average_inference_time_ms: number;
+  modality_usage: {
+    image_only: number;
+    audio_only: number;
+    multimodal: number;
+  };
+}
+
+export interface SpeciesDistributionItem {
+  species_code: string;
+  common_name: string;
+  scientific_name: string;
+  count: number;
+  mean_confidence: number;
+}
+
+export interface AssessmentDistributionItem {
+  assessment: AssessmentCategory;
+  count: number;
+}
+
+export interface TimelineItem {
+  date: string;
+  total: number;
+  known: number;
+  potentially_unfamiliar: number;
+  ambiguous: number;
+  noise: number;
+  insufficient_evidence: number;
+}
+
+export interface UnfamiliarCluster {
+  cluster_id: string;
+  modality: 'image' | 'audio';
+  num_related_observations: number;
+  is_recurring_group: boolean;
+  mean_cosine_similarity: number;
+  min_pairwise_cosine_similarity: number;
+  representative_observation_id: string;
+  observation_ids: string[];
+  timestamps: Array<string | null>;
+  similarity_evidence: string;
+  investigation_recommendation: string;
+}
+
+export interface AlertItem {
+  alert_id: number;
+  observation_id: string;
+  priority: PriorityLevel;
+  assessment: AssessmentCategory;
+  candidate_species: string | null;
+  title: string;
+  message: string;
+  is_acknowledged: boolean;
+  created_at: string;
+}
+
+export interface ReportMetadataData {
+  observation_id: string;
+  created_at: string;
+  location_name: string | null;
+  observation_timestamp: string | null;
+  user_notes: string | null;
+  download_url: string;
+  report: InvestigationData;
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "opset_version": 17,
+  "image_model": {
+    "path": "models/onnx/image_model.onnx",
+    "source_checkpoint": "models/trained/image_baseline/best_model.pt",
+    "input_shape": [
+      "batch",
+      3,
+      224,
+      224
+    ],
+    "outputs": [
+      "logits",
+      "embeddings"
+    ],
+    "size_bytes": 16072251,
+    "sha256": "3af93bb5bf46b19d8baa9c70839d68195a1a0ef0592fe6fe191fa4fb851c9398"
+  },
+  "audio_model": {
+    "path": "models/onnx/audio_segment_model.onnx",
+    "source_checkpoint": "models/trained/audio_baseline/best_model.pt",
+    "input_shape": [
+      "segments",
+      1,
+      128,
+      501
+    ],
+    "outputs": [
+      "logits",
+      "embeddings"
+    ],
+    "mil_pooling": "topk_mean",
+    "topk_fraction": 0.5,
+    "size_bytes": 16069953,
+    "sha256": "3260edf419a8a98f52d8f169e4b5523a40fa243dd1ded88217b06c9377f92293"
+  }
+}

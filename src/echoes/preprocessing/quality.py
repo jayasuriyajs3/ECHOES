@@ -9,11 +9,9 @@ from typing import Any
 
 import imagehash
 import numpy as np
-import pandas as pd
 from PIL import Image, ImageOps
 from scipy import ndimage, signal
 import soundfile as sf
-from tqdm import tqdm
 
 # Documented quality thresholds (used strictly for flagging, never silent discarding)
 AUDIO_THRESHOLDS = {
@@ -298,6 +296,9 @@ def assess_audio_corpus(
     show_progress: bool = True,
 ) -> pd.DataFrame:
     """Run audio quality inspection across all registered audio observations."""
+    import pandas as pd
+    from tqdm import tqdm
+
     aud_df = registry_df[registry_df["modality"] == "audio"].copy()
     sec_map: dict[str, str] = {}
     url_map: dict[str, str] = {}
@@ -366,6 +367,9 @@ def assess_image_corpus(
     show_progress: bool = True,
 ) -> pd.DataFrame:
     """Run visual quality inspection across all registered image observations."""
+    import pandas as pd
+    from tqdm import tqdm
+
     img_df = registry_df[registry_df["modality"] == "image"].copy()
     contrib_id_map: dict[str, str] = {}
     obs_url_map: dict[str, str] = {}

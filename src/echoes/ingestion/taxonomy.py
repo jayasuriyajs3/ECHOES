@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
+import math
 import re
 import unicodedata
 from pathlib import Path
 from typing import Any
-
-import pandas as pd
 
 
 def normalize_species_name(name: str | None) -> str:
@@ -16,7 +15,7 @@ def normalize_species_name(name: str | None) -> str:
     Strips accents/diacritics, collapses whitespace, removes parenthetical
     annotations, and lowercases the result.
     """
-    if name is None or (isinstance(name, float) and pd.isna(name)):
+    if name is None or (isinstance(name, float) and math.isnan(name)):
         return ""
     text = unicodedata.normalize("NFKD", str(name))
     text = "".join(ch for ch in text if not unicodedata.combining(ch))
@@ -37,6 +36,8 @@ def normalize_scientific_binomial(scientific_name: str | None) -> str:
 
 def load_ebird_taxonomy(taxonomy_csv: Path) -> pd.DataFrame:
     """Load eBird taxonomy CSV and add normalized lookup keys."""
+    import pandas as pd
+
     df = pd.read_csv(taxonomy_csv, low_memory=False)
     df["norm_sci_name"] = df["SCI_NAME"].map(normalize_species_name)
     df["norm_binomial"] = df["SCI_NAME"].map(normalize_scientific_binomial)

@@ -9,10 +9,8 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-import pandas as pd
 from scipy import signal
 import soundfile as sf
-from tqdm import tqdm
 
 
 @dataclass(frozen=True)
@@ -204,6 +202,9 @@ def build_audio_segments_and_train_stats(
     show_progress: bool = True,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Build weak-label-aware segment manifest across audio splits and fit TRAIN-only mel stats."""
+    import pandas as pd
+    from tqdm import tqdm
+
     qa_map = audio_qa_df.set_index("observation_id").to_dict(orient="index")
     mel_fb = build_mel_filterbank(cfg.sample_rate_hz, cfg.n_fft, cfg.n_mels, cfg.fmin_hz, cfg.fmax_hz)
 

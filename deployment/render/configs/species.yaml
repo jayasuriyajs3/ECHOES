@@ -1,0 +1,266 @@
+region:
+  primary_focus:
+  - Western Ghats
+  - Nilgiris
+  taxonomic_focus: Aves (Birds)
+selection_criteria:
+  require_real_audio: true
+  require_real_images: true
+  require_ecological_metadata: true
+  minimum_samples_per_modality:
+    known_audio_min: 100
+    known_image_min: 150
+    unfamiliar_audio_min: 45
+    unfamiliar_image_min: 100
+species:
+- primary_label: blhori1
+  common_name: Black-hooded Oriole
+  scientific_name: Oriolus xanthornus
+  ebird_order: Passeriformes
+  ebird_family: Oriolidae (Old World Orioles)
+  inat_taxon_id: 7875
+  role: KNOWN
+  verified_audio_primary: 141
+  verified_audio_secondary_only: 16
+  verified_audio_authors: 64
+  verified_audio_wg_bbox: 50
+  verified_inat_eligible_photos: 2671
+  verified_inat_india_photos: 1604
+  verified_inat_wg_photos: 772
+  downloaded_validated_images: 0
+  composite_score: 98.66
+- primary_label: ruftre2
+  common_name: Rufous Treepie
+  scientific_name: Dendrocitta vagabunda
+  ebird_order: Passeriformes
+  ebird_family: Corvidae (Crows, Jays, and Magpies)
+  inat_taxon_id: 8305
+  role: KNOWN
+  verified_audio_primary: 127
+  verified_audio_secondary_only: 7
+  verified_audio_authors: 66
+  verified_audio_wg_bbox: 42
+  verified_inat_eligible_photos: 3900
+  verified_inat_india_photos: 3558
+  verified_inat_wg_photos: 1414
+  downloaded_validated_images: 0
+  composite_score: 97.34
+- primary_label: houcro1
+  common_name: House Crow
+  scientific_name: Corvus splendens
+  ebird_order: Passeriformes
+  ebird_family: Corvidae (Crows, Jays, and Magpies)
+  inat_taxon_id: 8031
+  role: KNOWN
+  verified_audio_primary: 139
+  verified_audio_secondary_only: 179
+  verified_audio_authors: 67
+  verified_audio_wg_bbox: 37
+  verified_inat_eligible_photos: 15168
+  verified_inat_india_photos: 6779
+  verified_inat_wg_photos: 3550
+  downloaded_validated_images: 0
+  composite_score: 94.91
+- primary_label: bladro1
+  common_name: Black Drongo
+  scientific_name: Dicrurus macrocercus
+  ebird_order: Passeriformes
+  ebird_family: Dicruridae (Drongos)
+  inat_taxon_id: 8277
+  role: KNOWN
+  verified_audio_primary: 125
+  verified_audio_secondary_only: 7
+  verified_audio_authors: 68
+  verified_audio_wg_bbox: 34
+  verified_inat_eligible_photos: 15873
+  verified_inat_india_photos: 7013
+  verified_inat_wg_photos: 3926
+  downloaded_validated_images: 0
+  composite_score: 94.62
+- primary_label: gybpri1
+  common_name: Gray-breasted Prinia
+  scientific_name: Prinia hodgsonii
+  ebird_order: Passeriformes
+  ebird_family: Cisticolidae (Cisticolas and Allies)
+  inat_taxon_id: 7724
+  role: KNOWN
+  verified_audio_primary: 115
+  verified_audio_secondary_only: 8
+  verified_audio_authors: 46
+  verified_audio_wg_bbox: 33
+  verified_inat_eligible_photos: 1293
+  verified_inat_india_photos: 983
+  verified_inat_wg_photos: 564
+  downloaded_validated_images: 0
+  composite_score: 94.55
+- primary_label: tibfly3
+  common_name: Tickell's Blue Flycatcher
+  scientific_name: Cyornis tickelliae
+  ebird_order: Passeriformes
+  ebird_family: Muscicapidae (Old World Flycatchers)
+  inat_taxon_id: 979677
+  role: KNOWN
+  verified_audio_primary: 104
+  verified_audio_secondary_only: 12
+  verified_audio_authors: 48
+  verified_audio_wg_bbox: 38
+  verified_inat_eligible_photos: 2175
+  verified_inat_india_photos: 1953
+  verified_inat_wg_photos: 1571
+  downloaded_validated_images: 0
+  composite_score: 94.34
+- primary_label: asikoe2
+  common_name: Asian Koel
+  scientific_name: Eudynamys scolopaceus
+  ebird_order: Cuculiformes
+  ebird_family: Cuculidae (Cuckoos)
+  inat_taxon_id: 204510
+  role: KNOWN
+  verified_audio_primary: 275
+  verified_audio_secondary_only: 95
+  verified_audio_authors: 148
+  verified_audio_wg_bbox: 59
+  verified_inat_eligible_photos: 9184
+  verified_inat_india_photos: 3554
+  verified_inat_wg_photos: 2124
+  downloaded_validated_images: 0
+  composite_score: 94.21
+- primary_label: comior1
+  common_name: Common Iora
+  scientific_name: Aegithina tiphia
+  ebird_order: Passeriformes
+  ebird_family: Aegithinidae (Ioras)
+  inat_taxon_id: 7938
+  role: KNOWN
+  verified_audio_primary: 219
+  verified_audio_secondary_only: 28
+  verified_audio_authors: 85
+  verified_audio_wg_bbox: 42
+  verified_inat_eligible_photos: 4801
+  verified_inat_india_photos: 1726
+  verified_inat_wg_photos: 1145
+  downloaded_validated_images: 0
+  composite_score: 93.3
+- primary_label: putbab1
+  common_name: Puff-throated Babbler
+  scientific_name: Pellorneum ruficeps
+  ebird_order: Passeriformes
+  ebird_family: Pellorneidae (Ground Babblers and Allies)
+  inat_taxon_id: 15093
+  role: KNOWN
+  verified_audio_primary: 224
+  verified_audio_secondary_only: 23
+  verified_audio_authors: 90
+  verified_audio_wg_bbox: 52
+  verified_inat_eligible_photos: 1305
+  verified_inat_india_photos: 694
+  verified_inat_wg_photos: 410
+  downloaded_validated_images: 0
+  composite_score: 93.28
+- primary_label: whtkin2
+  common_name: White-throated Kingfisher
+  scientific_name: Halcyon smyrnensis
+  ebird_order: Coraciiformes
+  ebird_family: Alcedinidae (Kingfishers)
+  inat_taxon_id: 204519
+  role: KNOWN
+  verified_audio_primary: 185
+  verified_audio_secondary_only: 39
+  verified_audio_authors: 97
+  verified_audio_wg_bbox: 36
+  verified_inat_eligible_photos: 18850
+  verified_inat_india_photos: 8612
+  verified_inat_wg_photos: 4754
+  downloaded_validated_images: 0
+  composite_score: 93.2
+- primary_label: ashpri1
+  common_name: Ashy Prinia
+  scientific_name: Prinia socialis
+  ebird_order: Passeriformes
+  ebird_family: Cisticolidae (Cisticolas and Allies)
+  inat_taxon_id: 7711
+  role: UNFAMILIAR (similar_to_known_family)
+  verified_audio_primary: 96
+  verified_audio_secondary_only: 26
+  verified_audio_authors: 45
+  verified_audio_wg_bbox: 45
+  verified_inat_eligible_photos: 3948
+  verified_inat_india_photos: 3772
+  verified_inat_wg_photos: 2676
+  downloaded_validated_images: 0
+  composite_score: 92.86
+- primary_label: whcbar1
+  common_name: White-cheeked Barbet
+  scientific_name: Psilopogon viridis
+  ebird_order: Piciformes
+  ebird_family: Megalaimidae (Asian Barbets)
+  inat_taxon_id: 367536
+  role: UNFAMILIAR (taxonomically_distinct)
+  verified_audio_primary: 56
+  verified_audio_secondary_only: 44
+  verified_audio_authors: 34
+  verified_audio_wg_bbox: 55
+  verified_inat_eligible_photos: 1886
+  verified_inat_india_photos: 1879
+  verified_inat_wg_photos: 1868
+  downloaded_validated_images: 0
+  composite_score: 83.16
+- primary_label: grejun2
+  common_name: Gray Junglefowl
+  scientific_name: Gallus sonneratii
+  ebird_order: Galliformes
+  ebird_family: Phasianidae (Pheasants, Grouse, and Allies)
+  inat_taxon_id: 880
+  role: UNFAMILIAR (taxonomically_distinct)
+  verified_audio_primary: 51
+  verified_audio_secondary_only: 8
+  verified_audio_authors: 27
+  verified_audio_wg_bbox: 49
+  verified_inat_eligible_photos: 550
+  verified_inat_india_photos: 550
+  verified_inat_wg_photos: 474
+  downloaded_validated_images: 0
+  composite_score: 79.78
+- primary_label: mawthr1
+  common_name: Malabar Whistling-Thrush
+  scientific_name: Myophonus horsfieldii
+  ebird_order: Passeriformes
+  ebird_family: Muscicapidae (Old World Flycatchers)
+  inat_taxon_id: 59848
+  role: UNFAMILIAR (similar_to_known_family)
+  verified_audio_primary: 46
+  verified_audio_secondary_only: 7
+  verified_audio_authors: 26
+  verified_audio_wg_bbox: 43
+  verified_inat_eligible_photos: 399
+  verified_inat_india_photos: 399
+  verified_inat_wg_photos: 386
+  downloaded_validated_images: 0
+  composite_score: 78.65
+known_species_ids:
+- blhori1
+- ruftre2
+- houcro1
+- bladro1
+- gybpri1
+- tibfly3
+- asikoe2
+- comior1
+- putbab1
+- whtkin2
+holdout_unfamiliar_species_ids:
+- ashpri1
+- whcbar1
+- grejun2
+- mawthr1
+environmental_noise_classes:
+- rain
+- wind
+- thunderstorm
+- insects
+- crickets
+- water_drops
+- chainsaw
+- engine
+- helicopter
+- footsteps

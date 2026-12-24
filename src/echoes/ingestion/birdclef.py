@@ -8,8 +8,6 @@ import math
 from pathlib import Path
 from typing import Any
 
-import pandas as pd
-
 from echoes.ingestion.taxonomy import build_taxonomy_lookup, load_ebird_taxonomy
 
 # Approximate bounding boxes for geographic context (not strict political boundaries)
@@ -69,6 +67,8 @@ def analyse_birdclef_metadata(
         species_df: Per-species statistics distinguishing primary vs. secondary-only labels.
         summary: Comprehensive dataset-level quality, imbalance, geography, and license summary.
     """
+    import pandas as pd
+
     df = pd.read_csv(train_metadata_csv, low_memory=False)
     total_recordings = int(len(df))
 

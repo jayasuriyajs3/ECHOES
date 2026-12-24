@@ -8,7 +8,6 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-import pandas as pd
 
 SEASONS_INDIA: dict[str, list[int]] = {
     "Winter_Dec_Feb": [12, 1, 2],
@@ -39,6 +38,8 @@ def _compute_species_profile(
     quality_species_stats: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Compute an ecological reference profile strictly from verified records."""
+    import pandas as pd
+
     sp_code = str(species_meta["primary_label"])
     role = str(species_meta.get("role") or "UNKNOWN")
     valid_n = int(len(sp_clean_df))
@@ -188,6 +189,8 @@ def generate_species_profiles(
     metadata_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Generate ecological profiles and persist known vs held-out unfamiliar profiles separately."""
+    import pandas as pd
+
     per_sp_quality = (quality_report or {}).get("per_species", {})
 
     known_profiles: dict[str, Any] = {}

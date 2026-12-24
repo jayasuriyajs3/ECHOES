@@ -1,0 +1,44 @@
+# Render Blueprint for ECHOES FastAPI ONNX Backend (Free Tier: 512 MB RAM, 0.1 CPU)
+services:
+  - type: web
+    name: echoes-wildlife-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: deployment/render/Dockerfile
+    dockerContext: deployment/render
+    healthCheckPath: /api/health
+    autoDeploy: false
+    envVars:
+      - key: ECHOES_ENV
+        value: production
+      - key: ECHOES_INFERENCE_RUNTIME
+        value: onnx
+      - key: ECHOES_DEVICE
+        value: cpu
+      - key: ECHOES_ONNX_NUM_THREADS
+        value: "1"
+      - key: ECHOES_MAX_CONCURRENT_INFERENCE
+        value: "1"
+      - key: ECHOES_MAX_UPLOAD_MB
+        value: "20"
+      - key: ECHOES_MAX_AUDIO_SEC
+        value: "180"
+      - key: ECHOES_MAX_IMAGE_DIM
+        value: "6000"
+      - key: ECHOES_PRELOAD_MODELS
+        value: "true"
+      - key: ECHOES_VERIFY_ARTIFACT_HASHES
+        value: "true"
+      - key: ECHOES_EXPLANATION_PROVIDER
+        value: deterministic
+      - key: ECHOES_HF_MODEL_REPO
+        value: suriyajs03/echoes-wildlife-models
+      - key: ECHOES_HF_MODEL_REVISION
+        value: 583f69a45c7fd6cb309fb28323e6f6761cf130b8
+      - key: HF_TOKEN
+        sync: false
+      - key: ECHOES_CORS_ORIGINS
+        sync: false
+      - key: ECHOES_DATABASE_URL
+        sync: false

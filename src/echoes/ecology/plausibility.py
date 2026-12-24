@@ -21,7 +21,9 @@ class PlausibilityCriteria:
     min_reference_samples: int = 30
     spatial_radius_deg: float = 0.75
     min_spatial_support_records: int = 3
+    min_background_coverage_records: int = 30
     min_monthly_share_supported: float = 0.015
+    min_quarterly_share_supported: float = 0.05
     elevation_margin_m: float = 350.0
 
 
@@ -70,6 +72,44 @@ class EcologicalPlausibilityLookup:
         if allow_unfamiliar_posthoc and unfamiliar_profiles:
             for k, v in unfamiliar_profiles.items():
                 self._profiles[k] = v
+
+        # Precompute aggregate known-profile spatial & monthly survey density
+        # to distinguish missing reference coverage from genuine ecological anomaly.
+        self._all_spatial_cells: list[tuple[float, float, int]] = []
+        self._all_monthly_totals: dict[int, int] = {m: 0 for m in range(1, 13)}
+        lats_min: list[float] = []
+        lats_max: list[float] = []
+        lons_min: list[float] = []
+        lons_max: list[float] = []
+        for sp_code, prof in self._profiles.items():
+            if sp_code in HOLDOUT_UNFAMILIAR_SPECIES:
+                continue
+            gc = prof.get("geographical_coverage") or {}
+            for cell in gc.get("spatial_grid_025deg") or []:
+                self._all_spatial_cells.append(
+                    (float(cell["lat_bin"]), float(cell["lon_bin"]), int(cell["count"]))
+                )
+            if gc.get("lat_min") is not None and gc.get("lat_max") is not None:
+                lats_min.append(float(gc["lat_min"]))
+                lats_max.append(float(gc["lat_max"]))
+            if gc.get("lon_min") is not None and gc.get("lon_max") is not None:
+                lons_min.append(float(gc["lon_min"]))
+                lons_max.append(float(gc["lon_max"]))
+            for m_str, cnt in (prof.get("monthly_distribution") or {}).items():
+                m_int = int(m_str)
+                if 1 <= m_int <= 12:
+                    self._all_monthly_totals[m_int] += int(cnt)
+
+        self._ref_bbox: dict[str, float] | None = (
+            {
+                "lat_min": min(lats_min),
+                "lat_max": max(lats_max),
+                "lon_min": min(lons_min),
+                "lon_max": max(lons_max),
+            }
+            if lats_min and lons_min
+            else None
+        )
 
     @classmethod
     def from_metadata_dir(
@@ -156,12 +196,29 @@ class EcologicalPlausibilityLookup:
             insufficient_signals += 1
             limitations.append("Observation coordinates were not supplied.")
         else:
-            bins = (profile.get("geographical_coverage") or {}).get("spatial_grid_025deg") or []
+            gc = profile.get("geographical_coverage") or {}
+            bins = gc.get("spatial_grid_025deg") or []
             nearby_count = sum(
                 int(cell["count"])
                 for cell in bins
                 if _grid_distance_deg(latitude, longitude, float(cell["lat_bin"]), float(cell["lon_bin"]))
                 <= self.criteria.spatial_radius_deg
+            )
+            bg_nearby = sum(
+                cnt
+                for b_lat, b_lon, cnt in self._all_spatial_cells
+                if _grid_distance_deg(latitude, longitude, b_lat, b_lon)
+                <= self.criteria.spatial_radius_deg
+            )
+            ref_box = self._ref_bbox
+            in_ref_bbox = (
+                ref_box is not None
+                and (ref_box["lat_min"] - self.criteria.spatial_radius_deg)
+                <= latitude
+                <= (ref_box["lat_max"] + self.criteria.spatial_radius_deg)
+                and (ref_box["lon_min"] - self.criteria.spatial_radius_deg)
+                <= longitude
+                <= (ref_box["lon_max"] + self.criteria.spatial_radius_deg)
             )
             in_nilgiris = (
                 NILGIRIS_BOUNDS["lat_min"] <= latitude <= NILGIRIS_BOUNDS["lat_max"]
@@ -177,14 +234,26 @@ class EcologicalPlausibilityLookup:
                     f"{nearby_count} cleaned GBIF reference records occur within ~{self.criteria.spatial_radius_deg} deg "
                     f"(Nilgiris_bbox={in_nilgiris}, WesternGhats_bbox={in_wg})."
                 )
+            elif not in_ref_bbox or bg_nearby < self.criteria.min_background_coverage_records:
+                geo_support = "INSUFFICIENT_EVIDENCE"
+                insufficient_signals += 1
+                evidence.append(
+                    f"Regional GBIF reference extract lacks sufficient survey coverage near observation "
+                    f"(candidate_nearby={nearby_count}, background_reference_nearby={bg_nearby}, "
+                    f"within_reference_bbox={in_ref_bbox}); absence of nearby records does not indicate an anomaly."
+                )
+                limitations.append(
+                    "Coordinates lie outside dense GBIF Indian survey coverage; missing local reference records mean INSUFFICIENT_EVIDENCE rather than ecological rarity."
+                )
             else:
                 geo_support = "UNUSUAL"
                 unusual_signals += 1
                 evidence.append(
-                    f"Only {nearby_count} reference records found within ~{self.criteria.spatial_radius_deg} deg of ({round(latitude, 2)}, {round(longitude, 2)})."
+                    f"Sufficient local GBIF survey coverage exists ({bg_nearby} records across known reference species "
+                    f"within ~{self.criteria.spatial_radius_deg} deg), yet candidate has only {nearby_count} nearby record(s)."
                 )
 
-        # 2. Seasonal support
+        # 2. Seasonal support (accounting for Phase 3C quarterly GBIF sampling quota skew)
         monthly_dist = profile.get("monthly_distribution") or {}
         total_dated = sum(int(v) for v in monthly_dist.values())
         if month is None or not (1 <= int(month) <= 12) or total_dated < self.criteria.min_reference_samples:
@@ -192,18 +261,50 @@ class EcologicalPlausibilityLookup:
             insufficient_signals += 1
             limitations.append("Month unavailable or insufficient dated reference records.")
         else:
-            m_count = int(monthly_dist.get(str(int(month)), 0))
+            m_int = int(month)
+            m_count = int(monthly_dist.get(str(m_int), 0))
             m_share = m_count / total_dated
+            q_idx = (m_int - 1) // 3
+            q_months = [1 + 3 * q_idx, 2 + 3 * q_idx, 3 + 3 * q_idx]
+            q_count = sum(int(monthly_dist.get(str(qm), 0)) for qm in q_months)
+            q_share = q_count / total_dated
+            global_m_total = self._all_monthly_totals.get(m_int, 0)
+            active_months = [v for v in self._all_monthly_totals.values() if v > 0]
+            mean_m_total = (sum(active_months) / len(active_months)) if active_months else 0.0
+
             if m_share >= self.criteria.min_monthly_share_supported and m_count >= 2:
                 seasonal_support = "SUPPORTED"
                 evidence.append(
-                    f"Month {int(month)} accounts for {m_count}/{total_dated} ({100.0 * m_share:.1f}%) dated reference records."
+                    f"Month {m_int} accounts for {m_count}/{total_dated} ({100.0 * m_share:.1f}%) dated reference records."
+                )
+            elif (
+                m_count >= 1
+                and q_count >= 5
+                and q_share >= self.criteria.min_quarterly_share_supported
+                and mean_m_total > 0.0
+                and global_m_total < 0.35 * mean_m_total
+            ):
+                seasonal_support = "SUPPORTED"
+                evidence.append(
+                    f"Month {m_int} has verified presence ({m_count} record(s)) and strong quarterly coverage "
+                    f"(Q{q_idx + 1}: {q_count}/{total_dated}, {100.0 * q_share:.1f}%); low single-month share "
+                    f"reflects Phase 3C quarterly GBIF sampling concentration rather than true seasonal absence."
+                )
+                limitations.append(
+                    "GBIF seasonal extract is heavily concentrated in Jan/Apr/Jul/Oct due to reproducible quarterly quota sampling."
+                )
+            elif m_count == 0 and mean_m_total > 0.0 and global_m_total < 0.25 * mean_m_total:
+                seasonal_support = "INSUFFICIENT_EVIDENCE"
+                insufficient_signals += 1
+                limitations.append(
+                    f"Month {m_int} is severely under-sampled across the GBIF reference extract ({global_m_total} total records across species)."
                 )
             else:
                 seasonal_support = "UNUSUAL"
                 unusual_signals += 1
                 evidence.append(
-                    f"Month {int(month)} is rarely recorded ({m_count}/{total_dated}, {100.0 * m_share:.2f}%)."
+                    f"Month {m_int} is rarely or unrecorded ({m_count}/{total_dated}, {100.0 * m_share:.2f}%; "
+                    f"Q{q_idx + 1}={q_count}/{total_dated}) despite adequate seasonal survey sampling."
                 )
 
         # 3. Elevation compatibility where available
@@ -254,12 +355,11 @@ class EcologicalPlausibilityLookup:
                     f"Habitat '{habitat}' did not match sparse top recorded GBIF terms (n={hab_n}); do not reject on this basis alone."
                 )
 
-        # Overall interpretation (never reject solely due to missing metadata)
-        if geo_support == "INSUFFICIENT_INPUT_COORDINATES" and seasonal_support == "INSUFFICIENT_EVIDENCE":
-            interpretation = "INSUFFICIENT_EVIDENCE"
-        elif unusual_signals > 0:
+        # Overall interpretation (never reject solely due to missing metadata;
+        # require regional spatial support or verified local anomaly before claiming UNUSUAL/SUPPORTED)
+        if unusual_signals > 0:
             interpretation = "UNUSUAL"
-        elif geo_support == "SUPPORTED" or seasonal_support == "SUPPORTED":
+        elif geo_support == "SUPPORTED":
             interpretation = "SUPPORTED"
         else:
             interpretation = "INSUFFICIENT_EVIDENCE"
