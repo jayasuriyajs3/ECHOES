@@ -88,7 +88,7 @@ export const DashboardPage: React.FC<Props> = ({ onGoToInvestigate, refreshToken
             Session Observatory Analytics
           </h1>
           <p className="mt-1 text-sm text-[#516256]">
-            Live SQLite metrics scoped strictly to your current investigation session. Zero fabricated counts.
+            Live PostgreSQL session metrics scoped strictly to your current investigation session. Zero fabricated counts.
           </p>
         </div>
         <button

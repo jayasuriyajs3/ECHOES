@@ -313,40 +313,108 @@ def detect_unfamiliar(
                 reasons=reasons,
             )
 
-        # Evidence-backed audio NOISE rules (require physical acoustic noise signature + non-bird / uncertain CNN output)
-        near_silent_bg = sil >= float(ncues.get("near_silent_silence_pct", 85.0)) and conf < float(
-            ncues.get("noise_conf_ceiling", 0.72)
-        )
-        low_freq_or_broadband_noise = (
-            (cent > 0.0 and cent <= float(ncues.get("low_centroid_hz_max", 1350.0)))
-            or flat >= float(ncues.get("broadband_flatness_min", 0.06))
-        ) and (
-            cos_dist >= float(ncues.get("noise_dist_min", 0.16))
-            or conf < float(ncues.get("noise_conf_ceiling", 0.72))
-        )
-        if near_silent_bg or low_freq_or_broadband_noise:
-            if near_silent_bg:
-                reasons.append(
-                    f"Dominated by silent/background frames (silence={sil:.1f}%, rms={rms:.4f}) with low bird confidence ({conf:.3f})."
-                )
-            else:
-                reasons.append(
-                    f"Acoustic noise signature (spectral_centroid={cent:.1f} Hz, flatness={flat:.4f}) paired with "
-                    f"out-of-cluster distance ({cos_dist:.4f}) / low confidence ({conf:.3f})."
-                )
-            return OpenSetDecision(
-                modality=mod,
-                assessment="NOISE",
-                novelty_score=novelty,
-                confidence_uncertainty=u_conf,
-                entropy_component=u_ent,
-                prototype_distance_component=u_dist,
-                calibrated_confidence=conf,
-                margin_top1_vs_top2=margin,
-                prototype_cosine_distance=cos_dist,
-                thresholds_used=mcfg,
-                reasons=reasons,
+        if str(ncues.get("strategy", "v1")) == "multi_cue_v2":
+            seg_stats = prediction.audio_segment_stats
+            usable_seg = int(seg_stats.usable_non_silent_segments) if seg_stats is not None else 0
+            seg_disagree = float(seg_stats.segment_disagreement_score) if seg_stats is not None else 1.0
+
+            near_silent_bg = sil >= float(ncues.get("near_silent_silence_pct", 85.0)) and (
+                conf < float(ncues.get("near_silent_conf_max", 0.72))
+                or rms <= float(ncues.get("near_silent_rms_max", 0.0025))
             )
+            # Protect coherent, tonal avian vocalizations (e.g. low-frequency cuckoo/koel calls)
+            is_tonal_coherent_bird = (
+                usable_seg >= int(ncues.get("tonal_bird_guard_min_segments", 2))
+                and seg_disagree <= float(ncues.get("tonal_bird_guard_seg_disagree_max", 0.15))
+                and conf >= float(ncues.get("tonal_bird_guard_conf_min", 0.65))
+                and flat < float(ncues.get("tonal_bird_guard_flatness_max", 0.04))
+                and cos_dist < float(ncues.get("tonal_bird_guard_dist_max", 0.22))
+            )
+
+            dist_far = cos_dist >= float(ncues.get("noise_dist_min", 0.205))
+            dist_very_far = cos_dist >= float(ncues.get("noise_very_far_dist_min", 0.24))
+            dist_extreme = cos_dist >= float(ncues.get("noise_extreme_dist_min", 0.34))
+            low_conf = conf < float(ncues.get("noise_conf_ceiling", 0.70))
+            low_margin = margin < float(ncues.get("noise_margin_ceiling", 0.45))
+            broadband = flat >= float(ncues.get("broadband_flatness_min", 0.065))
+            low_cent = 0.0 < cent <= float(ncues.get("low_centroid_hz_max", 1300.0))
+            high_sil = sil >= float(ncues.get("high_silence_pct_min", 40.0))
+
+            multi_cue_noise = (not is_tonal_coherent_bird) and (
+                (broadband and dist_far and (low_conf or dist_very_far))
+                or (low_cent and dist_far and (low_conf or low_margin or broadband or dist_extreme))
+                or (dist_very_far and low_conf and (low_margin or broadband or low_cent or high_sil))
+            )
+            if near_silent_bg or multi_cue_noise:
+                if near_silent_bg:
+                    reasons.append(
+                        f"Dominated by near-silent frames (silence={sil:.1f}%, rms={rms:.4f}) "
+                        f"without confident avian signal (confidence={conf:.3f})."
+                    )
+                else:
+                    matched_cues: list[str] = []
+                    if broadband:
+                        matched_cues.append(f"broadband spectrum (flatness={flat:.4f})")
+                    if low_cent:
+                        matched_cues.append(f"low spectral centroid ({cent:.1f} Hz)")
+                    if high_sil:
+                        matched_cues.append(f"sparse vocal energy (silence={sil:.1f}%)")
+                    if low_conf:
+                        matched_cues.append(f"uncertain species match (confidence={conf:.3f})")
+                    elif dist_extreme:
+                        matched_cues.append(
+                            f"extreme acoustic embedding distance ({cos_dist:.4f}) overriding raw softmax confidence"
+                        )
+                    matched_cues.append(f"out-of-cluster prototype distance ({cos_dist:.4f})")
+                    reasons.append("Multi-cue non-bird noise signature: " + ", ".join(matched_cues) + ".")
+                return OpenSetDecision(
+                    modality=mod,
+                    assessment="NOISE",
+                    novelty_score=novelty,
+                    confidence_uncertainty=u_conf,
+                    entropy_component=u_ent,
+                    prototype_distance_component=u_dist,
+                    calibrated_confidence=conf,
+                    margin_top1_vs_top2=margin,
+                    prototype_cosine_distance=cos_dist,
+                    thresholds_used=mcfg,
+                    reasons=reasons,
+                )
+        else:
+            # Legacy v1 noise rules (retained strictly for baseline comparison parity)
+            near_silent_bg = sil >= float(ncues.get("near_silent_silence_pct", 85.0)) and conf < float(
+                ncues.get("noise_conf_ceiling", 0.72)
+            )
+            low_freq_or_broadband_noise = (
+                (cent > 0.0 and cent <= float(ncues.get("low_centroid_hz_max", 1350.0)))
+                or flat >= float(ncues.get("broadband_flatness_min", 0.06))
+            ) and (
+                cos_dist >= float(ncues.get("noise_dist_min", 0.16))
+                or conf < float(ncues.get("noise_conf_ceiling", 0.72))
+            )
+            if near_silent_bg or low_freq_or_broadband_noise:
+                if near_silent_bg:
+                    reasons.append(
+                        f"Dominated by silent/background frames (silence={sil:.1f}%, rms={rms:.4f}) with low bird confidence ({conf:.3f})."
+                    )
+                else:
+                    reasons.append(
+                        f"Acoustic noise signature (spectral_centroid={cent:.1f} Hz, flatness={flat:.4f}) paired with "
+                        f"out-of-cluster distance ({cos_dist:.4f}) / low confidence ({conf:.3f})."
+                    )
+                return OpenSetDecision(
+                    modality=mod,
+                    assessment="NOISE",
+                    novelty_score=novelty,
+                    confidence_uncertainty=u_conf,
+                    entropy_component=u_ent,
+                    prototype_distance_component=u_dist,
+                    calibrated_confidence=conf,
+                    margin_top1_vs_top2=margin,
+                    prototype_cosine_distance=cos_dist,
+                    thresholds_used=mcfg,
+                    reasons=reasons,
+                )
 
         # Very short unusable audio (< 0.4s) with low confidence -> insufficient evidence
         if dur < 0.4 and conf < float(mcfg["known_conf_min"]):

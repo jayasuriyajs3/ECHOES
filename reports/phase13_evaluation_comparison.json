@@ -1,0 +1,500 @@
+{
+  "evaluation_integrity": {
+    "thresholds_calibrated_on": "validation splits only (image_validation, audio_validation, noise_validation Fold-4)",
+    "evaluated_on": "frozen test splits (image_test, audio_test, unfamiliar_image_test, unfamiliar_audio_test, noise_test Fold-5)",
+    "zero_test_leakage": true,
+    "zero_species_hardcoding": true
+  },
+  "baseline_v1": {
+    "image_test": {
+      "n": 227,
+      "closed_set_top1_accuracy": 0.7885,
+      "known_acceptance_rate": 0.674,
+      "accepted_prediction_accuracy": 0.902,
+      "false_unfamiliar_rate": 0.1233,
+      "assessment_counts": {
+        "KNOWN": 153,
+        "AMBIGUOUS": 46,
+        "POTENTIALLY_UNFAMILIAR": 28,
+        "NOISE": 0,
+        "INSUFFICIENT_EVIDENCE": 0
+      }
+    },
+    "audio_test": {
+      "n": 238,
+      "closed_set_top1_accuracy": 0.6303,
+      "known_acceptance_rate": 0.437,
+      "accepted_prediction_accuracy": 0.875,
+      "genuine_audio_false_noise_rate": 0.2983,
+      "false_unfamiliar_rate": 0.084,
+      "assessment_counts": {
+        "KNOWN": 104,
+        "AMBIGUOUS": 43,
+        "POTENTIALLY_UNFAMILIAR": 20,
+        "NOISE": 71,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "species_false_noise": {
+        "asikoe2": {
+          "total": 42,
+          "false_noise": 13
+        },
+        "bladro1": {
+          "total": 18,
+          "false_noise": 5
+        },
+        "blhori1": {
+          "total": 22,
+          "false_noise": 7
+        },
+        "comior1": {
+          "total": 23,
+          "false_noise": 6
+        },
+        "gybpri1": {
+          "total": 20,
+          "false_noise": 3
+        },
+        "houcro1": {
+          "total": 21,
+          "false_noise": 10
+        },
+        "putbab1": {
+          "total": 23,
+          "false_noise": 5
+        },
+        "ruftre2": {
+          "total": 19,
+          "false_noise": 4
+        },
+        "tibfly3": {
+          "total": 23,
+          "false_noise": 10
+        },
+        "whtkin2": {
+          "total": 27,
+          "false_noise": 8
+        }
+      }
+    },
+    "unfamiliar_image_test": {
+      "n": 200,
+      "unfamiliar_detection_recall": 0.395,
+      "non_known_rejection_rate": 0.77,
+      "false_known_leakage_rate": 0.23,
+      "false_noise_rate": 0.0,
+      "assessment_counts": {
+        "KNOWN": 46,
+        "AMBIGUOUS": 75,
+        "POTENTIALLY_UNFAMILIAR": 79,
+        "NOISE": 0,
+        "INSUFFICIENT_EVIDENCE": 0
+      }
+    },
+    "unfamiliar_audio_test": {
+      "n": 249,
+      "unfamiliar_detection_recall": 0.1325,
+      "non_known_rejection_rate": 0.739,
+      "false_known_leakage_rate": 0.261,
+      "false_noise_rate": 0.3373,
+      "assessment_counts": {
+        "KNOWN": 65,
+        "AMBIGUOUS": 67,
+        "POTENTIALLY_UNFAMILIAR": 33,
+        "NOISE": 84,
+        "INSUFFICIENT_EVIDENCE": 0
+      }
+    },
+    "noise_test": {
+      "all_non_bird": {
+        "n": 368,
+        "noise_rejection_rate": 0.606,
+        "non_known_rejection_rate": 0.9864,
+        "false_known_rate": 0.0136,
+        "assessment_counts": {
+          "KNOWN": 5,
+          "AMBIGUOUS": 8,
+          "POTENTIALLY_UNFAMILIAR": 132,
+          "NOISE": 223,
+          "INSUFFICIENT_EVIDENCE": 0
+        }
+      },
+      "env_and_anthro": {
+        "n": 144,
+        "noise_rejection_rate": 0.6806,
+        "non_known_rejection_rate": 0.9861,
+        "false_known_rate": 0.0139,
+        "assessment_counts": {
+          "KNOWN": 2,
+          "AMBIGUOUS": 3,
+          "POTENTIALLY_UNFAMILIAR": 41,
+          "NOISE": 98,
+          "INSUFFICIENT_EVIDENCE": 0
+        }
+      }
+    }
+  },
+  "candidate_v2": {
+    "image_test": {
+      "n": 227,
+      "closed_set_top1_accuracy": 0.7885,
+      "known_acceptance_rate": 0.674,
+      "accepted_prediction_accuracy": 0.902,
+      "false_unfamiliar_rate": 0.1233,
+      "assessment_counts": {
+        "KNOWN": 153,
+        "AMBIGUOUS": 46,
+        "POTENTIALLY_UNFAMILIAR": 28,
+        "NOISE": 0,
+        "INSUFFICIENT_EVIDENCE": 0
+      }
+    },
+    "audio_test": {
+      "n": 238,
+      "closed_set_top1_accuracy": 0.6303,
+      "known_acceptance_rate": 0.4958,
+      "accepted_prediction_accuracy": 0.8729,
+      "genuine_audio_false_noise_rate": 0.0546,
+      "false_unfamiliar_rate": 0.1176,
+      "assessment_counts": {
+        "KNOWN": 118,
+        "AMBIGUOUS": 79,
+        "POTENTIALLY_UNFAMILIAR": 28,
+        "NOISE": 13,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "species_false_noise": {
+        "asikoe2": {
+          "total": 42,
+          "false_noise": 2
+        },
+        "bladro1": {
+          "total": 18,
+          "false_noise": 1
+        },
+        "blhori1": {
+          "total": 22,
+          "false_noise": 1
+        },
+        "comior1": {
+          "total": 23,
+          "false_noise": 1
+        },
+        "gybpri1": {
+          "total": 20,
+          "false_noise": 0
+        },
+        "houcro1": {
+          "total": 21,
+          "false_noise": 1
+        },
+        "putbab1": {
+          "total": 23,
+          "false_noise": 4
+        },
+        "ruftre2": {
+          "total": 19,
+          "false_noise": 1
+        },
+        "tibfly3": {
+          "total": 23,
+          "false_noise": 2
+        },
+        "whtkin2": {
+          "total": 27,
+          "false_noise": 0
+        }
+      }
+    },
+    "unfamiliar_image_test": {
+      "n": 200,
+      "unfamiliar_detection_recall": 0.395,
+      "non_known_rejection_rate": 0.77,
+      "false_known_leakage_rate": 0.23,
+      "false_noise_rate": 0.0,
+      "assessment_counts": {
+        "KNOWN": 46,
+        "AMBIGUOUS": 75,
+        "POTENTIALLY_UNFAMILIAR": 79,
+        "NOISE": 0,
+        "INSUFFICIENT_EVIDENCE": 0
+      }
+    },
+    "unfamiliar_audio_test": {
+      "n": 249,
+      "unfamiliar_detection_recall": 0.1486,
+      "non_known_rejection_rate": 0.6787,
+      "false_known_leakage_rate": 0.3213,
+      "false_noise_rate": 0.0643,
+      "assessment_counts": {
+        "KNOWN": 80,
+        "AMBIGUOUS": 116,
+        "POTENTIALLY_UNFAMILIAR": 37,
+        "NOISE": 16,
+        "INSUFFICIENT_EVIDENCE": 0
+      }
+    },
+    "noise_test": {
+      "all_non_bird": {
+        "n": 368,
+        "noise_rejection_rate": 0.712,
+        "non_known_rejection_rate": 0.9783,
+        "false_known_rate": 0.0217,
+        "assessment_counts": {
+          "KNOWN": 8,
+          "AMBIGUOUS": 26,
+          "POTENTIALLY_UNFAMILIAR": 72,
+          "NOISE": 262,
+          "INSUFFICIENT_EVIDENCE": 0
+        }
+      },
+      "env_and_anthro": {
+        "n": 144,
+        "noise_rejection_rate": 0.8125,
+        "non_known_rejection_rate": 0.9861,
+        "false_known_rate": 0.0139,
+        "assessment_counts": {
+          "KNOWN": 2,
+          "AMBIGUOUS": 4,
+          "POTENTIALLY_UNFAMILIAR": 21,
+          "NOISE": 117,
+          "INSUFFICIENT_EVIDENCE": 0
+        }
+      }
+    }
+  },
+  "audio_test_v1_to_v2_transition": {
+    "KNOWN": {
+      "KNOWN": 104,
+      "AMBIGUOUS": 0,
+      "POTENTIALLY_UNFAMILIAR": 0,
+      "NOISE": 0,
+      "INSUFFICIENT_EVIDENCE": 0
+    },
+    "AMBIGUOUS": {
+      "KNOWN": 0,
+      "AMBIGUOUS": 43,
+      "POTENTIALLY_UNFAMILIAR": 0,
+      "NOISE": 0,
+      "INSUFFICIENT_EVIDENCE": 0
+    },
+    "POTENTIALLY_UNFAMILIAR": {
+      "KNOWN": 0,
+      "AMBIGUOUS": 0,
+      "POTENTIALLY_UNFAMILIAR": 19,
+      "NOISE": 1,
+      "INSUFFICIENT_EVIDENCE": 0
+    },
+    "NOISE": {
+      "KNOWN": 14,
+      "AMBIGUOUS": 36,
+      "POTENTIALLY_UNFAMILIAR": 9,
+      "NOISE": 12,
+      "INSUFFICIENT_EVIDENCE": 0
+    },
+    "INSUFFICIENT_EVIDENCE": {
+      "KNOWN": 0,
+      "AMBIGUOUS": 0,
+      "POTENTIALLY_UNFAMILIAR": 0,
+      "NOISE": 0,
+      "INSUFFICIENT_EVIDENCE": 0
+    }
+  },
+  "audio_test_v2_accepted_confusion_matrix": {
+    "asikoe2": {
+      "asikoe2": 16,
+      "bladro1": 0,
+      "blhori1": 0,
+      "comior1": 2,
+      "gybpri1": 0,
+      "houcro1": 2,
+      "putbab1": 0,
+      "ruftre2": 0,
+      "tibfly3": 0,
+      "whtkin2": 1
+    },
+    "bladro1": {
+      "asikoe2": 0,
+      "bladro1": 9,
+      "blhori1": 0,
+      "comior1": 1,
+      "gybpri1": 0,
+      "houcro1": 0,
+      "putbab1": 0,
+      "ruftre2": 0,
+      "tibfly3": 0,
+      "whtkin2": 0
+    },
+    "blhori1": {
+      "asikoe2": 0,
+      "bladro1": 0,
+      "blhori1": 12,
+      "comior1": 0,
+      "gybpri1": 0,
+      "houcro1": 0,
+      "putbab1": 0,
+      "ruftre2": 0,
+      "tibfly3": 0,
+      "whtkin2": 0
+    },
+    "comior1": {
+      "asikoe2": 1,
+      "bladro1": 1,
+      "blhori1": 0,
+      "comior1": 10,
+      "gybpri1": 0,
+      "houcro1": 0,
+      "putbab1": 3,
+      "ruftre2": 1,
+      "tibfly3": 0,
+      "whtkin2": 0
+    },
+    "gybpri1": {
+      "asikoe2": 0,
+      "bladro1": 0,
+      "blhori1": 0,
+      "comior1": 1,
+      "gybpri1": 12,
+      "houcro1": 0,
+      "putbab1": 0,
+      "ruftre2": 0,
+      "tibfly3": 0,
+      "whtkin2": 0
+    },
+    "houcro1": {
+      "asikoe2": 2,
+      "bladro1": 0,
+      "blhori1": 0,
+      "comior1": 0,
+      "gybpri1": 0,
+      "houcro1": 11,
+      "putbab1": 0,
+      "ruftre2": 0,
+      "tibfly3": 0,
+      "whtkin2": 0
+    },
+    "putbab1": {
+      "asikoe2": 0,
+      "bladro1": 0,
+      "blhori1": 0,
+      "comior1": 0,
+      "gybpri1": 0,
+      "houcro1": 0,
+      "putbab1": 9,
+      "ruftre2": 0,
+      "tibfly3": 0,
+      "whtkin2": 0
+    },
+    "ruftre2": {
+      "asikoe2": 0,
+      "bladro1": 0,
+      "blhori1": 0,
+      "comior1": 0,
+      "gybpri1": 0,
+      "houcro1": 0,
+      "putbab1": 0,
+      "ruftre2": 11,
+      "tibfly3": 0,
+      "whtkin2": 0
+    },
+    "tibfly3": {
+      "asikoe2": 0,
+      "bladro1": 0,
+      "blhori1": 0,
+      "comior1": 0,
+      "gybpri1": 0,
+      "houcro1": 0,
+      "putbab1": 0,
+      "ruftre2": 0,
+      "tibfly3": 5,
+      "whtkin2": 0
+    },
+    "whtkin2": {
+      "asikoe2": 0,
+      "bladro1": 0,
+      "blhori1": 0,
+      "comior1": 0,
+      "gybpri1": 0,
+      "houcro1": 0,
+      "putbab1": 0,
+      "ruftre2": 0,
+      "tibfly3": 0,
+      "whtkin2": 8
+    }
+  },
+  "synthetic_multimodal_pairs_comparison": {
+    "baseline_v1": {
+      "pairing_type": "SYNTHETIC_INDEPENDENT_TEST_PAIRS_NOT_CO_LOCATED_FIELD_OBSERVATIONS",
+      "same_species_pairs": {
+        "n": 50,
+        "KNOWN_correct": 21,
+        "AMBIGUOUS": 21,
+        "NOISE_excluded": 16,
+        "wrong_KNOWN": 0
+      },
+      "disagreeing_species_pairs": {
+        "n": 50,
+        "AMBIGUOUS_caught": 34,
+        "false_KNOWN_resolved": 11,
+        "AUDIO_NOISE_dropped_to_IMG_KNOWN": 11
+      }
+    },
+    "candidate_v2": {
+      "pairing_type": "SYNTHETIC_INDEPENDENT_TEST_PAIRS_NOT_CO_LOCATED_FIELD_OBSERVATIONS",
+      "same_species_pairs": {
+        "n": 50,
+        "KNOWN_correct": 19,
+        "AMBIGUOUS": 21,
+        "NOISE_excluded": 3,
+        "wrong_KNOWN": 0
+      },
+      "disagreeing_species_pairs": {
+        "n": 50,
+        "AMBIGUOUS_caught": 41,
+        "false_KNOWN_resolved": 2,
+        "AUDIO_NOISE_dropped_to_IMG_KNOWN": 2
+      }
+    }
+  },
+  "reported_case_study": {
+    "note": "Independent asikoe2 test samples paired for diagnostic evaluation (not simultaneous field capture).",
+    "image_file": "inat_157429304_272201776.jpeg",
+    "audio_file": "XC163887.ogg",
+    "pytorch_vs_onnx_max_prob_diff": 0.001344,
+    "before_v1": {
+      "image_top1": "bladro1",
+      "image_conf": 0.697386,
+      "audio_top1": "asikoe2",
+      "audio_conf": 0.787613,
+      "audio_open_set_v1": "NOISE",
+      "final_assessment": "KNOWN",
+      "final_species": "bladro1",
+      "evidence_agreement": "IMAGE_VALID_AUDIO_NON_BIOLOGICAL"
+    },
+    "after_v2": {
+      "audio_open_set_v2": "AMBIGUOUS",
+      "final_assessment": "AMBIGUOUS",
+      "final_species": "asikoe2",
+      "evidence_agreement": "DISAGREE_MULTIMODAL",
+      "priority": "HIGH",
+      "explanation": "Ambiguous finding (high priority): visual and acoustic models identified different species. Leading candidate is Asian Koel (Eudynamys scolopaceus) at 51.2% confidence, with unresolved uncertainty requiring verification. Photo evidence was accepted (matched a known species): top match Black Drongo at 69.9% confidence (margin 0.50, image quality ok). Audio evidence was held cautiously (was inconclusive and flagged for review): top match Asian Koel at 78.8% confidence (signal quality ok, 3 usable call segment(s) with 100% consistency). Decision summary: Cross-modal disagreement: photograph indicated Black Drongo (69.9%) while audio indicated Asian Koel (78.8%); may reflect a multi-species scene or difficult lighting/acoustics, so expert confirmation is required. Recommended next step: Hold for expert verification because visual, acoustic, or regional ecological evidence disagrees."
+    }
+  },
+  "runtime_benchmark": {
+    "pytorch_cpu": {
+      "cold_plus_first_ms": 9611.5,
+      "warm_pair_ms": 236.3,
+      "rss_mb": 780.4,
+      "assessment": "AMBIGUOUS",
+      "candidate": "bladro1"
+    },
+    "onnx_cpu": {
+      "cold_plus_first_ms": 2695.3,
+      "warm_pair_ms": 262.0,
+      "rss_mb": 180.6,
+      "assessment": "AMBIGUOUS",
+      "candidate": "bladro1"
+    }
+  },
+  "elapsed_sec": 198.92
+}

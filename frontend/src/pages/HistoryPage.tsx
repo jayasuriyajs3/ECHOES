@@ -154,7 +154,7 @@ export const HistoryPage: React.FC<Props> = ({
         <div>
           <h2 className="text-xl font-bold text-[#16241B]">Session Observation Log</h2>
           <p className="text-sm text-[#516256]">
-            Session-scoped SQLite investigation records with filtering, inspection, deletion, and PDF evidence reports.
+            Session-scoped PostgreSQL investigation records with filtering, inspection, deletion, and PDF evidence reports.
           </p>
         </div>
         <button

@@ -1,0 +1,118 @@
+{
+  "version": "2.0.0-phase13",
+  "calibration_policy": "Prototypes fitted strictly on known TRAIN embeddings. Rejection thresholds calibrated strictly on known VALIDATION data (+ ESC-50 Fold-4 NOISE_VALIDATION for audio multi-cue noise rules). Zero held-out unfamiliar species or test files accessed.",
+  "weights": {
+    "confidence_uncertainty": 0.4,
+    "entropy": 0.25,
+    "prototype_distance": 0.35
+  },
+  "classes": [
+    "asikoe2",
+    "bladro1",
+    "blhori1",
+    "comior1",
+    "gybpri1",
+    "houcro1",
+    "putbab1",
+    "ruftre2",
+    "tibfly3",
+    "whtkin2"
+  ],
+  "modalities": {
+    "image": {
+      "temperature": 1.25628,
+      "prototype_file": "models/open_set/image_prototypes.npz",
+      "train_prototype_counts": {
+        "asikoe2": 105,
+        "bladro1": 103,
+        "blhori1": 105,
+        "comior1": 105,
+        "gybpri1": 101,
+        "houcro1": 103,
+        "putbab1": 105,
+        "ruftre2": 105,
+        "tibfly3": 105,
+        "whtkin2": 105
+      },
+      "validation_samples": 231,
+      "validation_distance_quantiles": {
+        "p50": 0.271643,
+        "p85": 0.369413,
+        "p90": 0.401937,
+        "p95": 0.450729
+      },
+      "distance_scale": 0.401937,
+      "known_conf_min": 0.65,
+      "known_margin_min": 0.2,
+      "known_novelty_max": 0.5116,
+      "known_dist_max": 0.4019,
+      "unfam_novelty_min": 0.5878,
+      "unfam_dist_min": 0.3442,
+      "unfam_extreme_dist_min": 0.4507,
+      "noise_cues": {
+        "empty_brightness_min": 12.0,
+        "empty_brightness_max": 248.0,
+        "empty_contrast_min": 10.0,
+        "empty_blur_min": 12.0
+      },
+      "noise_validation_reference": {}
+    },
+    "audio": {
+      "temperature": 2.33808,
+      "prototype_file": "models/open_set/audio_prototypes.npz",
+      "train_prototype_counts": {
+        "asikoe2": 192,
+        "bladro1": 84,
+        "blhori1": 97,
+        "comior1": 106,
+        "gybpri1": 72,
+        "houcro1": 96,
+        "putbab1": 110,
+        "ruftre2": 89,
+        "tibfly3": 59,
+        "whtkin2": 104
+      },
+      "validation_samples": 239,
+      "validation_distance_quantiles": {
+        "p50": 0.105468,
+        "p85": 0.161581,
+        "p90": 0.182162,
+        "p95": 0.206657
+      },
+      "distance_scale": 0.182162,
+      "known_conf_min": 0.6,
+      "known_margin_min": 0.15,
+      "known_novelty_max": 0.5735,
+      "known_dist_max": 0.1822,
+      "unfam_novelty_min": 0.6325,
+      "unfam_dist_min": 0.1526,
+      "unfam_extreme_dist_min": 0.2067,
+      "noise_cues": {
+        "strategy": "multi_cue_v2",
+        "near_silent_silence_pct": 85.0,
+        "near_silent_conf_max": 0.72,
+        "near_silent_rms_max": 0.0025,
+        "tonal_bird_guard_conf_min": 0.65,
+        "tonal_bird_guard_flatness_max": 0.04,
+        "tonal_bird_guard_dist_max": 0.22,
+        "tonal_bird_guard_min_segments": 2,
+        "tonal_bird_guard_seg_disagree_max": 0.15,
+        "broadband_flatness_min": 0.065,
+        "low_centroid_hz_max": 1300.0,
+        "high_silence_pct_min": 40.0,
+        "noise_dist_min": 0.205,
+        "noise_very_far_dist_min": 0.24,
+        "noise_extreme_dist_min": 0.34,
+        "noise_conf_ceiling": 0.70,
+        "noise_margin_ceiling": 0.45
+      },
+      "noise_validation_reference": {
+        "n_nonbird_val": 368,
+        "n_env_anthro_val": 144,
+        "bird_val_centroid_p10_hz": 1404.14,
+        "bird_val_flatness_p90": 0.07557,
+        "env_anthro_val_cos_dist_p05": 0.2202
+      }
+    }
+  }
+}

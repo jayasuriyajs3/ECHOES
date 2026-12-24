@@ -183,7 +183,10 @@ class EchoesOnnxPipelineService:
         self.image_temperature = float(cal_cfg["image"]["final_temperature"])
         self.audio_temperature = float(cal_cfg["audio"]["final_temperature"])
 
-        os_cfg_path = self.project_root / "configs" / "open_set_thresholds.json"
+        v2_cfg_path = self.project_root / "configs" / "open_set_thresholds_v2.json"
+        v1_cfg_path = self.project_root / "configs" / "open_set_thresholds.json"
+        os_cfg_path = v2_cfg_path if v2_cfg_path.is_file() else v1_cfg_path
+        self.open_set_cfg_relpath = os_cfg_path.relative_to(self.project_root).as_posix()
         self.open_set_cfg = json.loads(os_cfg_path.read_text(encoding="utf-8"))
         img_npz = np.load(self.project_root / self.open_set_cfg["modalities"]["image"]["prototype_file"])
         aud_npz = np.load(self.project_root / self.open_set_cfg["modalities"]["audio"]["prototype_file"])
@@ -550,7 +553,8 @@ class EchoesOnnxPipelineService:
             "calibration_config": "models/calibrated/calibration_config.json",
             "image_temperature": self.image_temperature,
             "audio_temperature": self.audio_temperature,
-            "open_set_thresholds_config": "configs/open_set_thresholds.json",
+            "open_set_thresholds_config": self.open_set_cfg_relpath,
+            "open_set_thresholds_version": str(self.open_set_cfg.get("version", "1.0.0")),
             "ecology_profiles_source": "datasets/metadata/known_ecological_profiles.json",
             "unfamiliar_profiles_blocked": True,
             "adaption_ai_connected": False,

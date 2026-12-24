@@ -259,4 +259,4 @@ def test_artifact_manifest_checksums_and_provider_fallback() -> None:
     # Requesting adaption_ai without endpoint/credentials cleanly falls back to deterministic
     s_adapt = BackendSettings(project_root=PROJECT_ROOT, explanation_provider="adaption_ai")
     prov = build_explanation_provider(s_adapt)
-    assert prov.provider_name == "deterministic_evidence_engine_v1"
+    assert prov.provider_name == "deterministic_evidence_engine_v2"
