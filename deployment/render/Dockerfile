@@ -14,6 +14,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     ECHOES_VERIFY_ARTIFACT_HASHES=true \
     ECHOES_CORS_ORIGINS="" \
     ECHOES_EXPLANATION_PROVIDER=deterministic \
+    HF_HOME=/app/.hf_cache \
+    HF_HUB_DISABLE_TELEMETRY=1 \
     OMP_NUM_THREADS=1 \
     MKL_NUM_THREADS=1 \
     OPENBLAS_NUM_THREADS=1 \
@@ -43,8 +45,9 @@ COPY models /app/models
 COPY datasets /app/datasets
 COPY reports /app/reports
 
-# Writable paths for ephemeral SQLite DB and Hub-downloaded ONNX/prototype artifacts
+# Writable paths for ephemeral SQLite DB, HF cache, and Hub-downloaded ONNX/prototype artifacts
 RUN mkdir -p /app/data \
+    /app/.hf_cache \
     /app/models/onnx \
     /app/models/open_set \
     /app/models/trained/image_baseline \

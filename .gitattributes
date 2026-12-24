@@ -1,0 +1,20 @@
+# Preserve exact byte-for-byte line endings for SHA-256 verified ML runtime artifacts
+configs/config.yaml -text
+configs/species.yaml -text
+configs/open_set_thresholds.json -text
+models/artifact_manifest.json -text
+models/artifact_manifest_onnx.json -text
+models/calibrated/calibration_config.json -text
+models/onnx/** -text
+models/open_set/** -text
+models/trained/** -text
+datasets/processed/audio_normalization_stats.json -text
+datasets/metadata/known_ecological_profiles.json -text
+
+# Preserve exact bytes inside deployment mirrors
+deployment/render/configs/** -text
+deployment/render/models/** -text
+deployment/render/datasets/** -text
+deployment/huggingface-space/configs/** -text
+deployment/huggingface-space/models/** -text
+deployment/huggingface-space/datasets/** -text
