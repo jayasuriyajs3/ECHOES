@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Bird, ChevronDown, ChevronUp, Info, MapPin, RefreshCw, ShieldCheck } from 'lucide-react';
 import { fetchSpecies } from '../lib/api';
-import { SPECIES_MEDIA } from '../data/speciesMedia';
+import { SPECIES_MEDIA } from '../lib/speciesMedia';
 import { SpeciesResponseData } from '../types/api';
 import { AssessmentBadge, ErrorBanner, LoadingCard } from '../components/Badges';
 
