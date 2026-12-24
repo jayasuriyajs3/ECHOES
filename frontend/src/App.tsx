@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Activity,
   BarChart3,
@@ -8,14 +8,27 @@ import {
   History,
   KeyRound,
   Leaf,
+  Loader2,
   Menu,
   Microscope,
   RefreshCw,
   X,
 } from 'lucide-react';
-import { API_BASE_URL, fetchHealth, fetchModelInfo, fetchReady, fetchSpecies } from './lib/api';
+import {
+  API_BASE_URL,
+  EchoesApiError,
+  fetchModelInfo,
+  fetchSpecies,
+  waitForBackendReady,
+} from './lib/api';
 import { getOrCreateSessionId, rotateSessionId } from './lib/session';
-import { HealthData, ModelInfoData, ReadyData, SpeciesResponseData } from './types/api';
+import {
+  BackendConnectionPhase,
+  HealthData,
+  ModelInfoData,
+  ReadyData,
+  SpeciesResponseData,
+} from './types/api';
 import { LandingPage } from './pages/LandingPage';
 import { InvestigatePage } from './pages/InvestigatePage';
 import { DashboardPage } from './pages/DashboardPage';
@@ -44,28 +57,47 @@ export function App() {
   const [ready, setReady] = useState<ReadyData | null>(null);
   const [modelInfo, setModelInfo] = useState<ModelInfoData | null>(null);
   const [speciesData, setSpeciesData] = useState<SpeciesResponseData | null>(null);
-  const [backendOffline, setBackendOffline] = useState(false);
+  const [connectionPhase, setConnectionPhase] = useState<BackendConnectionPhase>('connecting');
+  const [connectionDetail, setConnectionDetail] = useState<string>(
+    'Connecting to the wildlife analysis service...'
+  );
+  const connectAbortRef = useRef<AbortController | null>(null);
 
   const checkBackendStatus = useCallback(async () => {
+    connectAbortRef.current?.abort();
+    const controller = new AbortController();
+    connectAbortRef.current = controller;
+
     try {
-      const [h, r, m, s] = await Promise.all([
-        fetchHealth(),
-        fetchReady(),
-        fetchModelInfo(),
-        fetchSpecies(),
-      ]);
+      const { health: h, ready: r } = await waitForBackendReady({
+        signal: controller.signal,
+        maxWindowMs: 110_000,
+        onStateChange: (phase, detail) => {
+          setConnectionPhase(phase);
+          setConnectionDetail(detail);
+        },
+      });
       setHealth(h);
       setReady(r);
+      const [m, s] = await Promise.all([fetchModelInfo(), fetchSpecies()]);
       setModelInfo(m);
       setSpeciesData(s);
-      setBackendOffline(false);
-    } catch {
-      setBackendOffline(true);
+    } catch (err) {
+      if (err instanceof EchoesApiError && err.code === 'ABORTED') return;
+      setConnectionPhase('failed');
+      setConnectionDetail(
+        err instanceof Error
+          ? err.message
+          : 'Unable to reach ECHOES backend. Your selected files and session remain preserved.'
+      );
     }
   }, []);
 
   useEffect(() => {
     void checkBackendStatus();
+    return () => {
+      connectAbortRef.current?.abort();
+    };
   }, [checkBackendStatus]);
 
   const handleRotateSession = () => {
@@ -83,25 +115,36 @@ export function App() {
     setMobileMenuOpen(false);
   };
 
+  const statusLabel =
+    connectionPhase === 'ready' && ready?.ready
+      ? `Live API (${ready.device.toUpperCase()} · v${health?.version || '1.0.0'})`
+      : connectionPhase === 'connecting'
+      ? 'Connecting...'
+      : connectionPhase === 'starting'
+      ? 'Starting Services...'
+      : connectionPhase === 'verifying'
+      ? 'Verifying Models...'
+      : connectionPhase === 'temporarily_unavailable'
+      ? 'Temporarily Unavailable'
+      : 'Connection Failed';
+
   const statusPill = (
     <div
       className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium ${
-        backendOffline
+        connectionPhase === 'failed'
           ? 'border-[#FCA5A5] bg-[#FEF2F2] text-[#991B1B]'
-          : ready?.ready
+          : connectionPhase === 'ready' && ready?.ready
           ? 'border-[#B7DBC8] bg-[#E6F2EC] text-[#166534]'
           : 'border-[#FCD34D] bg-[#FEF3C7] text-[#92400E]'
       }`}
-      title={`API Base URL: ${API_BASE_URL}`}
+      title={`API Base URL: ${API_BASE_URL} — ${connectionDetail}`}
     >
-      <Activity className="h-3 w-3 shrink-0" />
-      <span className="truncate">
-        {backendOffline
-          ? 'Backend Unreachable'
-          : ready?.ready
-          ? `Live API (${ready.device.toUpperCase()} · v${health?.version || '1.0.0'})`
-          : 'Backend Starting...'}
-      </span>
+      {connectionPhase === 'ready' || connectionPhase === 'failed' ? (
+        <Activity className="h-3 w-3 shrink-0" />
+      ) : (
+        <Loader2 className="h-3 w-3 shrink-0 animate-spin" />
+      )}
+      <span className="truncate">{statusLabel}</span>
     </div>
   );
 
@@ -232,9 +275,49 @@ export function App() {
         </header>
 
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+          {connectionPhase !== 'ready' && (
+            <div
+              role="status"
+              className={`mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-xs ${
+                connectionPhase === 'failed'
+                  ? 'border-[#FCA5A5] bg-[#FEF2F2] text-[#991B1B]'
+                  : 'border-[#FDE68A] bg-[#FFFBEB] text-[#92400E]'
+              }`}
+            >
+              <div className="flex items-start gap-2.5">
+                {connectionPhase === 'failed' ? (
+                  <Activity className="mt-0.5 h-4 w-4 shrink-0" />
+                ) : (
+                  <Loader2 className="mt-0.5 h-4 w-4 shrink-0 animate-spin" />
+                )}
+                <div>
+                  <p className="font-semibold">
+                    {connectionPhase === 'failed'
+                      ? 'Backend connection unavailable'
+                      : 'Preparing the wildlife analysis engine'}
+                  </p>
+                  <p className="mt-0.5 text-[11px] opacity-90">
+                    {connectionPhase === 'failed'
+                      ? connectionDetail
+                      : `${connectionDetail} The analysis service may take a moment to start after a period of inactivity.`}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => void checkBackendStatus()}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-current/25 bg-white px-3 py-1.5 text-xs font-semibold shadow-2xs hover:bg-[#FAFBF9]"
+              >
+                <RefreshCw className="h-3.5 w-3.5" />
+                Retry Connection
+              </button>
+            </div>
+          )}
+
           {activeTab === 'landing' && (
             <LandingPage
               ready={ready}
+              connectionPhase={connectionPhase}
               modelInfo={modelInfo}
               speciesData={speciesData}
               onStartInvestigation={() => selectTab('investigate')}

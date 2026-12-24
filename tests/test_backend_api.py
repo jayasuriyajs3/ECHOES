@@ -42,14 +42,15 @@ def client(tmp_path: Path):
         yield tc
 
 
-def _get_real_sample_paths() -> tuple[Path, Path, Path]:
-    img_test = pd.read_csv(PROJECT_ROOT / "datasets" / "splits" / "image_test.csv", nrows=1)
+def _get_real_sample_paths() -> tuple[Path, Path, Path, Path]:
+    img_test = pd.read_csv(PROJECT_ROOT / "datasets" / "splits" / "image_test.csv", nrows=3)
     aud_test = pd.read_csv(PROJECT_ROOT / "datasets" / "splits" / "audio_test.csv", nrows=1)
     unfam_img = pd.read_csv(PROJECT_ROOT / "datasets" / "splits" / "unfamiliar_image_test.csv", nrows=1)
     return (
         PROJECT_ROOT / str(img_test.iloc[0]["local_path"]),
         PROJECT_ROOT / str(aud_test.iloc[0]["local_path"]),
         PROJECT_ROOT / str(unfam_img.iloc[0]["local_path"]),
+        PROJECT_ROOT / str(img_test.iloc[1]["local_path"]),
     )
 
 
@@ -90,7 +91,7 @@ def test_artifact_manifest_and_cpu_health_readiness(client: TestClient) -> None:
 
 
 def test_stateless_predict_image_and_audio_and_validation_errors(client: TestClient) -> None:
-    img_path, aud_path, _ = _get_real_sample_paths()
+    img_path, aud_path, _, _ = _get_real_sample_paths()
 
     with img_path.open("rb") as fh:
         ri = client.post("/api/predict/image", files={"image": ("test.jpg", fh, "image/jpeg")})
@@ -144,7 +145,7 @@ def test_stateless_predict_image_and_audio_and_validation_errors(client: TestCli
 
 
 def test_investigation_sqlite_dashboard_session_isolation_clusters_and_pdf(client: TestClient) -> None:
-    img_path, aud_path, unfam_img_path = _get_real_sample_paths()
+    img_path, aud_path, unfam_img_path, known_img_path = _get_real_sample_paths()
     sess_a = {"X-Echoes-Session": "session-alpha-001"}
     sess_b = {"X-Echoes-Session": "session-beta-002"}
 
@@ -174,7 +175,7 @@ def test_investigation_sqlite_dashboard_session_isolation_clusters_and_pdf(clien
         )
     assert res_aud.status_code == 200
 
-    # 3. Multimodal in session A + unfamiliar image check
+    # 3. Multimodal in session A + unfamiliar image + known image check
     with img_path.open("rb") as f_i, aud_path.open("rb") as f_a:
         res_mm = client.post(
             "/api/investigate",
@@ -188,6 +189,15 @@ def test_investigation_sqlite_dashboard_session_isolation_clusters_and_pdf(clien
     assert res_mm.status_code == 200
     obs_mm_id = res_mm.json()["data"]["observation_id"]
 
+    # Known species image observation so strict KNOWN species-distribution count >= 1
+    with known_img_path.open("rb") as f_k:
+        res_known = client.post(
+            "/api/investigate",
+            headers=sess_a,
+            files={"image": (known_img_path.name, f_k, "image/jpeg")},
+        )
+    assert res_known.status_code == 200
+
     # Also test unfamiliar observation to exercise alert/cluster DB storage
     with unfam_img_path.open("rb") as f_u:
         res_unfam = client.post(
@@ -197,19 +207,21 @@ def test_investigation_sqlite_dashboard_session_isolation_clusters_and_pdf(clien
         )
     assert res_unfam.status_code == 200
 
-    # Verify session A observation list & dashboard match exact DB rows (4 total)
+    # Verify session A observation list & dashboard match exact DB rows (5 total)
     list_a = client.get("/api/observations", headers=sess_a)
     assert list_a.status_code == 200
-    assert list_a.json()["data"]["total"] == 4
+    assert list_a.json()["data"]["total"] == 5
 
     dash_a = client.get("/api/dashboard/summary", headers=sess_a)
-    assert dash_a.json()["data"]["total_observations"] == 4
-    assert dash_a.json()["data"]["modality_usage"] == {"image_only": 2, "audio_only": 1, "multimodal": 1}
+    assert dash_a.json()["data"]["total_observations"] == 5
+    assert dash_a.json()["data"]["modality_usage"] == {"image_only": 3, "audio_only": 1, "multimodal": 1}
     assert dash_a.json()["data"]["average_inference_time_ms"] > 0.0
 
     sp_dist = client.get("/api/dashboard/species-distribution", headers=sess_a)
     assert sp_dist.status_code == 200
     assert len(sp_dist.json()["data"]["species"]) >= 1
+    assert "unfamiliar_references" in sp_dist.json()["data"]
+    assert "priority_distribution" in sp_dist.json()["data"]
 
     as_dist = client.get("/api/dashboard/assessment-distribution", headers=sess_a)
     assert as_dist.status_code == 200
@@ -247,7 +259,7 @@ def test_investigation_sqlite_dashboard_session_isolation_clusters_and_pdf(clien
     assert del_resp.status_code == 200
     assert del_resp.json()["data"]["deleted"] is True
     assert client.get(f"/api/observations/{obs_img_id}", headers=sess_a).status_code == 404
-    assert client.get("/api/observations", headers=sess_a).json()["data"]["total"] == 3
+    assert client.get("/api/observations", headers=sess_a).json()["data"]["total"] == 4
 
 
 def test_artifact_manifest_checksums_and_provider_fallback() -> None:
@@ -259,4 +271,5 @@ def test_artifact_manifest_checksums_and_provider_fallback() -> None:
     # Requesting adaption_ai without endpoint/credentials cleanly falls back to deterministic
     s_adapt = BackendSettings(project_root=PROJECT_ROOT, explanation_provider="adaption_ai")
     prov = build_explanation_provider(s_adapt)
-    assert prov.provider_name == "deterministic_evidence_engine_v2"
+    assert prov.provider_name in {"deterministic_evidence_engine_v2", "deterministic_fallback"}
+    assert prov.is_connected is False

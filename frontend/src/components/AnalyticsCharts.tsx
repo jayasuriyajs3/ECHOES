@@ -2,16 +2,25 @@ import React, { useState } from 'react';
 import {
   AssessmentCategory,
   AssessmentDistributionItem,
+  PriorityDistributionItem,
+  PriorityLevel,
   SpeciesDistributionItem,
   TimelineItem,
 } from '../types/api';
 
 const DONUT_COLORS: Record<AssessmentCategory, string> = {
   KNOWN: '#1B5E3F',
-  POTENTIALLY_UNFAMILIAR: '#BE185D',
+  POTENTIALLY_UNFAMILIAR: '#6D28D9',
   AMBIGUOUS: '#D97706',
   NOISE: '#64748B',
-  INSUFFICIENT_EVIDENCE: '#2563EB',
+  INSUFFICIENT_EVIDENCE: '#3B82F6',
+};
+
+const PRIORITY_BAR_COLORS: Record<PriorityLevel, string> = {
+  CRITICAL: '#DC2626',
+  HIGH: '#EA580C',
+  MEDIUM: '#D97706',
+  LOW: '#64748B',
 };
 
 export const InteractiveAssessmentDonut: React.FC<{
@@ -21,7 +30,7 @@ export const InteractiveAssessmentDonut: React.FC<{
   const [hovered, setHovered] = useState<AssessmentDistributionItem | null>(null);
 
   if (total <= 0 || items.length === 0) {
-    return null;
+    return <p className="mt-4 text-xs text-[#6B7B70]">No independent observations yet.</p>;
   }
 
   const radius = 56;
@@ -34,7 +43,7 @@ export const InteractiveAssessmentDonut: React.FC<{
   return (
     <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center">
       <div className="relative flex shrink-0 items-center justify-center">
-        <svg width={150} height={150} viewBox="0 0 150 150" role="img" aria-label="Assessment category donut chart">
+        <svg width={150} height={150} viewBox="0 0 150 150" role="img" aria-label="Investigation outcome donut chart">
           <g transform="rotate(-90 75 75)">
             {items.map((item) => {
               const frac = item.count / total;
@@ -71,8 +80,8 @@ export const InteractiveAssessmentDonut: React.FC<{
 
       <div className="w-full space-y-2">
         <div className="rounded-lg bg-[#F6F7F4] px-3 py-1.5 text-[11px] text-[#334439]">
-          <strong className="text-[#16241B]">{activeItem.assessment}</strong>: {activeItem.count} observation(s) (
-          {activePct}%)
+          <strong className="text-[#16241B]">{activeItem.assessment.replace(/_/g, ' ')}</strong>: {activeItem.count}{' '}
+          independent observation(s) ({activePct}%)
         </div>
         {items.map((item) => (
           <button
@@ -85,10 +94,10 @@ export const InteractiveAssessmentDonut: React.FC<{
           >
             <span className="flex items-center gap-2 font-medium text-[#16241B]">
               <span
-                className="h-2.5 w-2.5 rounded-full"
+                className="h-2.5 w-2.5 shrink-0 rounded-full"
                 style={{ backgroundColor: DONUT_COLORS[item.assessment] || '#1B5E3F' }}
               />
-              {item.assessment.replace('_', ' ')}
+              {item.assessment.replace(/_/g, ' ')}
             </span>
             <span className="font-mono-code text-[#516256]">
               {item.count} ({((item.count / total) * 100).toFixed(0)}%)
@@ -102,11 +111,19 @@ export const InteractiveAssessmentDonut: React.FC<{
 
 export const InteractiveSpeciesChart: React.FC<{
   species: SpeciesDistributionItem[];
-}> = ({ species }) => {
+  emptyMessage?: string;
+  barColor?: string;
+  nounLabel?: string;
+}> = ({
+  species,
+  emptyMessage = 'No confirmed KNOWN species observations recorded yet.',
+  barColor = '#1B5E3F',
+  nounLabel = 'confirmed',
+}) => {
   const [selected, setSelected] = useState<SpeciesDistributionItem | null>(null);
 
   if (species.length === 0) {
-    return <p className="mt-6 text-xs text-[#6B7B70]">No candidate species records yet.</p>;
+    return <p className="mt-4 text-xs text-[#6B7B70]">{emptyMessage}</p>;
   }
 
   const maxCount = Math.max(1, ...species.map((s) => s.count));
@@ -116,9 +133,9 @@ export const InteractiveSpeciesChart: React.FC<{
     <div className="space-y-3">
       <div className="rounded-xl border border-[#E5EAE2] bg-[#FAFBF9] px-3 py-2 text-xs text-[#334439]">
         Selected: <strong className="text-[#16241B]">{active.common_name}</strong>{' '}
-        <span className="italic text-[#516256]">({active.scientific_name})</span> &mdash;{' '}
-        <span className="font-mono-code font-semibold text-[#1B5E3F]">
-          {active.count} obs, avg {(active.mean_confidence * 100).toFixed(1)}%
+        {active.scientific_name && <span className="italic text-[#516256]">({active.scientific_name})</span>} &mdash;{' '}
+        <span className="font-mono-code font-semibold text-[#16241B]">
+          {active.count} {nounLabel}, mean {(active.mean_confidence * 100).toFixed(1)}%
         </span>
       </div>
 
@@ -134,25 +151,60 @@ export const InteractiveSpeciesChart: React.FC<{
               onClick={() => setSelected(item)}
               className="block w-full rounded-lg p-1.5 text-left transition hover:bg-[#F3F8F5]"
             >
-              <div className="flex items-center justify-between text-xs">
+              <div className="flex items-center justify-between gap-2 text-xs">
                 <span className="font-medium text-[#16241B]">
-                  {item.common_name}{' '}
-                  <span className="font-mono-code text-[11px] text-[#6B7B70]">({item.species_code})</span>
+                  {item.common_name}
+                  {item.scientific_name && (
+                    <span className="ml-1.5 italic text-[11px] text-[#6B7B70]">({item.scientific_name})</span>
+                  )}
                 </span>
-                <span className="font-mono-code text-[#516256]">
-                  {item.count} &bull; {confPct}% conf
+                <span className="font-mono-code shrink-0 text-[#516256]">
+                  {item.count} &bull; {confPct}%
                 </span>
               </div>
               <div className="mt-1 flex h-2.5 w-full overflow-hidden rounded-full bg-[#EFF2EC]">
                 <div
-                  className="h-full rounded-full bg-[#1B5E3F] transition-all"
-                  style={{ width: `${widthPct}%` }}
+                  className="h-full rounded-full transition-all"
+                  style={{ width: `${widthPct}%`, backgroundColor: barColor }}
                 />
               </div>
             </button>
           );
         })}
       </div>
+    </div>
+  );
+};
+
+export const InteractivePriorityChart: React.FC<{
+  items: PriorityDistributionItem[];
+  total: number;
+}> = ({ items, total }) => {
+  if (items.length === 0 || total <= 0) {
+    return <p className="mt-4 text-xs text-[#6B7B70]">No priority data available yet.</p>;
+  }
+  const maxVal = Math.max(1, ...items.map((x) => x.count));
+  return (
+    <div className="space-y-2.5">
+      {items.map((item) => (
+        <div key={item.priority} className="space-y-1">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-semibold text-[#16241B]">{item.priority}</span>
+            <span className="font-mono-code text-[#516256]">
+              {item.count} ({((item.count / total) * 100).toFixed(0)}%)
+            </span>
+          </div>
+          <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#EFF2EC]">
+            <div
+              className="h-full rounded-full"
+              style={{
+                width: `${Math.max(8, (item.count / maxVal) * 100)}%`,
+                backgroundColor: PRIORITY_BAR_COLORS[item.priority] || '#64748B',
+              }}
+            />
+          </div>
+        </div>
+      ))}
     </div>
   );
 };
@@ -172,8 +224,8 @@ export const InteractiveTimelineChart: React.FC<{ timeline: TimelineItem[] }> = 
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5EAE2] bg-[#FAFBF9] px-3 py-2 text-xs">
         <span className="font-mono-code font-semibold text-[#16241B]">{active.date}</span>
         <span className="font-mono-code text-[#516256]">
-          Total {active.total} &bull; Known {active.known} &bull; Unfam {active.potentially_unfamiliar} &bull; Ambig{' '}
-          {active.ambiguous}
+          Independent {active.total} &bull; Known {active.known} &bull; Unfam {active.potentially_unfamiliar} &bull;
+          Ambig {active.ambiguous}
         </span>
       </div>
 
@@ -193,7 +245,7 @@ export const InteractiveTimelineChart: React.FC<{ timeline: TimelineItem[] }> = 
             >
               <div className="flex w-full max-w-[38px] flex-col-reverse overflow-hidden rounded-t-md border border-[#DCE2D8]">
                 {knownH > 0 && <div style={{ height: `${knownH}px` }} className="w-full bg-[#1B5E3F]" />}
-                {unfamH > 0 && <div style={{ height: `${unfamH}px` }} className="w-full bg-[#BE185D]" />}
+                {unfamH > 0 && <div style={{ height: `${unfamH}px` }} className="w-full bg-[#6D28D9]" />}
                 {otherH > 0 && <div style={{ height: `${otherH}px` }} className="w-full bg-[#D97706]" />}
               </div>
               <span className="font-mono-code text-[10px] text-[#516256] group-hover:font-bold group-hover:text-[#16241B]">

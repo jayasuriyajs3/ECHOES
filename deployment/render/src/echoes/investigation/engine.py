@@ -34,64 +34,49 @@ class ExplanationProvider(Protocol):
 
 _ACTION_PROSE = {
     "CLUSTER_AND_ESCALATE_FOR_EXPERT_TAXONOMIC_VERIFICATION": (
-        "Group with similar unfamiliar observations and escalate to an ornithologist for taxonomic review"
+        "Compare this observation with similar unfamiliar detections and request specialist verification."
     ),
     "ROUTE_TO_UNFAMILIAR_CLUSTER_AND_EXPERT_REVIEW": (
-        "Add to the unfamiliar-observation review queue and verify in the field or lab"
+        "Group this observation with similar unfamiliar detections and schedule specialist review."
     ),
     "EXPERT_VERIFICATION_OF_CROSS_MODAL_OR_ECOLOGICAL_CONFLICT": (
-        "Hold for expert verification because visual, acoustic, or regional ecological evidence disagrees"
+        "Request expert review to resolve conflicting evidence."
     ),
     "REQUEST_COMPLEMENTARY_MODALITY_OR_SEGMENT_REVIEW": (
-        "Request a clearer recording or matching photograph/audio clip and review the strongest call segments"
+        "Collect a complementary photo or recording and review the strongest acoustic segments."
     ),
     "INSPECT_SENSOR_HEALTH_AND_REACQUIRE_MEDIA": (
-        "Inspect camera/microphone quality and reacquire clearer field media"
+        "Inspect camera or microphone quality and acquire clearer field media."
     ),
     "ARCHIVE_AS_ENVIRONMENTAL_NOISE_AND_EXCLUDE_FROM_SPECIES_COUNTS": (
-        "Archive as background environmental noise and exclude from biodiversity species counts"
+        "Archive as environmental noise and exclude from species counts."
     ),
     "LOG_KNOWN_SPECIES_WITH_ECOLOGICAL_COVERAGE_CAVEAT": (
-        "Log as a confirmed species sighting while noting limited local GBIF reference coverage"
+        "Record this observation in the wildlife monitoring registry and note limited regional reference coverage."
     ),
     "LOG_KNOWN_SPECIES_OBSERVATION": (
-        "Log as a confirmed known-species observation"
+        "Record this observation in the wildlife monitoring registry."
     ),
 }
 
 _MODALITY_ASSESSMENT_PROSE = {
-    "KNOWN": "matched a known species",
-    "AMBIGUOUS": "was inconclusive and flagged for review",
-    "POTENTIALLY_UNFAMILIAR": "showed unfamiliar characteristics outside known species profiles",
-    "NOISE": "was rejected as background/environmental noise",
-    "INSUFFICIENT_EVIDENCE": "lacked usable signal quality",
+    "KNOWN": "matched a known baseline species",
+    "AMBIGUOUS": "remained inconclusive and requires verification",
+    "POTENTIALLY_UNFAMILIAR": "exhibited traits outside the known baseline reference distribution",
+    "NOISE": "was classified as background environmental noise",
+    "INSUFFICIENT_EVIDENCE": "did not meet minimum usable signal quality",
 }
 
-_AGREEMENT_PROSE = {
-    "AGREE_KNOWN": "both photograph and recording agreed",
-    "AGREE_SPECIES_MIXED_CERTAINTY": "both modalities pointed to the same species with uneven certainty",
-    "AGREE_SPECIES_BOTH_UNCERTAIN": "both modalities leaned toward the same candidate but with low confidence",
-    "AGREE_SPECIES_ECOLOGY_CONFLICT": "both sensors agreed, but local ecology records flagged an anomaly",
-    "AGREE_NOISE": "both sensors recorded background interference",
-    "AGREE_POTENTIALLY_UNFAMILIAR": "both sensors detected unfamiliar biological traits",
-    "DISAGREE_MULTIMODAL": "visual and acoustic models identified different species",
-    "DISAGREE_QUALITY_WEIGHTED": "modalities disagreed and the clearer signal was prioritized for review",
-    "CONFLICT_KNOWN_VS_UNFAMILIAR": "one modality flagged an unfamiliar pattern while the other favored a known bird",
-    "CONFLICT_BORDERLINE_AUDIO_NOISE_VS_IMAGE": "the audio clip showed uncertain noise cues alongside a coherent bird call that disagreed with the image",
-    "UNFAMILIAR_FLAGGED_IN_ONE_MODALITY": "one modality detected an unfamiliar pattern",
-    "SINGLE_MODALITY_IMAGE_ONLY": "only a photograph was supplied",
-    "SINGLE_MODALITY_AUDIO_ONLY": "only an audio recording was supplied",
-    "SINGLE_MODALITY_IMAGE_ONLY_ECOLOGY_CONFLICT": "only a photograph was supplied and regional ecology raised a caveat",
-    "SINGLE_MODALITY_AUDIO_ONLY_ECOLOGY_CONFLICT": "only an audio recording was supplied and regional ecology raised a caveat",
-    "IMAGE_VALID_AUDIO_NON_BIOLOGICAL": "the photograph was accepted while the audio clip was excluded as non-biological noise or low energy",
-    "AUDIO_VALID_IMAGE_NON_BIOLOGICAL": "the recording was accepted while the image was excluded as unusable or non-biological",
-    "BOTH_INSUFFICIENT": "neither file met minimum signal quality",
-    "NO_VALID_MEDIA": "no readable image or audio file was available",
-}
+
+def _species_phrase(common: str | None, scientific: str | None, code: str | None) -> str:
+    label = common or code or "an unresolved candidate"
+    if scientific:
+        return f"{label} ({scientific})"
+    return label
 
 
 class DeterministicEvidenceExplainer:
-    """Conservative, reproducible officer-facing explanation generator backed by observed metrics."""
+    """Conservative, structured officer-facing explanation generator backed by observed metrics."""
 
     provider_name: str = "deterministic_evidence_engine_v2"
 
@@ -106,97 +91,179 @@ class DeterministicEvidenceExplainer:
         audio_open_set: OpenSetDecision | None,
         ecology: EcologicalSummary | None,
     ) -> str:
-        parts: list[str] = []
-        species_label = fusion.common_name or fusion.candidate_species or "an unresolved species"
-        sci_txt = f" ({fusion.scientific_name})" if fusion.scientific_name else ""
-        agreement_txt = _AGREEMENT_PROSE.get(fusion.evidence_agreement, "evidence sources were combined")
+        sections: list[str] = []
+        species_label = _species_phrase(fusion.common_name, fusion.scientific_name, fusion.candidate_species)
+        has_img = image_pred is not None and image_pred.status == "OK" and image_open_set is not None
+        has_aud = audio_pred is not None and audio_pred.status == "OK" and audio_open_set is not None
 
+        # 1. Investigation Summary
         if fusion.assessment == "POTENTIALLY_UNFAMILIAR":
-            parts.append(
-                f"Potentially unfamiliar observation ({priority.lower()} priority): {agreement_txt}. "
-                f"The closest known reference was {species_label}{sci_txt}, so this requires specialist review "
-                "and must not be treated automatically as a new species discovery."
-            )
-        elif fusion.assessment == "KNOWN":
-            parts.append(
-                f"Confirmed known species ({priority.lower()} priority): {species_label}{sci_txt} "
-                f"at {fusion.confidence * 100:.1f}% calibrated confidence ({agreement_txt})."
-            )
-        elif fusion.assessment == "NOISE":
-            parts.append(
-                f"Non-biological / background noise ({priority.lower()} priority): acoustic and visual checks "
-                "indicate environmental interference rather than a target bird call."
-            )
-        elif fusion.assessment == "INSUFFICIENT_EVIDENCE":
-            parts.append(
-                f"Insufficient usable evidence ({priority.lower()} priority): the submitted file(s) did not "
-                "contain enough clear visual or acoustic signal for species identification."
-            )
-        else:
-            parts.append(
-                f"Ambiguous finding ({priority.lower()} priority): {agreement_txt}. "
-                f"Leading candidate is {species_label}{sci_txt} at {fusion.confidence * 100:.1f}% confidence, "
-                "with unresolved uncertainty requiring verification."
-            )
-
-        if image_pred is not None and image_pred.status == "OK" and image_open_set is not None:
-            img_name = image_pred.common_name or image_pred.predicted_species or "unknown"
-            img_status = "accepted" if image_open_set.assessment == "KNOWN" else (
-                "rejected" if image_open_set.assessment in {"NOISE", "INSUFFICIENT_EVIDENCE"} else "held cautiously"
-            )
-            img_outcome = _MODALITY_ASSESSMENT_PROSE.get(image_open_set.assessment, "was evaluated")
-            parts.append(
-                f"Photo evidence was {img_status} ({img_outcome}): top match {img_name} "
-                f"at {image_pred.calibrated_confidence * 100:.1f}% confidence "
-                f"(margin {image_pred.margin_top1_vs_top2:.2f}, image quality {image_pred.quality.severity.lower()})."
-            )
-        elif "image" in fusion.modalities_missing:
-            parts.append("Photo evidence: no photograph was provided.")
-
-        if audio_pred is not None and audio_pred.status == "OK" and audio_open_set is not None:
-            aud_name = audio_pred.common_name or audio_pred.predicted_species or "unknown"
-            aud_status = "accepted" if audio_open_set.assessment == "KNOWN" else (
-                "rejected" if audio_open_set.assessment in {"NOISE", "INSUFFICIENT_EVIDENCE"} else "held cautiously"
-            )
-            aud_outcome = _MODALITY_ASSESSMENT_PROSE.get(audio_open_set.assessment, "was evaluated")
-            seg = audio_pred.audio_segment_stats
-            seg_txt = (
-                f", {seg.usable_non_silent_segments} usable call segment(s) with "
-                f"{seg.segment_agreement_ratio * 100:.0f}% consistency"
-                if seg is not None
+            ref_txt = (
+                f" The closest known reference species was {species_label}, which must not be treated as a confirmed species identification."
+                if fusion.candidate_species
                 else ""
             )
-            reason_txt = f" Reason: {audio_open_set.reasons[0]}" if audio_open_set.assessment == "NOISE" and audio_open_set.reasons else ""
-            parts.append(
-                f"Audio evidence was {aud_status} ({aud_outcome}): top match {aud_name} "
-                f"at {audio_pred.calibrated_confidence * 100:.1f}% confidence "
-                f"(signal quality {audio_pred.quality.severity.lower()}{seg_txt}).{reason_txt}"
+            summary_txt = (
+                f"Potentially unfamiliar biological signal flagged at {priority.lower()} priority."
+                f"{ref_txt} Specialist verification is required before any taxonomic conclusion."
             )
-        elif "audio" in fusion.modalities_missing:
-            parts.append("Audio evidence: no audio recording was provided.")
-
-        if ecology is not None:
-            if ecology.interpretation == "SUPPORTED":
-                parts.append(
-                    f"Regional ecology supports {ecology.species_code} here based on {ecology.reference_sample_size} "
-                    "historical GBIF records (used as supporting context only, never as sole confirmation)."
+        elif fusion.assessment == "KNOWN":
+            summary_txt = (
+                f"Known species match: {species_label} at {fusion.confidence * 100:.1f}% calibrated confidence "
+                f"({priority.lower()} priority)."
+            )
+        elif fusion.assessment == "NOISE":
+            if has_aud and not has_img:
+                summary_txt = (
+                    f"Environmental noise detected ({priority.lower()} priority): acoustic checks indicate "
+                    "non-biological or background interference with no reliable target bird call."
                 )
-            elif ecology.interpretation == "UNUSUAL":
-                parts.append(
-                    f"Regional ecology flagged an unusual occurrence for {ecology.species_code} compared to "
-                    f"{ecology.reference_sample_size} GBIF reference records in this zone."
+            elif has_img and not has_aud:
+                summary_txt = (
+                    f"Environmental noise detected ({priority.lower()} priority): visual checks indicate "
+                    "no reliable target bird subject."
                 )
             else:
-                parts.append(
-                    f"Regional ecology reference coverage was insufficient ({ecology.reference_sample_size} records), "
-                    "so no location penalty was applied."
+                summary_txt = (
+                    f"Environmental noise detected ({priority.lower()} priority): submitted media indicates "
+                    "background interference rather than a target wildlife observation."
+                )
+        elif fusion.assessment == "INSUFFICIENT_EVIDENCE":
+            summary_txt = (
+                f"Insufficient evidence ({priority.lower()} priority): the supplied media lacked enough "
+                "usable signal quality for reliable classification."
+            )
+        else:
+            if has_img and has_aud and image_pred.predicted_species != audio_pred.predicted_species:
+                img_sp = _species_phrase(image_pred.common_name, image_pred.scientific_name, image_pred.predicted_species)
+                aud_sp = _species_phrase(audio_pred.common_name, audio_pred.scientific_name, audio_pred.predicted_species)
+                summary_txt = (
+                    f"Conflicting wildlife evidence requiring review ({priority.lower()} priority): "
+                    f"the photograph favored {img_sp} while the recording favored {aud_sp}. "
+                    f"Current leading candidate is {species_label}."
+                )
+            else:
+                summary_txt = (
+                    f"Identification requires review ({priority.lower()} priority): leading candidate is "
+                    f"{species_label} at {fusion.confidence * 100:.1f}% calibrated confidence, "
+                    "with unresolved uncertainty."
+                )
+        sections.append(f"Investigation Summary: {summary_txt}")
+
+        # 2. Visual Findings (only if an image was supplied)
+        if image_pred is not None:
+            if image_pred.status == "OK" and image_open_set is not None:
+                img_sp = _species_phrase(image_pred.common_name, image_pred.scientific_name, image_pred.predicted_species)
+                img_outcome = _MODALITY_ASSESSMENT_PROSE.get(image_open_set.assessment, "was evaluated")
+                if image_open_set.assessment == "NOISE":
+                    vis_txt = (
+                        f"Photograph {img_outcome} (image quality: {image_pred.quality.severity.lower()})."
+                    )
+                else:
+                    vis_txt = (
+                        f"Photograph {img_outcome}; top candidate {img_sp} at "
+                        f"{(image_pred.calibrated_confidence or 0.0) * 100:.1f}% calibrated confidence "
+                        f"(margin {(image_pred.margin_top1_vs_top2 or 0.0):.2f}, image quality {image_pred.quality.severity.lower()})."
+                    )
+                sections.append(f"Visual Findings: {vis_txt}")
+            else:
+                sections.append(
+                    f"Visual Findings: Photograph could not be decoded reliably ({image_pred.error_message or image_pred.quality.decoding_status})."
                 )
 
-        if fusion.fusion_notes:
-            parts.append("Decision summary: " + " ".join(fusion.fusion_notes))
-        action_prose = _ACTION_PROSE.get(recommended_action, recommended_action.replace("_", " ").lower())
-        parts.append(f"Recommended next step: {action_prose}.")
-        return " ".join(parts)
+        # 3. Acoustic Findings (only if audio was supplied)
+        if audio_pred is not None:
+            if audio_pred.status == "OK" and audio_open_set is not None:
+                aud_sp = _species_phrase(audio_pred.common_name, audio_pred.scientific_name, audio_pred.predicted_species)
+                aud_outcome = _MODALITY_ASSESSMENT_PROSE.get(audio_open_set.assessment, "was evaluated")
+                seg = audio_pred.audio_segment_stats
+                if seg is None:
+                    seg_txt = ""
+                elif seg.usable_non_silent_segments <= 1:
+                    seg_txt = " One usable segment. Cross-segment consistency cannot be established."
+                else:
+                    seg_txt = (
+                        f" {seg.usable_non_silent_segments} usable segments with "
+                        f"{seg.segment_agreement_ratio * 100:.0f}% cross-segment consistency."
+                    )
+                if audio_open_set.assessment == "NOISE":
+                    reason_txt = f" ({audio_open_set.reasons[0]})" if audio_open_set.reasons else ""
+                    aud_txt = (
+                        f"Audio recording {aud_outcome} (signal quality: {audio_pred.quality.severity.lower()})."
+                        f"{seg_txt}{reason_txt}"
+                    )
+                else:
+                    aud_txt = (
+                        f"Audio recording {aud_outcome}; top candidate {aud_sp} at "
+                        f"{(audio_pred.calibrated_confidence or 0.0) * 100:.1f}% calibrated confidence "
+                        f"(signal quality: {audio_pred.quality.severity.lower()}).{seg_txt}"
+                    )
+                sections.append(f"Acoustic Findings: {aud_txt}")
+            else:
+                sections.append(
+                    f"Acoustic Findings: Audio recording could not be decoded reliably ({audio_pred.error_message or audio_pred.quality.decoding_status})."
+                )
+
+        # 4. Ecological Context (only if ecological lookup ran and assessment is not NOISE)
+        if ecology is not None and fusion.assessment != "NOISE":
+            eco_sp = _species_phrase(fusion.common_name, None, ecology.species_code)
+            if fusion.assessment == "POTENTIALLY_UNFAMILIAR":
+                eco_txt = (
+                    f"Ecological information applies to the closest known reference species ({eco_sp}, "
+                    f"{ecology.reference_sample_size} cleaned GBIF records). It does not establish the identity of this unfamiliar observation."
+                )
+            elif ecology.interpretation == "SUPPORTED":
+                if fusion.assessment == "KNOWN":
+                    eco_txt = (
+                        f"Regional reference records support {eco_sp} within the selected area "
+                        f"({ecology.reference_sample_size} cleaned GBIF records; supporting context only)."
+                    )
+                else:
+                    eco_txt = (
+                        f"Regional reference records support the candidate ({eco_sp}, {ecology.reference_sample_size} "
+                        "cleaned GBIF records), but additional evidence is required."
+                    )
+            elif ecology.interpretation == "UNUSUAL":
+                eco_txt = (
+                    f"Regional GBIF records flagged an unusual location or season for {eco_sp} "
+                    f"({ecology.reference_sample_size} reference records)."
+                )
+            else:
+                eco_txt = (
+                    f"Regional ecological reference coverage was insufficient ({ecology.reference_sample_size} records); "
+                    "missing records never imply biological absence."
+                )
+            if ecology.seasonal_support in {"INSUFFICIENT_EVIDENCE", "INSUFFICIENT_REFERENCE_DATA"}:
+                eco_txt += " Seasonal evidence unavailable."
+            sections.append(f"Ecological Context: {eco_txt}")
+
+        # 5. Sources of Uncertainty (only relevant items)
+        uncertainties: list[str] = []
+        if len(fusion.modalities_present) == 1:
+            present_mod = fusion.modalities_present[0]
+            missing_mod = "acoustic" if present_mod == "image" else "visual"
+            uncertainties.append(f"Single-modality submission (no {missing_mod} evidence supplied).")
+        if has_img and has_aud and image_pred.predicted_species != audio_pred.predicted_species:
+            uncertainties.append("Visual and acoustic models identified different candidate species.")
+        if audio_pred is not None and audio_pred.audio_segment_stats is not None:
+            if audio_pred.audio_segment_stats.usable_non_silent_segments == 1:
+                uncertainties.append("Only one usable audio segment was available, so cross-segment consistency is unknown.")
+            elif audio_pred.audio_segment_stats.has_segment_disagreement:
+                uncertainties.append("Acoustic segments varied across the recording, suggesting overlapping or shifting calls.")
+        for p in (image_pred, audio_pred):
+            if p is not None and p.quality.severity in {"CAUTION", "POOR", "CORRUPTED"}:
+                uncertainties.append(f"{p.modality.title()} signal quality rated {p.quality.severity.lower()}.")
+        if fusion.assessment == "POTENTIALLY_UNFAMILIAR":
+            uncertainties.append("Predictions cover only the 10 known baseline species; unfamiliarity is not a confirmed new-species discovery.")
+        if uncertainties:
+            sections.append("Sources of Uncertainty: " + " ".join(uncertainties))
+
+        # 6. Recommended Next Action
+        action_prose = _ACTION_PROSE.get(recommended_action)
+        if not action_prose:
+            action_prose = recommended_action.replace("_", " ").capitalize() + "."
+        sections.append(f"Recommended Next Action: {action_prose}")
+        return "\n".join(sections)
 
 
 def determine_priority_and_action(
@@ -287,9 +354,15 @@ def build_investigation_result(
     priority, action = determine_priority_and_action(
         fusion, image_pred, audio_pred, image_open_set, audio_open_set, ecology
     )
-    explanation = explainer.explain(
-        fusion, priority, action, image_pred, audio_pred, image_open_set, audio_open_set, ecology
-    )
+    if hasattr(explainer, "explain_with_provenance"):
+        explanation, expl_source = explainer.explain_with_provenance(
+            fusion, priority, action, image_pred, audio_pred, image_open_set, audio_open_set, ecology
+        )
+    else:
+        explanation = explainer.explain(
+            fusion, priority, action, image_pred, audio_pred, image_open_set, audio_open_set, ecology
+        )
+        expl_source = explainer.provider_name
 
     top3_map = {}
     if image_pred is not None and image_pred.top3_predictions:
@@ -323,7 +396,7 @@ def build_investigation_result(
         evidence_agreement=fusion.evidence_agreement,
         investigation_priority=priority,
         explanation=explanation,
-        explanation_source=explainer.provider_name,
+        explanation_source=expl_source,
         recommended_next_action=action,
         model_and_threshold_provenance=dict(provenance),
         warnings=warnings,

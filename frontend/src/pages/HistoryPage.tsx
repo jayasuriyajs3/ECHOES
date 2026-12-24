@@ -18,6 +18,7 @@ import {
   fetchReportMetadata,
   removeObservation,
 } from '../lib/api';
+import { presentListHeading } from '../lib/presentation';
 import {
   InvestigationData,
   ObservationListItem,
@@ -284,83 +285,89 @@ export const HistoryPage: React.FC<Props> = ({
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#F1F4EE]">
-                {items.map((item) => (
-                  <tr key={item.observation_id} className="transition hover:bg-[#FAFBF9]">
-                    <td className="px-4 py-3 font-mono text-[11px] text-[#16241B]">
-                      <div>{item.observation_id}</div>
-                      <div className="text-[10px] text-[#6B7B70]">
-                        {new Date(item.created_at).toLocaleString()}
-                      </div>
-                    </td>
-                    <td className="px-4 py-3">
-                      <AssessmentBadge assessment={item.assessment} />
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="font-semibold text-[#16241B]">
-                        {item.common_name || item.candidate_species || 'Undetermined'}
-                      </div>
-                      {item.scientific_name && (
-                        <div className="italic text-[#516256]">{item.scientific_name}</div>
-                      )}
-                    </td>
-                    <td className="px-4 py-3">
-                      <span className="rounded bg-[#F1F5F0] px-2 py-0.5 font-medium capitalize text-[#16241B]">
-                        {item.modality}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 font-semibold text-[#16241B]">
-                      {(item.confidence * 100).toFixed(1)}%
-                    </td>
-                    <td className="px-4 py-3">
-                      <PriorityBadge priority={item.investigation_priority} />
-                    </td>
-                    <td className="px-4 py-3 text-[#516256]">
-                      <div>{item.location_name || 'No location label'}</div>
-                      <div className="truncate max-w-[180px] text-[10px] text-[#6B7B70]">
-                        {[item.image_filename, item.audio_filename].filter(Boolean).join(' + ')}
-                      </div>
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      <div className="inline-flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => void handleInspect(item.observation_id)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[#DCE2D8] bg-white px-2.5 py-1.5 font-medium text-[#16241B] hover:bg-[#F3F6F1]"
-                        >
-                          <Eye className="h-3.5 w-3.5 text-[#1B5E3F]" />
-                          Inspect
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => void handleQuickPdf(item.observation_id)}
-                          disabled={downloadingId === item.observation_id}
-                          title="Download PDF Report"
-                          className="inline-flex items-center gap-1 rounded-lg border border-[#DCE2D8] bg-white px-2.5 py-1.5 font-medium text-[#16241B] hover:bg-[#F3F6F1] disabled:opacity-50"
-                        >
-                          {downloadingId === item.observation_id ? (
-                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                          ) : (
-                            <Download className="h-3.5 w-3.5 text-[#1B5E3F]" />
-                          )}
-                          PDF
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => void handleDelete(item.observation_id)}
-                          disabled={deletingId === item.observation_id}
-                          title="Delete observation"
-                          className="inline-flex items-center rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-1.5 text-[#991B1B] hover:bg-[#FEE2E2] disabled:opacity-50"
-                        >
-                          {deletingId === item.observation_id ? (
-                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                          ) : (
-                            <Trash2 className="h-3.5 w-3.5" />
-                          )}
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
+                {items.map((item) => {
+                  const heading = presentListHeading(item);
+                  const confApplicable =
+                    item.assessment !== 'NOISE' && item.assessment !== 'INSUFFICIENT_EVIDENCE';
+                  return (
+                    <tr key={item.observation_id} className="transition hover:bg-[#FAFBF9]">
+                      <td className="px-4 py-3 font-mono text-[11px] text-[#16241B]">
+                        <div>{item.observation_id}</div>
+                        <div className="text-[10px] text-[#6B7B70]">
+                          {new Date(item.created_at).toLocaleString()}
+                        </div>
+                        {item.is_duplicate && (
+                          <span className="mt-1 inline-block rounded bg-[#FEF3C7] px-1.5 py-0.5 text-[10px] font-semibold text-[#92400E]">
+                            Duplicate Reuse
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-4 py-3">
+                        <AssessmentBadge assessment={item.assessment} />
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="font-semibold text-[#16241B]">{heading.title}</div>
+                        {heading.subtitle && <div className="italic text-[#516256]">{heading.subtitle}</div>}
+                      </td>
+                      <td className="px-4 py-3">
+                        <span className="rounded bg-[#F1F5F0] px-2 py-0.5 font-medium capitalize text-[#16241B]">
+                          {item.modality}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 font-semibold text-[#16241B]">
+                        {confApplicable ? `${(item.confidence * 100).toFixed(1)}%` : 'Not applicable'}
+                      </td>
+                      <td className="px-4 py-3">
+                        <PriorityBadge priority={item.investigation_priority} />
+                      </td>
+                      <td className="px-4 py-3 text-[#516256]">
+                        <div>{item.location_name || 'No location label'}</div>
+                        <div className="max-w-[180px] truncate text-[10px] text-[#6B7B70]">
+                          {[item.image_filename, item.audio_filename].filter(Boolean).join(' + ')}
+                        </div>
+                      </td>
+                      <td className="px-4 py-3 text-right">
+                        <div className="inline-flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => void handleInspect(item.observation_id)}
+                            className="inline-flex items-center gap-1 rounded-lg border border-[#DCE2D8] bg-white px-2.5 py-1.5 font-medium text-[#16241B] hover:bg-[#F3F6F1]"
+                          >
+                            <Eye className="h-3.5 w-3.5 text-[#1B5E3F]" />
+                            Inspect
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => void handleQuickPdf(item.observation_id)}
+                            disabled={downloadingId === item.observation_id}
+                            title="Download PDF Report"
+                            className="inline-flex items-center gap-1 rounded-lg border border-[#DCE2D8] bg-white px-2.5 py-1.5 font-medium text-[#16241B] hover:bg-[#F3F6F1] disabled:opacity-50"
+                          >
+                            {downloadingId === item.observation_id ? (
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            ) : (
+                              <Download className="h-3.5 w-3.5 text-[#1B5E3F]" />
+                            )}
+                            PDF
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => void handleDelete(item.observation_id)}
+                            disabled={deletingId === item.observation_id}
+                            title="Delete observation"
+                            className="inline-flex items-center rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-1.5 text-[#991B1B] hover:bg-[#FEE2E2] disabled:opacity-50"
+                          >
+                            {deletingId === item.observation_id ? (
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            ) : (
+                              <Trash2 className="h-3.5 w-3.5" />
+                            )}
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

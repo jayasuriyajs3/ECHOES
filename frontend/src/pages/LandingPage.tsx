@@ -11,10 +11,11 @@ import {
   ShieldAlert,
   Sparkles,
 } from 'lucide-react';
-import { ModelInfoData, ReadyData, SpeciesResponseData } from '../types/api';
+import { BackendConnectionPhase, ModelInfoData, ReadyData, SpeciesResponseData } from '../types/api';
 
 interface Props {
   ready: ReadyData | null;
+  connectionPhase: BackendConnectionPhase;
   modelInfo: ModelInfoData | null;
   speciesData: SpeciesResponseData | null;
   onStartInvestigation: () => void;
@@ -24,6 +25,7 @@ interface Props {
 
 export const LandingPage: React.FC<Props> = ({
   ready,
+  connectionPhase,
   modelInfo,
   speciesData,
   onStartInvestigation,
@@ -86,7 +88,11 @@ export const LandingPage: React.FC<Props> = ({
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCFCE7] px-2.5 py-0.5 text-[11px] font-semibold text-[#166534]">
                 <CheckCircle2 className="h-3 w-3" />
-                {ready?.ready ? 'Models Loaded' : 'Connecting'}
+                {ready?.ready
+                  ? 'Models Loaded'
+                  : connectionPhase === 'failed'
+                  ? 'Unavailable'
+                  : 'Starting Engine'}
               </span>
             </div>
 
@@ -113,10 +119,10 @@ export const LandingPage: React.FC<Props> = ({
               </div>
             </dl>
 
-            <div className="mt-4 flex items-start gap-2 rounded-xl border border-[#F9A8D4] bg-[#FDF2F8] p-3 text-[11px] text-[#9D174D]">
+            <div className="mt-4 flex items-start gap-2 rounded-xl border border-[#C4B5FD] bg-[#F5F3FF] p-3 text-[11px] text-[#5B21B6]">
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
               <span>
-                <strong>Scientific Safeguard:</strong> Unfamiliar signals trigger priority field investigation —
+                <strong>Scientific Safeguard:</strong> Unfamiliar signals trigger priority field investigation &mdash;
                 ECHOES never autonomously claims new species discovery.
               </span>
             </div>
@@ -183,10 +189,10 @@ export const LandingPage: React.FC<Props> = ({
         <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
           {[
             ['KNOWN', 'Matches trained species with high calibrated confidence & prototype proximity.', 'bg-[#DCFCE7] text-[#166534] border-[#86EFAC]'],
-            ['POTENTIALLY_UNFAMILIAR', 'Deviates in calibrated confidence, entropy & prototype distance; escalated for review.', 'bg-[#FCE7F3] text-[#9D174D] border-[#F9A8D4]'],
+            ['POTENTIALLY_UNFAMILIAR', 'Deviates in calibrated confidence, entropy & prototype distance; escalated for review.', 'bg-[#F5F3FF] text-[#5B21B6] border-[#C4B5FD]'],
             ['AMBIGUOUS', 'Borderline margin, quality blur/clipping, or cross-modal disagreement.', 'bg-[#FEF3C7] text-[#92400E] border-[#FCD34D]'],
             ['NOISE', 'Predominantly non-avian / environmental noise or silent recording.', 'bg-[#F1F5F9] text-[#475569] border-[#CBD5E1]'],
-            ['INSUFFICIENT_EVIDENCE', 'Corrupt, incomplete, or insufficient ecological/signal coverage.', 'bg-[#DBEAFE] text-[#1E40AF] border-[#93C5FD]'],
+            ['INSUFFICIENT_EVIDENCE', 'Corrupt, incomplete, or insufficient ecological/signal coverage.', 'bg-[#E2E8F0] text-[#334155] border-[#94A3B8]'],
           ].map(([title, desc, cls]) => (
             <div key={title} className="rounded-xl border border-[#EAEEE8] bg-[#FAFBF9] p-3">
               <span className={`inline-block rounded-full border px-2 py-0.5 text-[10px] font-semibold ${cls}`}>

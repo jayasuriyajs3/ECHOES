@@ -14,6 +14,7 @@ import {
   fetchObservationDetail,
   fetchUnfamiliarClusters,
 } from '../lib/api';
+import { formatRecommendation } from '../lib/presentation';
 import { AlertItem, InvestigationData, UnfamiliarCluster } from '../types/api';
 import {
   AssessmentBadge,
@@ -115,11 +116,11 @@ export const ClustersAlertsPage: React.FC<Props> = ({
             Independent cosine similarity groups
           </p>
         </div>
-        <div className="rounded-2xl border border-[#F9A8D4] bg-[#FDF2F8] p-4 shadow-xs">
-          <p className="text-xs font-medium text-[#9D174D]">Recurring Biological Patterns</p>
-          <p className="mt-1 text-2xl font-bold text-[#831843]">{clusterCounts.recurring}</p>
-          <p className="mt-1 text-[11px] text-[#9D174D]">
-            Clusters with &ge; 2 matching unfamiliar observations
+        <div className="rounded-2xl border border-[#C4B5FD] bg-[#F5F3FF] p-4 shadow-xs">
+          <p className="text-xs font-medium text-[#5B21B6]">Recurring Biological Patterns</p>
+          <p className="mt-1 text-2xl font-bold text-[#4C1D95]">{clusterCounts.recurring}</p>
+          <p className="mt-1 text-[11px] text-[#5B21B6]">
+            Independent clusters with &ge; 2 distinct unfamiliar observations
           </p>
         </div>
         <div className="rounded-2xl border border-[#DCE2D8] bg-white p-4 shadow-xs">
@@ -156,7 +157,7 @@ export const ClustersAlertsPage: React.FC<Props> = ({
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="rounded-lg bg-[#FCE7F3] px-2.5 py-1 font-mono text-xs font-semibold text-[#9D174D]">
+                    <span className="rounded-lg bg-[#EDE9FE] px-2.5 py-1 font-mono text-xs font-semibold text-[#5B21B6]">
                       {c.cluster_id}
                     </span>
                     <span className="rounded-md border border-[#DCE2D8] bg-[#F8FAF6] px-2 py-0.5 text-[11px] font-medium uppercase text-[#516256]">
@@ -164,7 +165,7 @@ export const ClustersAlertsPage: React.FC<Props> = ({
                     </span>
                   </div>
                   {c.is_recurring_group ? (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-[#F9A8D4] bg-[#FDF2F8] px-2.5 py-0.5 text-[11px] font-semibold text-[#9D174D]">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[#C4B5FD] bg-[#F5F3FF] px-2.5 py-0.5 text-[11px] font-semibold text-[#5B21B6]">
                       <Sparkles className="h-3 w-3" /> Recurring Pattern ({c.num_related_observations})
                     </span>
                   ) : (
@@ -195,7 +196,7 @@ export const ClustersAlertsPage: React.FC<Props> = ({
 
                 <div className="mt-3 rounded-xl border border-[#B7DBC8] bg-[#E6F2EC]/60 p-3 text-xs text-[#154A31]">
                   <span className="font-semibold">Recommendation: </span>
-                  {c.investigation_recommendation}
+                  {formatRecommendation(c.investigation_recommendation)}
                 </div>
 
                 <div className="mt-3">

@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
-from sqlalchemy import create_engine, event, text
+from sqlalchemy import create_engine, event, inspect, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -96,10 +96,47 @@ class DatabaseManager:
         self.SessionLocal = sessionmaker(bind=self.engine, autoflush=False, autocommit=False, expire_on_commit=False)
 
     def init_db(self) -> None:
-        """Create missing tables safely (non-destructive) and fail fast if DB is unreachable."""
+        """Create missing tables and apply non-destructive column/index migrations safely."""
         with self.engine.connect() as conn:
             conn.execute(text("SELECT 1"))
         Base.metadata.create_all(bind=self.engine)
+        self._apply_non_destructive_migrations()
+
+    def _apply_non_destructive_migrations(self) -> None:
+        """Add nullable duplicate-detection columns/indexes to existing databases without data loss."""
+        insp = inspect(self.engine)
+        if not insp.has_table("observations"):
+            return
+        existing_cols = {c["name"] for c in insp.get_columns("observations")}
+        is_sqlite = self.backend_name == "sqlite"
+        bool_true = "1" if is_sqlite else "TRUE"
+        bool_false = "0" if is_sqlite else "FALSE"
+
+        column_ddls = [
+            ("image_sha256", "VARCHAR(64)"),
+            ("audio_sha256", "VARCHAR(64)"),
+            ("image_phash", "VARCHAR(32)"),
+            ("evidence_fingerprint", "VARCHAR(64)"),
+            ("is_duplicate", f"BOOLEAN NOT NULL DEFAULT {bool_false}"),
+            ("duplicate_of_observation_id", "VARCHAR(64)"),
+            ("duplication_status", "VARCHAR(32) NOT NULL DEFAULT 'unverified'"),
+            ("is_independent_evidence", f"BOOLEAN NOT NULL DEFAULT {bool_true}"),
+        ]
+        with self.engine.begin() as conn:
+            for col_name, col_ddl in column_ddls:
+                if col_name not in existing_cols:
+                    conn.execute(text(f"ALTER TABLE observations ADD COLUMN {col_name} {col_ddl}"))
+            conn.execute(text("CREATE INDEX IF NOT EXISTS ix_observations_image_sha256 ON observations (image_sha256)"))
+            conn.execute(text("CREATE INDEX IF NOT EXISTS ix_observations_audio_sha256 ON observations (audio_sha256)"))
+            conn.execute(text("CREATE INDEX IF NOT EXISTS ix_observations_evidence_fingerprint ON observations (evidence_fingerprint)"))
+            conn.execute(text("CREATE INDEX IF NOT EXISTS ix_observations_is_independent_evidence ON observations (is_independent_evidence)"))
+            conn.execute(
+                text(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS ix_obs_session_unique_fingerprint "
+                    f"ON observations (session_id, evidence_fingerprint) "
+                    f"WHERE is_independent_evidence = {bool_true} AND evidence_fingerprint IS NOT NULL"
+                )
+            )
 
     def session(self) -> Generator[Session, None, None]:
         db = self.SessionLocal()

@@ -1,65 +1,45 @@
 {
   "tests": {
-    "01_dashboard_loading": {
+    "01_startup_readiness_empty_dashboard": {
       "status": "PASS",
-      "statusText": "Live API (CUDA · v1.0.0)",
-      "emptyStateRendered": true
+      "statusText": "Live API (CPU · v1.0.0)"
     },
-    "02_known_image_prediction": {
+    "02_known_species_real_inference": {
       "status": "PASS",
-      "predictionHeading": "Black Drongo (Dicrurus macrocercus)"
+      "observationId": "obs_57982404cc46"
     },
-    "03_known_audio_prediction": {
+    "03_pdf_download": {
       "status": "PASS",
-      "waveformCanvasRendered": false,
-      "predictionHeading": "Asian Koel (Eudynamys scolopaceus)"
+      "filename": "echoes_report_obs_57982404cc46.pdf"
     },
-    "04_combined_multimodal_investigation": {
+    "04_unfamiliar_and_duplicate_warning": {
       "status": "PASS",
-      "mapClickLatUpdated": "11.412",
-      "observationId": "obs_0fc09f2659bf",
-      "candidateSpecies": "Black Drongo"
+      "unfamiliarId": "obs_d2fba73ca7a5"
     },
-    "06_pdf_report_download": {
+    "05_recurring_cluster_integrity": {
       "status": "PASS",
-      "filename": "echoes_report_obs_0fc09f2659bf.pdf",
-      "bytes": 4098,
-      "headerMagic": "%PDF-"
+      "recurringClusterVerified": true
     },
-    "05_unfamiliar_bird_investigation": {
+    "06_noise_real_inference": {
       "status": "PASS",
-      "observation1": "obs_1833ce13f14c",
-      "observation2": "obs_459c142234e9"
+      "verified": true
     },
-    "11_invalid_file_handling": {
+    "07_conflicting_multimodal_real_inference": {
       "status": "PASS",
-      "httpStatus": 422,
-      "errorBannerText": "Invalid or corrupted image file: cannot identify image file 'C:\\\\Users\\\\JAYASU~1\\\\AppData\\\\Local\\\\Temp\\\\echoes_upload_07rbyp50\\\\4560c5bf4a2a4630a8123342efa7527d.jpg'\nDismiss"
+      "verified": true
     },
-    "07_observation_history": {
+    "08_history_retrieval": {
       "status": "PASS",
-      "rowSummary": "Showing 1–3 of 3 observations",
-      "inspectModalOk": true
+      "totalIndependent": 5
     },
-    "08_dashboard_statistics_updates": {
+    "09_dashboard_and_responsive_layouts": {
       "status": "PASS",
-      "totalObservations": 3
-    },
-    "09_discovery_clusters_and_alerts": {
-      "status": "PASS",
-      "pageRendered": true
+      "verified": true
     },
     "10_session_isolation": {
       "status": "PASS",
-      "oldSession": "echoes_4452a1847ca14b1c",
-      "newSession": "echoes_5f6d496f888e46ce",
-      "resetToZero": true
-    },
-    "12_mobile_responsiveness": {
-      "status": "PASS",
-      "mobileWidth": 390,
-      "drawerOk": true,
-      "zeroOverflow": true
+      "oldSession": "echoes_0d1a58ff7737467d",
+      "newSession": "echoes_26bc0e6405004020"
     }
   },
   "unexpectedConsoleErrors": [],

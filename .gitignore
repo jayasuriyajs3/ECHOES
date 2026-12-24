@@ -1,8 +1,11 @@
 # Virtual environments
 .venv/
+.venv_llm/
 venv/
 env/
 ENV/
+.hf_cache_llm/
+.pip_cache_llm/
 
 # Environment variables and secrets
 .env
@@ -117,6 +120,8 @@ reports/image_quality_assessment.csv
 reports/duplicate_analysis.csv
 reports/label_conflicts.csv
 reports/*predictions.csv
+reports/pdf_validation/
+reports/adaption_eval_runs/
 
 # Temporary files
 tmp/
@@ -129,3 +134,57 @@ desktop.ini
 
 # Dataset metadata caches
 datasets/metadata/cache/
+
+# ==========================================
+# GHOST POPULATION - BONUS CHALLENGE
+# ==========================================
+
+# Original supplementary challenge datasets
+/datasets/ghost_challenge/
+
+# Extracted and processed challenge datasets
+/datasets/ghost_population/raw/
+/datasets/ghost_population/interim/
+/datasets/ghost_population/processed/
+/datasets/ghost_population/cache/
+
+# Challenge dataset archives
+PS2_THE_GHOST_POPULATION_Datasets_Final*.zip
+
+# Trained statistical and ML models
+/ghost_population/models/trained/
+/ghost_population/models/checkpoints/
+/ghost_population/models/artifacts/
+
+# Generated predictions and intermediate outputs
+/ghost_population/outputs/
+/ghost_population/cache/
+/ghost_population/temp/
+
+# Experiment tracking
+/ghost_population/experiments/runs/
+/ghost_population/experiments/artifacts/
+
+# Large generated scientific data
+/ghost_population/**/*.parquet
+/ghost_population/**/*.npy
+/ghost_population/**/*.npz
+/ghost_population/**/*.pkl
+/ghost_population/**/*.joblib
+/ghost_population/**/*.h5
+/ghost_population/**/*.nc
+/ghost_population/**/*.arrow
+
+# Generated row-level audit and prediction files
+/reports/ghost_population/**/raw_predictions.csv
+/reports/ghost_population/**/cleaning_audit.csv
+/reports/ghost_population/**/data_quality_flags.csv
+
+# Local database and temporary storage
+/ghost_population/**/*.db
+/ghost_population/**/*.sqlite
+/ghost_population/**/*.sqlite3
+/ghost_population/**/*.tmp
+
+# Preserve source code, documentation,
+# aggregate reports and presentation figures

@@ -10,9 +10,11 @@ from sqlalchemy import (
     DateTime,
     Float,
     ForeignKey,
+    Index,
     Integer,
     String,
     Text,
+    text,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
@@ -37,6 +39,25 @@ class ObservationRecord(Base):
     modality: Mapped[str] = mapped_column(String(32), index=True, nullable=False)  # image | audio | multimodal
     image_filename: Mapped[str | None] = mapped_column(String(255), nullable=True)
     audio_filename: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    image_sha256: Mapped[str | None] = mapped_column(String(64), index=True, nullable=True)
+    audio_sha256: Mapped[str | None] = mapped_column(String(64), index=True, nullable=True)
+    image_phash: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    evidence_fingerprint: Mapped[str | None] = mapped_column(String(64), index=True, nullable=True)
+    is_duplicate: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    duplicate_of_observation_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    duplication_status: Mapped[str] = mapped_column(String(32), default="unverified", nullable=False)
+    is_independent_evidence: Mapped[bool] = mapped_column(Boolean, default=True, index=True, nullable=False)
+
+    __table_args__ = (
+        Index(
+            "ix_obs_session_unique_fingerprint",
+            "session_id",
+            "evidence_fingerprint",
+            unique=True,
+            sqlite_where=text("is_independent_evidence = 1 AND evidence_fingerprint IS NOT NULL"),
+            postgresql_where=text("is_independent_evidence = true AND evidence_fingerprint IS NOT NULL"),
+        ),
+    )
 
     latitude: Mapped[float | None] = mapped_column(Float, nullable=True)
     longitude: Mapped[float | None] = mapped_column(Float, nullable=True)

@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import {
   Activity,
   Camera,
+  ChevronDown,
+  ChevronUp,
   Clock,
   Download,
   FileText,
@@ -9,10 +11,19 @@ import {
   Info,
   Mic,
   ShieldAlert,
+  Sparkles,
 } from 'lucide-react';
 import { downloadReportPdf } from '../lib/api';
+import {
+  formatAgreementLabel,
+  formatAudioConsistency,
+  formatExplanationSource,
+  METRIC_TOOLTIPS,
+  presentEcologicalSummary,
+  presentInvestigationOutcome,
+} from '../lib/presentation';
 import { InvestigationData, ModalityPrediction, OpenSetDecision } from '../types/api';
-import { AssessmentBadge, ErrorBanner, PriorityBadge, QualityBadge } from './Badges';
+import { AssessmentBadge, ErrorBanner, InfoTooltip, PriorityBadge, QualityBadge } from './Badges';
 import { EcologicalMap } from './EcologicalMap';
 
 interface Props {
@@ -25,7 +36,8 @@ const ModalityPanel: React.FC<{
   icon: React.ReactNode;
   ev: ModalityPrediction | null;
   osDec: OpenSetDecision | null;
-}> = ({ title, icon, ev, osDec }) => {
+  overallNoise: boolean;
+}> = ({ title, icon, ev, osDec, overallNoise }) => {
   if (!ev) {
     return (
       <div className="rounded-xl border border-dashed border-[#D3DBD0] bg-[#F8F9F6] p-4">
@@ -38,10 +50,12 @@ const ModalityPanel: React.FC<{
     );
   }
 
+  const hideNoiseCandidates = overallNoise || osDec?.assessment === 'NOISE';
+
   return (
     <div className="rounded-xl border border-[#DCE2D8] bg-white p-4 shadow-2xs">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm font-semibold text-[#16241B]">
+        <div className="flex min-w-0 items-center gap-2 text-sm font-semibold text-[#16241B]">
           {icon}
           <span>{title}</span>
           {ev.source_path && (
@@ -50,53 +64,65 @@ const ModalityPanel: React.FC<{
             </span>
           )}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <QualityBadge severity={ev.quality.severity} />
           {osDec && <AssessmentBadge assessment={osDec.assessment} />}
         </div>
       </div>
 
-      {/* Top 3 species candidates */}
-      <div className="mt-3 space-y-2">
-        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#516256]">
-          Top-3 Calibrated Candidates
-        </div>
-        {ev.top3_predictions.map((cand, idx) => (
-          <div key={cand.species_code} className="space-y-1">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-[#16241B]">
-                {idx + 1}. {cand.common_name}{' '}
-                <span className="font-mono-code text-[11px] text-[#516256]">({cand.species_code})</span>
-              </span>
-              <span className="font-mono-code text-xs text-[#1B5E3F]">
-                {(cand.calibrated_prob * 100).toFixed(1)}%
-                <span className="ml-1.5 text-[10px] text-[#6B7B70]">
-                  (raw {(cand.raw_prob * 100).toFixed(1)}%)
-                </span>
-              </span>
-            </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#EFF2EC]">
-              <div
-                className={`h-full rounded-full ${idx === 0 ? 'bg-[#1B5E3F]' : 'bg-[#8CB39E]'}`}
-                style={{ width: `${Math.max(2, Math.min(100, cand.calibrated_prob * 100))}%` }}
-              />
-            </div>
+      {/* Top 3 species candidates (hidden from prominent display when rejected as noise) */}
+      {!hideNoiseCandidates && ev.top3_predictions.length > 0 ? (
+        <div className="mt-3 space-y-2">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#516256]">
+            Top-3 Calibrated Candidates
           </div>
-        ))}
-      </div>
+          {ev.top3_predictions.map((cand, idx) => (
+            <div key={cand.species_code} className="space-y-1">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-medium text-[#16241B]">
+                  {idx + 1}. {cand.common_name}{' '}
+                  <span className="italic text-[#516256]">({cand.scientific_name})</span>
+                </span>
+                <span className="font-mono-code text-xs text-[#1B5E3F]">
+                  {(cand.calibrated_prob * 100).toFixed(1)}%
+                  <span className="ml-1.5 text-[10px] text-[#6B7B70]">
+                    (raw {(cand.raw_prob * 100).toFixed(1)}%)
+                  </span>
+                </span>
+              </div>
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#EFF2EC]">
+                <div
+                  className={`h-full rounded-full ${idx === 0 ? 'bg-[#1B5E3F]' : 'bg-[#8CB39E]'}`}
+                  style={{ width: `${Math.max(2, Math.min(100, cand.calibrated_prob * 100))}%` }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : hideNoiseCandidates ? (
+        <div className="mt-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs text-[#475569]">
+          Signal rejected as non-biological environmental noise. Rejected model candidates are available in Technical Details below.
+        </div>
+      ) : null}
 
       {/* Open-set & QA telemetry */}
-      <div className="mt-4 grid grid-cols-2 gap-2 rounded-lg bg-[#F6F7F4] p-3 text-xs sm:grid-cols-3">
+      <div className="mt-4 grid grid-cols-2 gap-2.5 rounded-lg bg-[#F6F7F4] p-3 text-xs sm:grid-cols-3">
         <div>
-          <span className="text-[#6B7B70]">Cosine Dist</span>
+          <span className="text-[#6B7B70]">
+            Cosine Dist
+            <InfoTooltip label="cosine distance" text={METRIC_TOOLTIPS.cosineDistance} />
+          </span>
           <div className="font-mono-code font-medium text-[#16241B]">
-            {ev.prototype_cosine_distance?.toFixed(4) ?? '—'}
+            {ev.prototype_cosine_distance?.toFixed(4) ?? 'Not applicable'}
           </div>
         </div>
         <div>
-          <span className="text-[#6B7B70]">Novelty Score</span>
+          <span className="text-[#6B7B70]">
+            Novelty Score
+            <InfoTooltip label="novelty score" text={METRIC_TOOLTIPS.noveltyScore} />
+          </span>
           <div className="font-mono-code font-medium text-[#16241B]">
-            {osDec ? osDec.novelty_score.toFixed(3) : '—'}
+            {osDec ? osDec.novelty_score.toFixed(3) : 'Not applicable'}
           </div>
         </div>
         <div>
@@ -134,19 +160,20 @@ const ModalityPanel: React.FC<{
         ) : (
           <>
             <div>
-              <span className="text-[#6B7B70]">MIL Segments</span>
+              <span className="text-[#6B7B70]">Usable Segments</span>
               <div className="font-mono-code font-medium text-[#16241B]">
                 {ev.audio_segment_stats
-                  ? `${ev.audio_segment_stats.usable_non_silent_segments}/${ev.audio_segment_stats.total_segments}`
+                  ? `${ev.audio_segment_stats.usable_non_silent_segments} / ${ev.audio_segment_stats.total_segments}`
                   : '—'}
               </div>
             </div>
-            <div>
-              <span className="text-[#6B7B70]">Seg Disagreement</span>
-              <div className="font-mono-code font-medium text-[#16241B]">
-                {ev.audio_segment_stats
-                  ? ev.audio_segment_stats.segment_disagreement_score.toFixed(2)
-                  : '—'}
+            <div className="col-span-2">
+              <span className="text-[#6B7B70]">
+                Segment Consistency
+                <InfoTooltip label="segment consistency" text={METRIC_TOOLTIPS.segmentConsistency} />
+              </span>
+              <div className="font-medium text-[#16241B]">
+                {formatAudioConsistency(ev.audio_segment_stats)}
               </div>
             </div>
             <div>
@@ -162,19 +189,6 @@ const ModalityPanel: React.FC<{
         )}
       </div>
 
-      {ev.quality.flags.length > 0 && (
-        <div className="mt-2 flex flex-wrap gap-1.5">
-          {ev.quality.flags.map((flag) => (
-            <span
-              key={flag}
-              className="font-mono-code rounded bg-[#FEF3C7] px-2 py-0.5 text-[10px] font-medium text-[#92400E]"
-            >
-              {flag}
-            </span>
-          ))}
-        </div>
-      )}
-
       {osDec && osDec.reasons.length > 0 && (
         <p className="mt-2.5 text-xs leading-relaxed text-[#516256]">{osDec.reasons.join(' ')}</p>
       )}
@@ -182,9 +196,61 @@ const ModalityPanel: React.FC<{
   );
 };
 
+const NumericGaugeRow: React.FC<{
+  label: string;
+  tooltip: string;
+  value: number;
+  threshold?: number;
+  scaleMax: number;
+  colorClass: string;
+  decimals?: number;
+}> = ({ label, tooltip, value, threshold, scaleMax, colorClass, decimals = 3 }) => {
+  const pct = Math.max(2, Math.min(100, (value / scaleMax) * 100));
+  const thrPct = threshold !== undefined ? Math.max(0, Math.min(100, (threshold / scaleMax) * 100)) : null;
+  const above = threshold !== undefined ? value >= threshold : null;
+
+  return (
+    <div className="space-y-1">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#516256]">
+        <span>
+          {label}
+          <InfoTooltip label={label} text={tooltip} />
+        </span>
+        <span className="font-mono-code text-[#16241B]">
+          {value.toFixed(decimals)}
+          {threshold !== undefined && (
+            <span className="ml-1.5 text-[#516256]">
+              (thr {threshold.toFixed(decimals)} &bull;{' '}
+              <strong className={above ? 'text-[#5B21B6]' : 'text-[#1B5E3F]'}>
+                {above ? 'Above reference threshold' : 'Below reference threshold'}
+              </strong>
+              )
+            </span>
+          )}
+        </span>
+      </div>
+      <div className="relative h-2.5 w-full overflow-visible rounded-full bg-[#EFF2EC]">
+        <div className={`h-full rounded-full ${colorClass}`} style={{ width: `${pct}%` }} />
+        {thrPct !== null && (
+          <div
+            title={`Reference threshold: ${threshold?.toFixed(decimals)}`}
+            className="absolute -top-0.5 h-3.5 w-0.5 bg-[#16241B]"
+            style={{ left: `${thrPct}%` }}
+          />
+        )}
+      </div>
+    </div>
+  );
+};
+
 export const InvestigationDetailView: React.FC<Props> = ({ result, allowPdfDownload = true }) => {
   const [downloadingPdf, setDownloadingPdf] = useState(false);
   const [pdfError, setPdfError] = useState<string | null>(null);
+  const [techOpen, setTechOpen] = useState(false);
+
+  const outcome = presentInvestigationOutcome(result);
+  const ecoView = presentEcologicalSummary(result.ecological_plausibility, result.assessment);
+  const isOverallNoise = result.assessment === 'NOISE';
 
   const handleDownloadPdf = async () => {
     setPdfError(null);
@@ -198,6 +264,11 @@ export const InvestigationDetailView: React.FC<Props> = ({ result, allowPdfDownl
     }
   };
 
+  const explanationLines = (result.explanation || '')
+    .split('\n')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
   return (
     <div className="space-y-4">
       {pdfError && <ErrorBanner message={pdfError} onDismiss={() => setPdfError(null)} />}
@@ -205,7 +276,7 @@ export const InvestigationDetailView: React.FC<Props> = ({ result, allowPdfDownl
       {/* Verdict Hero Card */}
       <div className="rounded-2xl border border-[#DCE2D8] bg-white p-5 shadow-xs">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-2">
+          <div className="min-w-0 space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <AssessmentBadge assessment={result.assessment} size="md" />
               <PriorityBadge priority={result.investigation_priority} />
@@ -214,19 +285,10 @@ export const InvestigationDetailView: React.FC<Props> = ({ result, allowPdfDownl
               </span>
             </div>
             <div>
-              <h2 className="font-serif-display text-2xl font-semibold text-[#16241B]">
-                {result.common_name || result.candidate_species || 'Unresolved Wildlife Signal'}
+              <h2 className="font-serif-display text-2xl font-semibold text-[#16241B] break-words">
+                {outcome.primaryHeading}
               </h2>
-              {result.scientific_name && (
-                <p className="text-sm italic text-[#516256]">
-                  {result.scientific_name}{' '}
-                  {result.candidate_species && (
-                    <span className="font-mono-code not-italic text-xs text-[#6B7B70]">
-                      [{result.candidate_species}]
-                    </span>
-                  )}
-                </p>
-              )}
+              <p className="mt-0.5 text-sm italic text-[#516256] break-words">{outcome.secondaryHeading}</p>
             </div>
           </div>
 
@@ -251,63 +313,119 @@ export const InvestigationDetailView: React.FC<Props> = ({ result, allowPdfDownl
           </div>
         </div>
 
-        {/* Scientific Non-Discovery Guardrail Banner */}
+        {/* Unfamiliar Closest Reference & Scientific Caution */}
         {result.assessment === 'POTENTIALLY_UNFAMILIAR' && (
-          <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[#F9A8D4] bg-[#FDF2F8] px-3.5 py-2.5 text-xs text-[#9D174D]">
-            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>
-              <strong>Scientific Caution:</strong> Flagging an observation as POTENTIALLY_UNFAMILIAR indicates novelty
-              relative to the 10 known baseline bird classes. ECHOES never automatically claims discovery of a new
-              species; human bioacoustic/taxonomic review is required.
-            </span>
+          <div className="mt-4 space-y-2.5">
+            {outcome.closestReferenceText && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DDD6FE] bg-[#F5F3FF] px-4 py-2.5 text-xs">
+                <div>
+                  <span className="font-semibold text-[#5B21B6]">Closest Known Reference: </span>
+                  <span className="font-medium text-[#16241B]">{outcome.closestReferenceText}</span>
+                </div>
+                <div>
+                  <span className="text-[#5B21B6]">Closest Reference Confidence: </span>
+                  <strong className="font-mono-code text-[#16241B]">{outcome.confidenceText}</strong>
+                </div>
+              </div>
+            )}
+            <div className="flex items-start gap-2.5 rounded-xl border border-[#C4B5FD] bg-[#F5F3FF] px-3.5 py-2.5 text-xs text-[#5B21B6]">
+              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>
+                <strong>Scientific Caution:</strong> {outcome.cautionBanner}
+              </span>
+            </div>
+          </div>
+        )}
+
+        {/* Ambiguous / Conflicting Multimodal Candidates Side-by-Side */}
+        {result.assessment === 'AMBIGUOUS' && (outcome.visualCandidateText || outcome.acousticCandidateText) && (
+          <div className="mt-4 space-y-2 rounded-xl border border-[#FCD34D] bg-[#FFFBEB] p-3.5 text-xs">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {outcome.visualCandidateText && (
+                <div className="rounded-lg border border-[#FDE68A] bg-white px-3 py-2">
+                  <span className="text-[11px] font-medium text-[#92400E]">Visual Candidate</span>
+                  <div className="font-semibold text-[#16241B]">{outcome.visualCandidateText}</div>
+                </div>
+              )}
+              {outcome.acousticCandidateText && (
+                <div className="rounded-lg border border-[#FDE68A] bg-white px-3 py-2">
+                  <span className="text-[11px] font-medium text-[#92400E]">Acoustic Candidate</span>
+                  <div className="font-semibold text-[#16241B]">{outcome.acousticCandidateText}</div>
+                </div>
+              )}
+            </div>
+            {outcome.closestReferenceText && (
+              <div className="text-[11px] text-[#92400E]">
+                <strong>Leading Candidate (Pending Verification):</strong> {outcome.closestReferenceText}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Insufficient Evidence Specific Reasons */}
+        {result.assessment === 'INSUFFICIENT_EVIDENCE' && outcome.insufficientReasons.length > 0 && (
+          <div className="mt-4 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] px-3.5 py-2.5 text-xs text-[#1E40AF]">
+            <strong>Reason:</strong> {outcome.insufficientReasons.join(' ')}
           </div>
         )}
 
         {/* Confidence, Margin, Entropy & Agreement */}
         <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-[#E5EAE2] bg-[#FAFBF9] p-3.5 sm:grid-cols-4">
           <div>
-            <div className="text-[11px] font-medium text-[#516256]">Calibrated Confidence</div>
-            <div className="font-mono-code mt-0.5 text-lg font-semibold text-[#1B5E3F]">
-              {(result.confidence * 100).toFixed(1)}%
+            <div className="text-[11px] font-medium text-[#516256]">
+              {outcome.confidenceLabel}
+              <InfoTooltip label="calibrated confidence" text={METRIC_TOOLTIPS.calibratedConfidence} />
+            </div>
+            <div className="font-mono-code mt-0.5 text-base font-semibold text-[#1B5E3F]">
+              {outcome.confidenceText}
             </div>
           </div>
           <div>
-            <div className="text-[11px] font-medium text-[#516256]">Top-1 vs Top-2 Margin</div>
-            <div className="font-mono-code mt-0.5 text-lg font-semibold text-[#16241B]">
-              {result.uncertainty_margin.toFixed(3)}
+            <div className="text-[11px] font-medium text-[#516256]">
+              Top-1 vs Top-2 Margin
+              <InfoTooltip label="margin" text={METRIC_TOOLTIPS.margin} />
+            </div>
+            <div className="font-mono-code mt-0.5 text-base font-semibold text-[#16241B]">
+              {outcome.marginApplicable ? result.uncertainty_margin.toFixed(3) : 'Not applicable'}
             </div>
           </div>
           <div>
-            <div className="text-[11px] font-medium text-[#516256]">Prediction Entropy</div>
-            <div className="font-mono-code mt-0.5 text-lg font-semibold text-[#16241B]">
+            <div className="text-[11px] font-medium text-[#516256]">
+              Prediction Entropy
+              <InfoTooltip label="entropy" text={METRIC_TOOLTIPS.entropy} />
+            </div>
+            <div className="font-mono-code mt-0.5 text-base font-semibold text-[#16241B]">
               {result.uncertainty_entropy.toFixed(3)}
             </div>
           </div>
           <div>
             <div className="text-[11px] font-medium text-[#516256]">Evidence Agreement</div>
-            <div className="font-mono-code mt-1 truncate text-xs font-medium text-[#16241B]" title={result.evidence_agreement}>
-              {result.evidence_agreement}
+            <div className="mt-1 text-xs font-medium text-[#16241B]">
+              {formatAgreementLabel(result.evidence_agreement)}
             </div>
           </div>
         </div>
 
-        {/* Recommended Action & Explanation */}
+        {/* Human-Readable Recommended Action & Structured Explanation */}
         <div className="mt-4 space-y-2.5">
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="font-semibold text-[#516256]">Recommended Action:</span>
-            <span className="font-mono-code rounded-md bg-[#E6F2EC] px-2.5 py-0.5 font-medium text-[#1B5E3F]">
-              {result.recommended_next_action}
-            </span>
+          <div className="rounded-xl border border-[#B7DBC8] bg-[#E6F2EC]/70 px-3.5 py-2.5 text-xs text-[#154A31]">
+            <span className="font-semibold">Recommended Field Action: </span>
+            <span>{outcome.recommendedActionText}</span>
           </div>
+
           <div className="rounded-xl border border-[#DCE2D8] bg-[#F8F9F6] p-3.5 text-xs leading-relaxed text-[#24352B]">
-            <div className="mb-1 flex items-center gap-1.5 font-semibold text-[#16241B]">
+            <div className="mb-1.5 flex flex-wrap items-center gap-1.5 font-semibold text-[#16241B]">
               <FileText className="h-3.5 w-3.5 text-[#1B5E3F]" />
               <span>Evidence Synthesis</span>
-              <span className="font-mono-code ml-auto text-[10px] font-normal text-[#6B7B70]">
-                {result.explanation_source}
+              <span className="rounded-full border border-[#DCE2D8] bg-white px-2 py-0.5 text-[10px] font-medium text-[#1B5E3F] ml-auto">
+                {formatExplanationSource(result.explanation_source)}
               </span>
             </div>
-            {result.explanation}
+            <div className="space-y-1.5">
+              {explanationLines.map((ln, idx) => (
+                <p key={idx}>{ln}</p>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -319,68 +437,87 @@ export const InvestigationDetailView: React.FC<Props> = ({ result, allowPdfDownl
           icon={<Camera className="h-4 w-4 text-[#1B5E3F]" />}
           ev={result.image_evidence}
           osDec={result.image_open_set}
+          overallNoise={isOverallNoise}
         />
         <ModalityPanel
           title="Acoustic Evidence (MIL Spec-CNN)"
           icon={<Mic className="h-4 w-4 text-[#1B5E3F]" />}
           ev={result.audio_evidence}
           osDec={result.audio_open_set}
+          overallNoise={isOverallNoise}
         />
       </div>
 
-      {/* Visualisation: Confidence vs Novelty Telemetry & Spatial Pin */}
+      {/* Open-Set Numeric Reference Gauges & Spatial Map */}
       {(result.image_open_set || result.audio_open_set || (result.latitude != null && result.longitude != null)) && (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className="rounded-xl border border-[#DCE2D8] bg-white p-4 shadow-2xs">
-            <div className="flex items-center gap-2 text-sm font-semibold text-[#16241B]">
-              <Activity className="h-4 w-4 text-[#1B5E3F]" />
-              <span>Open-Set Decision Profile Visualisation</span>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-sm font-semibold text-[#16241B]">
+                <Activity className="h-4 w-4 text-[#1B5E3F]" />
+                <span>Open-Set Decision Telemetry</span>
+              </div>
+              <span className="text-[10px] text-[#6B7B70]">Numeric distance &amp; novelty scales</span>
             </div>
             <div className="mt-3 space-y-3 text-xs">
               {[result.image_open_set, result.audio_open_set]
                 .filter((d): d is OpenSetDecision => Boolean(d))
-                .map((dec) => (
-                  <div key={dec.modality} className="space-y-1.5 rounded-lg bg-[#FAFBF9] p-3">
-                    <div className="flex items-center justify-between font-semibold uppercase text-[#16241B]">
-                      <span>{dec.modality} modality</span>
-                      <span className="font-mono-code text-[#1B5E3F]">
-                        Novelty {dec.novelty_score.toFixed(3)}
-                      </span>
+                .map((dec) => {
+                  const novThr =
+                    typeof dec.thresholds_used?.unfam_novelty_min === 'number'
+                      ? dec.thresholds_used.unfam_novelty_min
+                      : undefined;
+                  const distThr =
+                    typeof dec.thresholds_used?.unfam_dist_min === 'number'
+                      ? dec.thresholds_used.unfam_dist_min
+                      : undefined;
+                  const novScale = Math.max(1.25, dec.novelty_score * 1.15, (novThr ?? 0.6) * 1.2);
+                  const distScale = Math.max(0.8, dec.prototype_cosine_distance * 1.15, (distThr ?? 0.35) * 1.2);
+
+                  return (
+                    <div key={dec.modality} className="space-y-2.5 rounded-lg bg-[#FAFBF9] p-3">
+                      <div className="flex items-center justify-between font-semibold uppercase text-[#16241B]">
+                        <span>{dec.modality} modality</span>
+                        <AssessmentBadge assessment={dec.assessment} />
+                      </div>
+                      <div>
+                        <div className="flex justify-between text-[11px] text-[#516256]">
+                          <span>
+                            Calibrated Confidence
+                            <InfoTooltip label="calibrated confidence" text={METRIC_TOOLTIPS.calibratedConfidence} />
+                          </span>
+                          <span className="font-mono-code">
+                            {(dec.calibrated_confidence * 100).toFixed(1)}%
+                          </span>
+                        </div>
+                        <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-[#EFF2EC]">
+                          <div
+                            className="h-full rounded-full bg-[#1B5E3F]"
+                            style={{ width: `${Math.min(100, Math.round(dec.calibrated_confidence * 100))}%` }}
+                          />
+                        </div>
+                      </div>
+                      <NumericGaugeRow
+                        label="Novelty Score (display scale 0–max)"
+                        tooltip={METRIC_TOOLTIPS.noveltyScore}
+                        value={dec.novelty_score}
+                        threshold={novThr}
+                        scaleMax={novScale}
+                        colorClass="bg-[#7C3AED]"
+                        decimals={3}
+                      />
+                      <NumericGaugeRow
+                        label="Prototype Cosine Distance"
+                        tooltip={METRIC_TOOLTIPS.cosineDistance}
+                        value={dec.prototype_cosine_distance}
+                        threshold={distThr}
+                        scaleMax={distScale}
+                        colorClass="bg-[#D97706]"
+                        decimals={4}
+                      />
                     </div>
-                    <div className="space-y-1">
-                      <div className="flex justify-between text-[11px] text-[#516256]">
-                        <span>Calibrated Confidence</span>
-                        <span className="font-mono-code">{(dec.calibrated_confidence * 100).toFixed(1)}%</span>
-                      </div>
-                      <div className="h-2 w-full overflow-hidden rounded-full bg-[#EFF2EC]">
-                        <div
-                          className="h-full rounded-full bg-[#1B5E3F]"
-                          style={{ width: `${Math.min(100, Math.round(dec.calibrated_confidence * 100))}%` }}
-                        />
-                      </div>
-                      <div className="flex justify-between text-[11px] text-[#516256]">
-                        <span>Novelty Deviation</span>
-                        <span className="font-mono-code">{(dec.novelty_score * 100).toFixed(1)}%</span>
-                      </div>
-                      <div className="h-2 w-full overflow-hidden rounded-full bg-[#EFF2EC]">
-                        <div
-                          className="h-full rounded-full bg-[#BE185D]"
-                          style={{ width: `${Math.min(100, Math.round(dec.novelty_score * 100))}%` }}
-                        />
-                      </div>
-                      <div className="flex justify-between text-[11px] text-[#516256]">
-                        <span>Prototype Cosine Distance</span>
-                        <span className="font-mono-code">{dec.prototype_cosine_distance.toFixed(4)}</span>
-                      </div>
-                      <div className="h-2 w-full overflow-hidden rounded-full bg-[#EFF2EC]">
-                        <div
-                          className="h-full rounded-full bg-[#D97706]"
-                          style={{ width: `${Math.min(100, Math.round(dec.prototype_cosine_distance * 100))}%` }}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
             </div>
           </div>
 
@@ -394,7 +531,7 @@ export const InvestigationDetailView: React.FC<Props> = ({ result, allowPdfDownl
         </div>
       )}
 
-      {/* Ecological Plausibility & Provenance */}
+      {/* Ecological Plausibility & Expandable Technical Details */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="rounded-xl border border-[#DCE2D8] bg-white p-4 shadow-2xs">
           <div className="flex items-center justify-between gap-2">
@@ -402,13 +539,14 @@ export const InvestigationDetailView: React.FC<Props> = ({ result, allowPdfDownl
               <Globe2 className="h-4 w-4 text-[#1B5E3F]" />
               <span>GBIF Ecological Plausibility</span>
             </div>
-            {result.ecological_plausibility && (
+            {result.ecological_plausibility && ecoView.showProminently && (
               <span className="font-mono-code rounded-full border border-[#DCE2D8] bg-[#F6F7F4] px-2.5 py-0.5 text-[11px] font-medium text-[#16241B]">
                 {result.ecological_plausibility.interpretation}
               </span>
             )}
           </div>
-          {result.ecological_plausibility ? (
+          <p className="mt-2.5 text-xs leading-relaxed text-[#24352B]">{ecoView.headline}</p>
+          {result.ecological_plausibility && ecoView.showProminently && (
             <div className="mt-3 space-y-2.5 text-xs">
               <div className="grid grid-cols-2 gap-2 rounded-lg bg-[#F6F7F4] p-2.5">
                 <div>
@@ -417,7 +555,7 @@ export const InvestigationDetailView: React.FC<Props> = ({ result, allowPdfDownl
                 </div>
                 <div>
                   <span className="text-[#6B7B70]">Seasonal Support:</span>{' '}
-                  <strong className="text-[#16241B]">{result.ecological_plausibility.seasonal_support}</strong>
+                  <strong className="text-[#16241B]">{ecoView.seasonalText}</strong>
                 </div>
                 <div>
                   <span className="text-[#6B7B70]">Reference Records:</span>{' '}
@@ -428,48 +566,50 @@ export const InvestigationDetailView: React.FC<Props> = ({ result, allowPdfDownl
                 <div>
                   <span className="text-[#6B7B70]">Elevation / Habitat:</span>{' '}
                   <strong className="text-[#16241B]">
-                    {result.ecological_plausibility.elevation_compatibility} /{' '}
-                    {result.ecological_plausibility.habitat_support}
+                    {ecoView.elevationText} / {ecoView.habitatText}
                   </strong>
                 </div>
               </div>
-              {result.ecological_plausibility.supporting_evidence.length > 0 && (
-                <ul className="list-disc space-y-1 pl-4 text-[#24352B]">
-                  {result.ecological_plausibility.supporting_evidence.map((item, idx) => (
-                    <li key={idx}>{item}</li>
-                  ))}
-                </ul>
-              )}
               {result.ecological_plausibility.limitations.length > 0 && (
                 <div className="rounded-lg border border-[#E5EAE2] bg-[#FAFBF9] p-2.5 text-[11px] text-[#516256]">
                   <strong>Caveats:</strong> {result.ecological_plausibility.limitations.slice(0, 2).join(' ')}
                 </div>
               )}
             </div>
-          ) : (
-            <p className="mt-2 text-xs text-[#6B7B70]">
-              Ecological lookup omitted (no candidate species or non-biological/insufficient signal). Missing reference
-              coverage is never treated as species absence.
-            </p>
           )}
         </div>
 
+        {/* Technical Details & Provenance (Expandable) */}
         <div className="rounded-xl border border-[#DCE2D8] bg-white p-4 shadow-2xs">
-          <div className="flex items-center gap-2 text-sm font-semibold text-[#16241B]">
-            <Activity className="h-4 w-4 text-[#1B5E3F]" />
-            <span>Model & Threshold Provenance</span>
-          </div>
+          <button
+            type="button"
+            onClick={() => setTechOpen((v) => !v)}
+            className="flex w-full items-center justify-between text-left text-sm font-semibold text-[#16241B]"
+          >
+            <span className="flex items-center gap-2">
+              <Sparkles className="h-4 w-4 text-[#1B5E3F]" />
+              <span>Technical Details &amp; Model Provenance</span>
+            </span>
+            {techOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+          </button>
+
           <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
             <div>
-              <dt className="text-[#6B7B70]">Inference Device</dt>
+              <dt className="text-[#6B7B70]">
+                Inference Runtime / Device
+              </dt>
               <dd className="font-mono-code font-medium text-[#16241B]">
-                {String(result.model_and_threshold_provenance.device || 'auto')}
+                {String(result.model_and_threshold_provenance.inference_runtime || 'auto')} (
+                {String(result.model_and_threshold_provenance.device || 'cpu')})
               </dd>
             </div>
             <div>
-              <dt className="text-[#6B7B70]">Calibration Temps (Img / Aud)</dt>
+              <dt className="text-[#6B7B70]">
+                Temp Calibration
+                <InfoTooltip label="temperature calibration" text={METRIC_TOOLTIPS.temperatureCalibration} />
+              </dt>
               <dd className="font-mono-code font-medium text-[#16241B]">
-                {String(result.model_and_threshold_provenance.image_temperature ?? '—')} /{' '}
+                Img {String(result.model_and_threshold_provenance.image_temperature ?? '—')} / Aud{' '}
                 {String(result.model_and_threshold_provenance.audio_temperature ?? '—')}
               </dd>
             </div>
@@ -480,17 +620,63 @@ export const InvestigationDetailView: React.FC<Props> = ({ result, allowPdfDownl
               </dd>
             </div>
             <div>
-              <dt className="text-[#6B7B70]">Adaption AI Connected</dt>
-              <dd className="font-mono-code font-medium text-[#16241B]">
-                {String(Boolean(result.model_and_threshold_provenance.adaption_ai_connected))}
+              <dt className="text-[#6B7B70]">Action Code</dt>
+              <dd className="font-mono-code truncate text-[11px] text-[#516256]" title={result.recommended_next_action}>
+                {result.recommended_next_action}
               </dd>
             </div>
           </dl>
+
+          {techOpen && (
+            <div className="mt-3 space-y-2 border-t border-[#EAEEE8] pt-3 text-xs">
+              {[result.image_evidence, result.audio_evidence]
+                .filter((ev): ev is ModalityPrediction => Boolean(ev))
+                .map((ev) => (
+                  <div key={ev.modality} className="rounded-lg bg-[#F6F7F4] p-2.5 space-y-1">
+                    <div className="font-semibold uppercase text-[#16241B]">{ev.modality} technical telemetry</div>
+                    <div className="font-mono-code text-[11px] text-[#516256]">
+                      Raw Conf:{' '}
+                      {typeof ev.raw_confidence === 'number' ? `${(ev.raw_confidence * 100).toFixed(1)}%` : '—'} |
+                      Prototype Similarity
+                      <InfoTooltip label="prototype similarity" text={METRIC_TOOLTIPS.prototypeSimilarity} />:{' '}
+                      {ev.max_prototype_cosine_similarity?.toFixed(4) ?? '—'}
+                    </div>
+                    {isOverallNoise && ev.top3_predictions.length > 0 && (
+                      <div className="text-[11px] text-[#475569]">
+                        Rejected candidates:{' '}
+                        {ev.top3_predictions
+                          .map((c) => `${c.common_name} (${(c.calibrated_prob * 100).toFixed(1)}%)`)
+                          .join(', ')}
+                      </div>
+                    )}
+                    {ev.quality.flags.length > 0 && (
+                      <div className="flex flex-wrap gap-1 pt-1">
+                        {ev.quality.flags.map((flag) => (
+                          <span
+                            key={flag}
+                            className="font-mono-code rounded bg-[#FEF3C7] px-1.5 py-0.5 text-[10px] text-[#92400E]"
+                          >
+                            {flag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              {isOverallNoise && result.ecological_plausibility && (
+                <div className="rounded-lg bg-[#F6F7F4] p-2.5 text-[11px] text-[#475569]">
+                  Optional reference diagnostics ({result.ecological_plausibility.species_code}):{' '}
+                  {result.ecological_plausibility.reference_sample_size} GBIF records.
+                </div>
+              )}
+            </div>
+          )}
+
           {result.warnings.length > 0 && (
             <div className="mt-3 space-y-1">
               {result.warnings.map((w, i) => (
-                <div key={i} className="flex items-center gap-1.5 text-[11px] text-[#516256]">
-                  <Info className="h-3.5 w-3.5 shrink-0 text-[#1B5E3F]" />
+                <div key={i} className="flex items-start gap-1.5 text-[11px] text-[#516256]">
+                  <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1B5E3F]" />
                   <span>{w}</span>
                 </div>
               ))}

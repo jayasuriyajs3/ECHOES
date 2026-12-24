@@ -31,12 +31,14 @@ export interface HealthData {
   service: string;
   version: string;
   environment: string;
+  inference_runtime?: string;
   torch_version: string;
 }
 
 export interface ReadyData {
   ready: boolean;
   database_connected: boolean;
+  database_backend?: string;
   artifacts_verified: boolean;
   verified_artifact_count: number;
   models_loaded: {
@@ -44,6 +46,7 @@ export interface ReadyData {
     audio: boolean;
   };
   device: string;
+  inference_runtime?: string;
 }
 
 export interface SpeciesItem {
@@ -235,6 +238,32 @@ export interface InvestigationData {
   observation_timestamp?: string | null;
   user_notes?: string | null;
   processing_time_ms?: number;
+  duplicate_detected?: boolean;
+  duplication_status?: string;
+  is_duplicate?: boolean;
+  is_independent_evidence?: boolean;
+  duplicate_of_observation_id?: string | null;
+  existing_observation_id?: string;
+  duplicate_message?: string;
+  existing_observation?: {
+    observation_id: string;
+    created_at: string;
+    assessment: AssessmentCategory;
+    candidate_species: string | null;
+    common_name: string | null;
+    scientific_name: string | null;
+    confidence: number;
+    investigation_priority: PriorityLevel;
+    location_name: string | null;
+  };
+  near_duplicate_warning?: {
+    matching_observation_id: string;
+    hamming_distance: number;
+  };
+  reused_modalities?: Record<string, string>;
+  evidence_fingerprint?: string | null;
+  image_sha256?: string | null;
+  audio_sha256?: string | null;
 }
 
 export interface ObservationListItem {
@@ -254,6 +283,10 @@ export interface ObservationListItem {
   investigation_priority: PriorityLevel;
   recommended_action: string;
   processing_time_ms: number;
+  duplication_status?: string;
+  is_duplicate?: boolean;
+  is_independent_evidence?: boolean;
+  duplicate_of_observation_id?: string | null;
 }
 
 export interface PaginatedObservationsData {
@@ -265,6 +298,9 @@ export interface PaginatedObservationsData {
 
 export interface DashboardSummaryData {
   total_observations: number;
+  total_investigations?: number;
+  independent_evidence_records?: number;
+  duplicate_submissions?: number;
   known_observations: number;
   potentially_unfamiliar_observations: number;
   ambiguous_observations: number;
@@ -274,12 +310,15 @@ export interface DashboardSummaryData {
   unfamiliar_clusters_count: number;
   recurring_unfamiliar_clusters_count: number;
   active_alerts_count: number;
+  unique_known_species_count?: number;
+  uploaded_files_count?: number;
   average_inference_time_ms: number;
   modality_usage: {
     image_only: number;
     audio_only: number;
     multimodal: number;
   };
+  priority_distribution?: Record<PriorityLevel, number>;
 }
 
 export interface SpeciesDistributionItem {
@@ -289,6 +328,25 @@ export interface SpeciesDistributionItem {
   count: number;
   mean_confidence: number;
 }
+
+export interface PriorityDistributionItem {
+  priority: PriorityLevel;
+  count: number;
+}
+
+export interface SpeciesDistributionBundle {
+  species: SpeciesDistributionItem[];
+  unfamiliar_references: SpeciesDistributionItem[];
+  priority_distribution: PriorityDistributionItem[];
+}
+
+export type BackendConnectionPhase =
+  | 'connecting'
+  | 'starting'
+  | 'verifying'
+  | 'ready'
+  | 'temporarily_unavailable'
+  | 'failed';
 
 export interface AssessmentDistributionItem {
   assessment: AssessmentCategory;
@@ -339,4 +397,127 @@ export interface ReportMetadataData {
   user_notes: string | null;
   download_url: string;
   report: InvestigationData;
+}
+
+export interface ApproachEvalMetrics {
+  evaluated_count: number;
+  valid_json_rate_raw?: number;
+  valid_json_rate_cleaned?: number;
+  required_schema_compliance_rate?: number;
+  guardrail_pass_rate?: number;
+  assessment_agreement?: number;
+  candidate_species_agreement?: number;
+  investigation_priority_agreement_canonical?: number;
+  recommended_action_agreement_exact?: number;
+  recommended_action_agreement_family?: number;
+  macro_precision?: number;
+  macro_recall?: number;
+  macro_f1?: number;
+  unsupported_species_claim_rate?: number;
+  invented_or_mismatched_confidence_rate?: number;
+  unsupported_ecological_claim_rate?: number;
+  missing_evidence_handling_rate?: number;
+  unsupported_discovery_claim_rate?: number;
+  generation_failure_or_fallback_rate?: number;
+  avg_latency_ms?: number;
+  p50_latency_ms?: number;
+  p95_latency_ms?: number;
+  peak_gpu_memory_mb?: number;
+  scientific_consistency_score?: number;
+}
+
+export interface RepresentativeEvalExample {
+  example_index: number;
+  modality: string;
+  reference_assessment: string;
+  reference_species: string | null;
+  calibrated_confidence: number | null;
+  ecological_interpretation: string | null;
+  deterministic: {
+    assessment: string;
+    species: string | null;
+    passed_guardrails: boolean;
+    summary: string;
+  };
+  base_gemma: {
+    assessment: string | null;
+    species: string | null;
+    valid_json: boolean;
+    passed_guardrails: boolean;
+    rejection_reasons: string[];
+    summary: string;
+  };
+  adaption_finetuned: {
+    assessment: string | null;
+    species: string | null;
+    valid_json: boolean;
+    passed_guardrails: boolean;
+    rejection_reasons: string[];
+    summary: string;
+  };
+}
+
+export interface AdaptionEvaluationData {
+  statuses: {
+    dataset_adaptation_completed: boolean;
+    model_training_completed: boolean;
+    offline_evaluation_completed: boolean;
+    pilot_evaluation_completed?: boolean;
+    full_holdout_evaluation_completed?: boolean;
+    evaluation_status?: string;
+    live_inference_connected: boolean;
+    deterministic_fallback_active: boolean;
+  };
+  active_explanation_provider: string;
+  configured_explanation_mode: string;
+  hosted_inference_available: boolean;
+  local_evaluation_available: boolean;
+  training_overview: {
+    completed: boolean;
+    run_id?: string;
+    dataset_id?: string;
+    model_name?: string;
+    base_model?: string;
+    fine_tuning_method?: string;
+    lora_r?: number;
+    lora_alpha?: number;
+    learning_rate?: number;
+    epochs?: number;
+    platform_reported_win_rate?: number;
+    completed_at_utc?: string;
+    adapter_downloaded?: boolean;
+    hosted_inference_available?: boolean;
+  };
+  dataset_pipeline: {
+    original_training_examples: number;
+    adaption_generated_records: number;
+    enhanced_records_accepted: number;
+    rejected_records_excluded: number;
+    baseline_records_retained: number;
+    final_curated_training_examples: number;
+    isolated_evaluation_examples: number;
+  };
+  training_curve: Array<{
+    step: number;
+    epoch: number;
+    loss?: number;
+    eval_loss?: number;
+    learning_rate?: number;
+  }>;
+  offline_evaluation: {
+    completed: boolean;
+    evaluation_status?: string;
+    evaluated_records_count?: number;
+    pending_records_count?: number;
+    generated_at_utc?: string;
+    holdout_total_records?: number;
+    platform_reported_win_rate?: number;
+    approaches?: {
+      deterministic?: ApproachEvalMetrics;
+      base_gemma_3_4b?: ApproachEvalMetrics;
+      adaption_finetuned_lora?: ApproachEvalMetrics;
+    };
+    representative_examples?: RepresentativeEvalExample[];
+    runtime_load_status?: Record<string, unknown>;
+  };
 }

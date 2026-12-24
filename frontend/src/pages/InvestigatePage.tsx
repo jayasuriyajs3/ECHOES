@@ -1,6 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Camera,
+  CopyCheck,
+  Download,
+  Eye,
   Loader2,
   MapPin,
   Mic,
@@ -9,11 +12,14 @@ import {
   UploadCloud,
 } from 'lucide-react';
 import {
+  downloadReportPdf,
   EchoesApiError,
+  fetchObservationDetail,
   predictAudioOnly,
   predictImageOnly,
   submitInvestigation,
 } from '../lib/api';
+import { presentListHeading } from '../lib/presentation';
 import { InvestigationData, ModalityPrediction, OpenSetDecision } from '../types/api';
 import { AudioWaveformPreview } from '../components/AudioWaveformPreview';
 import { EcologicalMap } from '../components/EcologicalMap';
@@ -37,8 +43,10 @@ export const InvestigatePage: React.FC<Props> = ({ onObservationSaved }) => {
   const [userNotes, setUserNotes] = useState('');
 
   const [loading, setLoading] = useState(false);
+  const submittingRef = useRef(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<InvestigationData | null>(null);
+  const [duplicateNotice, setDuplicateNotice] = useState<InvestigationData | null>(null);
   const [quickStatelessResult, setQuickStatelessResult] = useState<{
     prediction: ModalityPrediction;
     open_set: OpenSetDecision;
@@ -88,13 +96,16 @@ export const InvestigatePage: React.FC<Props> = ({ onObservationSaved }) => {
 
   const handleInvestigate = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submittingRef.current) return;
     const validationErr = validateBeforeSubmit();
     if (validationErr) {
       setError(validationErr);
       return;
     }
+    submittingRef.current = true;
     setError(null);
     setQuickStatelessResult(null);
+    setDuplicateNotice(null);
     setLoading(true);
     try {
       const data = await submitInvestigation({
@@ -106,18 +117,50 @@ export const InvestigatePage: React.FC<Props> = ({ onObservationSaved }) => {
         observationTimestamp,
         userNotes,
       });
-      setResult(data);
-      onObservationSaved();
+      if (data.duplicate_detected) {
+        setDuplicateNotice(data);
+      } else {
+        setResult(data);
+        onObservationSaved();
+      }
     } catch (err) {
       setError(err instanceof EchoesApiError ? err.message : 'Investigation request failed.');
     } finally {
+      submittingRef.current = false;
       setLoading(false);
     }
   };
 
+  const handleViewPreviousDuplicate = async () => {
+    if (!duplicateNotice) return;
+    const targetId = duplicateNotice.existing_observation_id || duplicateNotice.observation_id;
+    setError(null);
+    try {
+      const prevDetail = await fetchObservationDetail(targetId);
+      setResult(prevDetail);
+      setDuplicateNotice(null);
+    } catch {
+      setResult(duplicateNotice);
+      setDuplicateNotice(null);
+    }
+  };
+
+  const handleDownloadDuplicatePdf = async () => {
+    if (!duplicateNotice) return;
+    const targetId = duplicateNotice.existing_observation_id || duplicateNotice.observation_id;
+    try {
+      await downloadReportPdf(targetId);
+    } catch (err) {
+      setError(err instanceof EchoesApiError ? err.message : 'Unable to download existing PDF report.');
+    }
+  };
+
   const handleQuickPredict = async (mode: 'image' | 'audio') => {
+    if (submittingRef.current) return;
+    submittingRef.current = true;
     setError(null);
     setResult(null);
+    setDuplicateNotice(null);
     setQuickStatelessResult(null);
     setLoading(true);
     try {
@@ -129,6 +172,7 @@ export const InvestigatePage: React.FC<Props> = ({ onObservationSaved }) => {
     } catch (err) {
       setError(err instanceof EchoesApiError ? err.message : 'Stateless prediction failed.');
     } finally {
+      submittingRef.current = false;
       setLoading(false);
     }
   };
@@ -141,6 +185,15 @@ export const InvestigatePage: React.FC<Props> = ({ onObservationSaved }) => {
       : audioFile
       ? 'Audio-Only Investigation (+ Ecology)'
       : 'Awaiting Media Upload';
+
+  const quickPresentation = quickStatelessResult
+    ? presentListHeading({
+        assessment: quickStatelessResult.open_set.assessment,
+        common_name: quickStatelessResult.prediction.common_name,
+        candidate_species: quickStatelessResult.prediction.predicted_species,
+        scientific_name: quickStatelessResult.prediction.scientific_name,
+      })
+    : null;
 
   return (
     <div className="space-y-6">
@@ -161,6 +214,55 @@ export const InvestigatePage: React.FC<Props> = ({ onObservationSaved }) => {
 
       {error && <ErrorBanner message={error} onDismiss={() => setError(null)} />}
 
+      {/* Duplicate Evidence Detection Notice */}
+      {duplicateNotice && (
+        <div
+          role="status"
+          className="rounded-2xl border border-[#FCD34D] bg-[#FFFBEB] p-5 shadow-xs"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2 text-sm font-bold text-[#92400E]">
+                <CopyCheck className="h-4 w-4 shrink-0" />
+                <span>Duplicate evidence detected</span>
+              </div>
+              <p className="text-xs text-[#78350F]">
+                This evidence has already been investigated in your current session (record{' '}
+                <code className="font-mono-code font-semibold">
+                  {duplicateNotice.existing_observation_id || duplicateNotice.observation_id}
+                </code>
+                ). Duplicate submissions are not added to independent counts or unfamiliar clusters.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => void handleViewPreviousDuplicate()}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#1B5E3F] px-3 py-2 text-xs font-semibold text-white hover:bg-[#154A31]"
+              >
+                <Eye className="h-3.5 w-3.5" />
+                View Previous Investigation
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleDownloadDuplicatePdf()}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#DCE2D8] bg-white px-3 py-2 text-xs font-semibold text-[#16241B] hover:bg-[#F3F6F1]"
+              >
+                <Download className="h-3.5 w-3.5 text-[#1B5E3F]" />
+                Download Existing Report
+              </button>
+              <button
+                type="button"
+                onClick={() => setDuplicateNotice(null)}
+                className="rounded-lg border border-[#FCD34D] bg-white px-3 py-2 text-xs font-medium text-[#92400E] hover:bg-[#FEF3C7]"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <form onSubmit={handleInvestigate} className="space-y-5">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {/* Image Dropzone */}
@@ -176,7 +278,7 @@ export const InvestigatePage: React.FC<Props> = ({ onObservationSaved }) => {
                     type="button"
                     onClick={() => handleQuickPredict('image')}
                     disabled={loading}
-                    className="rounded-md border border-[#DCE2D8] bg-[#F6F7F4] px-2.5 py-1 text-[11px] font-medium text-[#16241B] hover:bg-[#EFF2EC]"
+                    className="rounded-md border border-[#DCE2D8] bg-[#F6F7F4] px-2.5 py-1 text-[11px] font-medium text-[#16241B] hover:bg-[#EFF2EC] disabled:opacity-50"
                   >
                     Quick Image Screen
                   </button>
@@ -200,6 +302,7 @@ export const InvestigatePage: React.FC<Props> = ({ onObservationSaved }) => {
                 className="sr-only"
                 onChange={(e) => {
                   setImageFile(e.target.files?.[0] || null);
+                  setDuplicateNotice(null);
                   e.target.value = '';
                 }}
               />
@@ -210,7 +313,7 @@ export const InvestigatePage: React.FC<Props> = ({ onObservationSaved }) => {
                     alt="Uploaded bird observation preview"
                     className="mx-auto max-h-52 rounded-lg object-contain shadow-2xs"
                   />
-                  <div className="font-mono-code text-xs text-[#516256]">
+                  <div className="font-mono-code text-xs text-[#516256] break-all">
                     {imageFile?.name} ({((imageFile?.size || 0) / 1024).toFixed(1)} KB)
                   </div>
                 </div>
@@ -218,7 +321,7 @@ export const InvestigatePage: React.FC<Props> = ({ onObservationSaved }) => {
                 <>
                   <UploadCloud className="h-7 w-7 text-[#1B5E3F]" />
                   <p className="mt-2 text-sm font-medium text-[#16241B]">Choose JPG, JPEG, or PNG image</p>
-                  <p className="mt-0.5 text-xs text-[#6B7B70]">Max 25 MB · Deleted automatically after processing</p>
+                  <p className="mt-0.5 text-xs text-[#6B7B70]">Max 20 MB · Deleted automatically after processing</p>
                 </>
               )}
             </label>
@@ -237,7 +340,7 @@ export const InvestigatePage: React.FC<Props> = ({ onObservationSaved }) => {
                     type="button"
                     onClick={() => handleQuickPredict('audio')}
                     disabled={loading}
-                    className="rounded-md border border-[#DCE2D8] bg-[#F6F7F4] px-2.5 py-1 text-[11px] font-medium text-[#16241B] hover:bg-[#EFF2EC]"
+                    className="rounded-md border border-[#DCE2D8] bg-[#F6F7F4] px-2.5 py-1 text-[11px] font-medium text-[#16241B] hover:bg-[#EFF2EC] disabled:opacity-50"
                   >
                     Quick Audio Screen
                   </button>
@@ -261,6 +364,7 @@ export const InvestigatePage: React.FC<Props> = ({ onObservationSaved }) => {
                 className="sr-only"
                 onChange={(e) => {
                   setAudioFile(e.target.files?.[0] || null);
+                  setDuplicateNotice(null);
                   e.target.value = '';
                 }}
               />
@@ -271,7 +375,7 @@ export const InvestigatePage: React.FC<Props> = ({ onObservationSaved }) => {
                   <UploadCloud className="h-7 w-7 text-[#1B5E3F]" />
                   <p className="mt-2 text-sm font-medium text-[#16241B]">Choose WAV, OGG, or MP3 recording</p>
                   <p className="mt-0.5 text-xs text-[#6B7B70]">
-                    Resampled to 32 kHz mono MIL bags · Max 600s / 25 MB
+                    Resampled to 32 kHz mono MIL bags · Deleted automatically after processing
                   </p>
                 </>
               )}
@@ -284,7 +388,7 @@ export const InvestigatePage: React.FC<Props> = ({ onObservationSaved }) => {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-sm font-semibold text-[#16241B]">
               <MapPin className="h-4 w-4 text-[#1B5E3F]" />
-              <span>Spatial & Field Context (Optional)</span>
+              <span>Spatial &amp; Field Context (Optional)</span>
             </div>
             <div className="flex flex-wrap gap-1.5 text-[11px]">
               <button
@@ -417,6 +521,7 @@ export const InvestigatePage: React.FC<Props> = ({ onObservationSaved }) => {
                   onClick={() => {
                     setImageFile(null);
                     setAudioFile(null);
+                    setDuplicateNotice(null);
                   }}
                   className="text-xs font-medium text-[#6B7B70] underline hover:text-[#16241B]"
                 >
@@ -436,8 +541,8 @@ export const InvestigatePage: React.FC<Props> = ({ onObservationSaved }) => {
         </div>
       </form>
 
-      {/* Quick Stateless Result */}
-      {quickStatelessResult && (
+      {/* Quick Stateless Result (Assessment-aware) */}
+      {quickStatelessResult && quickPresentation && (
         <div className="rounded-2xl border border-[#DCE2D8] bg-white p-5 shadow-xs">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -445,11 +550,11 @@ export const InvestigatePage: React.FC<Props> = ({ onObservationSaved }) => {
                 Stateless Unimodal Screening ({quickStatelessResult.prediction.modality})
               </span>
               <h3 className="font-serif-display text-xl font-semibold text-[#16241B]">
-                {quickStatelessResult.prediction.common_name}{' '}
-                <span className="text-sm font-normal italic text-[#516256]">
-                  ({quickStatelessResult.prediction.scientific_name})
-                </span>
+                {quickPresentation.title}
               </h3>
+              {quickPresentation.subtitle && (
+                <p className="text-xs italic text-[#516256]">{quickPresentation.subtitle}</p>
+              )}
             </div>
             <div className="flex items-center gap-2">
               <QualityBadge severity={quickStatelessResult.prediction.quality.severity} />
@@ -458,11 +563,20 @@ export const InvestigatePage: React.FC<Props> = ({ onObservationSaved }) => {
           </div>
           <p className="mt-2 text-xs text-[#516256]">
             Novelty Score:{' '}
-            <strong className="font-mono-code">{quickStatelessResult.open_set.novelty_score.toFixed(4)}</strong> |
-            Calibrated Confidence:{' '}
+            <strong className="font-mono-code">{quickStatelessResult.open_set.novelty_score.toFixed(3)}</strong> |{' '}
+            Cosine Distance:{' '}
             <strong className="font-mono-code">
-              {((quickStatelessResult.prediction.calibrated_confidence || 0) * 100).toFixed(1)}%
+              {quickStatelessResult.open_set.prototype_cosine_distance.toFixed(4)}
             </strong>{' '}
+            {quickStatelessResult.open_set.assessment !== 'NOISE' &&
+              quickStatelessResult.open_set.assessment !== 'INSUFFICIENT_EVIDENCE' && (
+                <>
+                  | Calibrated Confidence:{' '}
+                  <strong className="font-mono-code">
+                    {((quickStatelessResult.prediction.calibrated_confidence || 0) * 100).toFixed(1)}%
+                  </strong>{' '}
+                </>
+              )}
             | {quickStatelessResult.open_set.reasons.join(' ')}
           </p>
         </div>

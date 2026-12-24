@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+import hashlib
 from pathlib import Path
 import tempfile
 import uuid
 
 from fastapi import HTTPException, UploadFile
+import imagehash
 from PIL import Image, ImageOps
 import soundfile as sf
 
@@ -14,6 +17,40 @@ from backend.app.config import BackendSettings
 
 ALLOWED_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png"}
 ALLOWED_AUDIO_EXTENSIONS = {".wav", ".ogg", ".mp3"}
+
+
+@dataclass(frozen=True)
+class ValidatedUpload:
+    path: Path
+    sha256: str
+    phash: str | None = None
+
+
+def compute_sha256_bytes(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest()
+
+
+def build_evidence_fingerprint(image_sha256: str | None, audio_sha256: str | None) -> str | None:
+    """Create a deterministic SHA-256 evidence fingerprint from modality hashes (filename-independent)."""
+    if image_sha256 and audio_sha256:
+        payload = f"multimodal|image:{image_sha256}|audio:{audio_sha256}"
+    elif image_sha256:
+        payload = f"image:{image_sha256}"
+    elif audio_sha256:
+        payload = f"audio:{audio_sha256}"
+    else:
+        return None
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def phash_hamming_distance(hash_a: str | None, hash_b: str | None) -> int | None:
+    """Return Hamming distance between two 64-bit hex perceptual hashes, or None if invalid."""
+    if not hash_a or not hash_b:
+        return None
+    try:
+        return (int(hash_a, 16) ^ int(hash_b, 16)).bit_count()
+    except ValueError:
+        return None
 
 
 def validate_coordinates(latitude: float | None, longitude: float | None) -> None:
@@ -33,8 +70,8 @@ async def save_and_validate_image_upload(
     upload: UploadFile,
     settings: BackendSettings,
     tmp_dir: Path,
-) -> Path:
-    """Stream upload to temporary path and verify format, size, and decoded dimensions."""
+) -> ValidatedUpload:
+    """Stream upload to temporary path and verify format, size, dimensions, SHA-256, and pHash."""
     filename = Path(upload.filename or "upload.jpg").name
     ext = Path(filename).suffix.lower()
     if ext not in ALLOWED_IMAGE_EXTENSIONS:
@@ -52,8 +89,11 @@ async def save_and_validate_image_upload(
             detail=f"Image exceeds max upload size ({settings.max_upload_bytes // (1024 * 1024)} MB).",
         )
 
+    digest = compute_sha256_bytes(raw)
     tmp_path = tmp_dir / f"{uuid.uuid4().hex}{ext}"
     tmp_path.write_bytes(raw)
+    del raw
+    phash_hex: str | None = None
     try:
         with Image.open(tmp_path) as im:
             oriented = ImageOps.exif_transpose(im)
@@ -68,6 +108,7 @@ async def save_and_validate_image_upload(
                     status_code=422,
                     detail=f"Image dimensions ({w}x{h}) exceed maximum {settings.max_image_dim_px}px.",
                 )
+            phash_hex = str(imagehash.phash(oriented.convert("RGB")))
     except HTTPException:
         tmp_path.unlink(missing_ok=True)
         raise
@@ -75,15 +116,15 @@ async def save_and_validate_image_upload(
         tmp_path.unlink(missing_ok=True)
         raise HTTPException(status_code=422, detail=f"Invalid or corrupted image file: {exc}") from exc
 
-    return tmp_path
+    return ValidatedUpload(path=tmp_path, sha256=digest, phash=phash_hex)
 
 
 async def save_and_validate_audio_upload(
     upload: UploadFile,
     settings: BackendSettings,
     tmp_dir: Path,
-) -> Path:
-    """Stream upload to temporary path and verify format, size, decoding & duration."""
+) -> ValidatedUpload:
+    """Stream upload to temporary path and verify format, size, decoding, duration, and SHA-256."""
     filename = Path(upload.filename or "upload.wav").name
     ext = Path(filename).suffix.lower()
     if ext not in ALLOWED_AUDIO_EXTENSIONS:
@@ -101,8 +142,10 @@ async def save_and_validate_audio_upload(
             detail=f"Audio file exceeds max upload size ({settings.max_upload_bytes // (1024 * 1024)} MB).",
         )
 
+    digest = compute_sha256_bytes(raw)
     tmp_path = tmp_dir / f"{uuid.uuid4().hex}{ext}"
     tmp_path.write_bytes(raw)
+    del raw
     try:
         data, sr = sf.read(str(tmp_path), dtype="float32", always_2d=True)
         if data.shape[0] <= 0 or sr <= 0:
@@ -120,7 +163,7 @@ async def save_and_validate_audio_upload(
         tmp_path.unlink(missing_ok=True)
         raise HTTPException(status_code=422, detail=f"Invalid or undecodable audio file: {exc}") from exc
 
-    return tmp_path
+    return ValidatedUpload(path=tmp_path, sha256=digest)
 
 
 def make_request_temp_dir() -> tempfile.TemporaryDirectory[str]:

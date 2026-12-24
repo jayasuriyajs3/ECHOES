@@ -68,6 +68,10 @@ def get_observations_endpoint(
             "investigation_priority": r.investigation_priority,
             "recommended_action": r.recommended_action,
             "processing_time_ms": r.processing_time_ms,
+            "duplication_status": getattr(r, "duplication_status", "unverified"),
+            "is_duplicate": bool(getattr(r, "is_duplicate", False)),
+            "is_independent_evidence": bool(getattr(r, "is_independent_evidence", True)),
+            "duplicate_of_observation_id": getattr(r, "duplicate_of_observation_id", None),
         }
         for r in rows
     ]
@@ -99,6 +103,11 @@ def get_observation_detail_endpoint(
     payload["observation_timestamp"] = obs.observation_timestamp
     payload["user_notes"] = obs.user_notes
     payload["processing_time_ms"] = obs.processing_time_ms
+    payload["duplication_status"] = getattr(obs, "duplication_status", "unverified")
+    payload["is_duplicate"] = bool(getattr(obs, "is_duplicate", False))
+    payload["is_independent_evidence"] = bool(getattr(obs, "is_independent_evidence", True))
+    payload["duplicate_of_observation_id"] = getattr(obs, "duplicate_of_observation_id", None)
+    payload["evidence_fingerprint"] = getattr(obs, "evidence_fingerprint", None)
     return ApiResponse(
         request_id=request.state.request_id,
         session_id=session_id,

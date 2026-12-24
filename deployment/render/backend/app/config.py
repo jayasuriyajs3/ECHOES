@@ -59,17 +59,27 @@ class BackendSettings(BaseModel):
         default_factory=lambda: int(os.getenv("ECHOES_MAX_CONCURRENT_INFERENCE", "2"))
     )
 
-    # Explanation provider hook ("deterministic" | "adaption_ai")
-    explanation_provider: Literal["deterministic", "adaption_ai"] = Field(
+    # Explanation provider hook ("deterministic" | "adaption_local" | "adaption_ai")
+    explanation_provider: Literal["deterministic", "adaption_local", "adaption_ai"] = Field(
         default_factory=lambda: (
-            "adaption_ai"
-            if os.getenv("ECHOES_EXPLANATION_PROVIDER", "deterministic").lower() == "adaption_ai"
+            os.getenv("ECHOES_EXPLANATION_PROVIDER", "deterministic").strip().lower()
+            if os.getenv("ECHOES_EXPLANATION_PROVIDER", "deterministic").strip().lower()
+            in {"deterministic", "adaption_local", "adaption_ai"}
             else "deterministic"
         )
+    )
+    adaption_enabled: bool = Field(
+        default_factory=lambda: os.getenv("ECHOES_ADAPTION_ENABLED", "false").lower() == "true"
     )
     adaption_api_base_url: str | None = Field(default_factory=lambda: os.getenv("ADAPTION_API_BASE_URL") or None)
     adaption_api_key: str | None = Field(default_factory=lambda: os.getenv("ADAPTION_API_KEY") or None)
     adaption_model_id: str | None = Field(default_factory=lambda: os.getenv("ADAPTION_MODEL_ID") or None)
+    adaption_adapter_path: str = Field(
+        default_factory=lambda: os.getenv("ADAPTION_ADAPTER_PATH", "models/trained/adaption/extracted")
+    )
+    adaption_timeout_seconds: float = Field(
+        default_factory=lambda: float(os.getenv("ADAPTION_TIMEOUT_SECONDS", "15"))
+    )
 
     # Inference runtime selection ("auto" | "pytorch" | "onnx")
     inference_runtime: Literal["auto", "pytorch", "onnx"] = Field(

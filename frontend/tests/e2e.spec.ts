@@ -6,23 +6,41 @@ import { expect, Page, test } from '@playwright/test';
 const ROOT_DIR = path.resolve(process.cwd(), '..');
 const SCREENSHOT_DIR = path.resolve(process.cwd(), 'reports', 'screenshots');
 
-const KNOWN_IMAGE = path.join(
+const KNOWN_KOEL_IMAGE = path.join(
   ROOT_DIR,
   'datasets',
   'raw',
   'images',
   'known',
   'asikoe2',
-  'inat_157429304_272201776.jpeg'
+  'inat_191148132_335258926.jpeg'
 );
-const KNOWN_AUDIO = path.join(
+const KNOWN_DRONGO_IMAGE = path.join(
+  ROOT_DIR,
+  'datasets',
+  'raw',
+  'images',
+  'known',
+  'asikoe2',
+  'inat_15161461_22668673.jpeg'
+);
+const KNOWN_KOEL_AUDIO = path.join(
   ROOT_DIR,
   'datasets',
   'raw',
   'audio',
   'known',
   'asikoe2',
-  'XC163887.ogg'
+  'XC179229.ogg'
+);
+const NOISE_AUDIO = path.join(
+  ROOT_DIR,
+  'datasets',
+  'raw',
+  'audio',
+  'known',
+  'asikoe2',
+  'XC163888.ogg'
 );
 const UNFAMILIAR_IMAGE_1 = path.join(
   ROOT_DIR,
@@ -30,8 +48,8 @@ const UNFAMILIAR_IMAGE_1 = path.join(
   'raw',
   'images',
   'unfamiliar',
-  'ashpri1',
-  'inat_111741151_188671219.jpeg'
+  'grejun2',
+  'inat_248040450_443116277.jpeg'
 );
 const UNFAMILIAR_IMAGE_2 = path.join(
   ROOT_DIR,
@@ -39,8 +57,8 @@ const UNFAMILIAR_IMAGE_2 = path.join(
   'raw',
   'images',
   'unfamiliar',
-  'ashpri1',
-  'inat_13139662_19162528.jpg'
+  'grejun2',
+  'inat_325296798_588943865.jpg'
 );
 
 async function navigateDesktopOrMobile(page: Page, label: string) {
@@ -65,22 +83,34 @@ async function assertNoHorizontalOverflow(page: Page, label: string) {
   ).toBeLessThanOrEqual(dims.clientWidth + 1);
 }
 
-test.describe('ECHOES Live Full-Stack E2E Verification', () => {
+async function clearMediaIfVisible(page: Page) {
+  const btn = page.getByRole('button', { name: 'Clear Media' });
+  if (await btn.isVisible()) {
+    await btn.click();
+  }
+}
+
+test.describe('ECHOES Phase 13D/13E Live Full-Stack Verification', () => {
   test.beforeAll(() => {
     fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
-    for (const f of [KNOWN_IMAGE, KNOWN_AUDIO, UNFAMILIAR_IMAGE_1, UNFAMILIAR_IMAGE_2]) {
+    for (const f of [
+      KNOWN_KOEL_IMAGE,
+      KNOWN_DRONGO_IMAGE,
+      KNOWN_KOEL_AUDIO,
+      NOISE_AUDIO,
+      UNFAMILIAR_IMAGE_1,
+      UNFAMILIAR_IMAGE_2,
+    ]) {
       if (!fs.existsSync(f)) {
         throw new Error(`Required real test sample missing: ${f}`);
       }
     }
   });
 
-  test('End-to-end multimodal inference, dashboard, history, clusters, PDF, session isolation & mobile layout', async ({
+  test('End-to-end scientific correctness, duplicates, PDF, clustering, responsiveness & session isolation', async ({
     page,
   }) => {
-    const telemetry: Record<string, unknown> = {
-      tests: {},
-    };
+    const telemetry: Record<string, unknown> = { tests: {} };
     const recordTest = (name: string, detail: Record<string, unknown>) => {
       (telemetry.tests as Record<string, unknown>)[name] = { status: 'PASS', ...detail };
     };
@@ -90,180 +120,147 @@ test.describe('ECHOES Live Full-Stack E2E Verification', () => {
     const serverErrors: string[] = [];
 
     page.on('console', (msg) => {
-      if (msg.type() === 'error') {
-        const txt = msg.text();
-        // Expect deliberate invalid-file 422 response log only during Test 11 if Chromium logs HTTP 422
-        consoleErrors.push(txt);
-      }
+      if (msg.type() === 'error') consoleErrors.push(msg.text());
     });
-    page.on('pageerror', (err) => {
-      pageErrors.push(err.message);
-    });
+    page.on('pageerror', (err) => pageErrors.push(err.message));
     page.on('response', (resp) => {
-      if (resp.status() >= 500) {
-        serverErrors.push(`${resp.status()} ${resp.url()}`);
-      }
+      if (resp.status() >= 500) serverErrors.push(`${resp.status()} ${resp.url()}`);
     });
 
-    // 1. Landing Page & Live Backend Connection (Desktop 1440x900)
-    await page.setViewportSize({ width: 1440, height: 900 });
+    // 1. Landing Page & Live Backend Readiness across Desktop (1366/1920) & Mobile/Tablet (375/768)
+    await page.setViewportSize({ width: 1366, height: 850 });
     await page.goto('/');
-    const statusText = await page.getByText(/Live API \(/i).first().innerText({ timeout: 25_000 });
+    const statusText = await page.getByText(/Live API \(/i).first().innerText({ timeout: 30_000 });
     await expect(page.getByRole('heading', { name: /Multimodal Wildlife Discovery/i })).toBeVisible();
-    await assertNoHorizontalOverflow(page, 'Landing Desktop');
+    await assertNoHorizontalOverflow(page, 'Landing 1366px');
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, '01_landing_desktop.png'), fullPage: true });
 
-    // Mobile Landing + Responsive Drawer screenshot
-    await page.setViewportSize({ width: 390, height: 844 });
-    await assertNoHorizontalOverflow(page, 'Landing Mobile');
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '02_landing_mobile.png'), fullPage: true });
-    await page.setViewportSize({ width: 1440, height: 900 });
+    for (const vp of [
+      { width: 375, height: 812, name: 'Landing 375px' },
+      { width: 768, height: 1024, name: 'Landing 768px' },
+      { width: 1920, height: 1080, name: 'Landing 1920px' },
+    ]) {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      await assertNoHorizontalOverflow(page, vp.name);
+      if (vp.width === 375) {
+        await page.screenshot({ path: path.join(SCREENSHOT_DIR, '02_landing_mobile_375.png'), fullPage: true });
+      }
+    }
+    await page.setViewportSize({ width: 1366, height: 850 });
 
-    // Check Empty Dashboard first (Test 1: Dashboard loading)
+    // Empty Dashboard first
     await navigateDesktopOrMobile(page, 'Analytics Dashboard');
     await expect(page.getByText('No Observations Recorded in This Session')).toBeVisible();
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '03_dashboard_empty_desktop.png'), fullPage: true });
-    recordTest('01_dashboard_loading', { statusText, emptyStateRendered: true });
+    recordTest('01_startup_readiness_empty_dashboard', { statusText });
 
-    // Navigate to Investigate Workbench via empty state CTA
     await page.getByRole('button', { name: 'Start First Investigation' }).click();
     await expect(page.getByRole('heading', { name: 'Wildlife Observation Investigation' })).toBeVisible();
 
-    // 2. Known bird image prediction (Stateless screen + image upload preview)
     const imgInput = page.getByTestId('image-file-input');
     const audInput = page.getByTestId('audio-file-input');
-    await imgInput.setInputFiles(KNOWN_IMAGE);
-    await expect(page.getByAltText('Uploaded bird observation preview')).toBeVisible();
-    await Promise.all([
-      page.waitForResponse((r) => r.url().includes('/api/predict/image') && r.status() === 200),
-      page.getByRole('button', { name: 'Quick Image Screen' }).click(),
-    ]);
-    await expect(page.getByText(/Stateless Unimodal Screening \(image\)/i)).toBeVisible();
-    const imgScreenHeading = await page.locator('h3', { hasText: /\(/ }).first().innerText();
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '04_image_screen_desktop.png'), fullPage: true });
-    recordTest('02_known_image_prediction', { predictionHeading: imgScreenHeading });
 
-    // 3. Known bird audio prediction (Audio waveform + playback + stateless screen)
-    await page.getByRole('button', { name: 'Remove image' }).click();
-    await audInput.setInputFiles(KNOWN_AUDIO);
-    await expect(page.getByText('XC163887.ogg')).toBeVisible();
-    const playBtn = page.getByRole('button', { name: /Play recording preview/i });
-    const hasWave = (await playBtn.count()) > 0;
-    if (hasWave) {
-      await expect(playBtn).toBeVisible();
-    }
-    await Promise.all([
-      page.waitForResponse((r) => r.url().includes('/api/predict/audio') && r.status() === 200),
-      page.getByRole('button', { name: 'Quick Audio Screen' }).click(),
-    ]);
-    await expect(page.getByText(/Stateless Unimodal Screening \(audio\)/i)).toBeVisible();
-    const audScreenHeading = await page.locator('h3', { hasText: /\(/ }).first().innerText();
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '05_audio_waveform_screen_desktop.png'), fullPage: true });
-    recordTest('03_known_audio_prediction', {
-      waveformCanvasRendered: hasWave,
-      predictionHeading: audScreenHeading,
-    });
-
-    // 4. Combined image + audio investigation + Interactive Ecological Map
-    await imgInput.setInputFiles(KNOWN_IMAGE);
+    // 2. Real KNOWN Species Multimodal Agreement (Asian Koel Image + Asian Koel Audio)
+    await imgInput.setInputFiles(KNOWN_KOEL_IMAGE);
+    await audInput.setInputFiles(KNOWN_KOEL_AUDIO);
     await expect(page.getByText('Multimodal Investigation (Image + Audio + Ecology)')).toBeVisible();
-
-    const mapSvg = page.getByRole('img', {
-      name: /Interactive Western Ghats and Nilgiris ecological coordinate map/i,
-    });
-    await expect(mapSvg).toBeVisible();
-    const box = await mapSvg.boundingBox();
-    if (box) {
-      await page.mouse.click(box.x + box.width * 0.45, box.y + box.height * 0.5);
-    }
-    const clickedLat = await page.locator('#lat-input').inputValue();
-    await page.getByRole('button', { name: 'Preset: Nilgiris Core' }).click();
-    await expect(page.locator('#lat-input')).toHaveValue('11.412');
-
-    const [multiResp] = await Promise.all([
+    const [knownResp] = await Promise.all([
       page.waitForResponse((r) => r.url().includes('/api/investigate') && r.request().method() === 'POST'),
       page.getByRole('button', { name: 'Run Full Investigation' }).click(),
     ]);
-    expect(multiResp.status()).toBe(200);
-    await expect(page.getByRole('button', { name: 'Download PDF Report' })).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByText('GBIF Ecological Plausibility', { exact: true })).toBeVisible();
-    await expect(page.getByText('Open-Set Decision Profile Visualisation', { exact: true })).toBeVisible();
-    const multiSpecies = await page.locator('h2.font-serif-display').first().innerText();
-    const multiObsId = await page.locator('span.font-mono-code', { hasText: /^obs_/ }).first().innerText();
-    await page.screenshot({
-      path: path.join(SCREENSHOT_DIR, '06_multimodal_investigation_desktop.png'),
-      fullPage: true,
-    });
-    recordTest('04_combined_multimodal_investigation', {
-      mapClickLatUpdated: clickedLat,
-      observationId: multiObsId,
-      candidateSpecies: multiSpecies,
-    });
+    expect(knownResp.status()).toBe(200);
+    await expect(page.getByRole('heading', { name: 'Asian Koel' }).first()).toBeVisible();
+    await expect(page.getByText('Eudynamys scolopaceus').first()).toBeVisible();
+    const knownObsId = await page.locator('span.font-mono-code', { hasText: /^obs_/ }).first().innerText();
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '03_known_species_multimodal.png'), fullPage: true });
+    recordTest('02_known_species_real_inference', { observationId: knownObsId });
 
-    // 6. PDF report download and validation
+    // 3. Real PDF Report Download
     const [download] = await Promise.all([
       page.waitForEvent('download'),
       page.getByRole('button', { name: 'Download PDF Report' }).click(),
     ]);
     const pdfTempPath = await download.path();
     expect(pdfTempPath).toBeTruthy();
-    let pdfBytesLen = 0;
-    let pdfMagic = '';
     if (pdfTempPath) {
       const bytes = fs.readFileSync(pdfTempPath);
-      pdfBytesLen = bytes.byteLength;
-      pdfMagic = bytes.subarray(0, 5).toString('ascii');
-      expect(pdfBytesLen).toBeGreaterThan(1000);
-      expect(pdfMagic).toBe('%PDF-');
+      expect(bytes.byteLength).toBeGreaterThan(1000);
+      expect(bytes.subarray(0, 5).toString('ascii')).toBe('%PDF-');
     }
-    recordTest('06_pdf_report_download', {
-      filename: download.suggestedFilename(),
-      bytes: pdfBytesLen,
-      headerMagic: pdfMagic,
-    });
+    recordTest('03_pdf_download', { filename: download.suggestedFilename() });
 
-    // Mobile responsive check on populated Investigate view
-    await page.setViewportSize({ width: 390, height: 844 });
-    await assertNoHorizontalOverflow(page, 'Multimodal Investigation Mobile');
-    await page.screenshot({
-      path: path.join(SCREENSHOT_DIR, '07_multimodal_investigation_mobile.png'),
-      fullPage: true,
-    });
-    await page.setViewportSize({ width: 1440, height: 900 });
-
-    // 5. Unfamiliar bird investigation (2 held-out Ashy Prinia samples to exercise unfamiliar & clustering)
-    await page.getByRole('button', { name: 'Clear Media' }).click();
+    // 4. Real POTENTIALLY_UNFAMILIAR Species Investigation + Duplicate Detection Warning
+    await clearMediaIfVisible(page);
     await imgInput.setInputFiles(UNFAMILIAR_IMAGE_1);
     const [unfamResp1] = await Promise.all([
       page.waitForResponse((r) => r.url().includes('/api/investigate') && r.request().method() === 'POST'),
       page.getByRole('button', { name: 'Run Full Investigation' }).click(),
     ]);
     expect(unfamResp1.status()).toBe(200);
-    await expect(page.locator('span.font-mono-code', { hasText: /^obs_/ }).first()).not.toHaveText(multiObsId);
+    await expect(page.getByRole('heading', { name: 'Potentially Unfamiliar Species' }).first()).toBeVisible();
+    await expect(page.getByText(/Specialist verification is required/i).first()).toBeVisible();
+    await expect(page.getByText('Novelty Score').first()).toBeVisible();
     const unfamObs1 = await page.locator('span.font-mono-code', { hasText: /^obs_/ }).first().innerText();
-    await page.screenshot({
-      path: path.join(SCREENSHOT_DIR, '08_unfamiliar_investigation_desktop.png'),
-      fullPage: true,
-    });
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '04_unfamiliar_species_result.png'), fullPage: true });
 
-    await page.getByRole('button', { name: 'Clear Media' }).click();
+    // Re-upload EXACT same unfamiliar image -> MUST warn "Duplicate evidence detected" without inflating records
+    await page.getByRole('button', { name: 'Run Full Investigation' }).click();
+    await expect(page.getByText('Duplicate evidence detected').first()).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('button', { name: 'View Previous Investigation' }).first()).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Download Existing Report' }).first()).toBeVisible();
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '05_duplicate_evidence_warning.png'), fullPage: true });
+    await page.getByRole('button', { name: 'Cancel' }).click();
+    recordTest('04_unfamiliar_and_duplicate_warning', { unfamiliarId: unfamObs1 });
+
+    // Confirm duplicate did NOT create a fake recurring cluster on Clusters & Alerts!
+    await navigateDesktopOrMobile(page, 'Clusters & Alerts');
+    await expect(page.getByText('Singleton (1 observation)').first()).toBeVisible();
+
+    // Now upload a SECOND GENUINELY DIFFERENT unfamiliar specimen -> MUST become a true Recurring Pattern (2)!
+    await navigateDesktopOrMobile(page, 'Investigate');
+    await clearMediaIfVisible(page);
     await imgInput.setInputFiles(UNFAMILIAR_IMAGE_2);
     const [unfamResp2] = await Promise.all([
       page.waitForResponse((r) => r.url().includes('/api/investigate') && r.request().method() === 'POST'),
       page.getByRole('button', { name: 'Run Full Investigation' }).click(),
     ]);
     expect(unfamResp2.status()).toBe(200);
-    await expect(page.locator('span.font-mono-code', { hasText: /^obs_/ }).first()).not.toHaveText(unfamObs1);
-    const unfamObs2 = await page.locator('span.font-mono-code', { hasText: /^obs_/ }).first().innerText();
-    recordTest('05_unfamiliar_bird_investigation', {
-      observation1: unfamObs1,
-      observation2: unfamObs2,
-    });
+    await navigateDesktopOrMobile(page, 'Clusters & Alerts');
+    await expect(page.getByText('Recurring Pattern (2)').first()).toBeVisible();
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '06_recurring_cluster_integrity.png'), fullPage: true });
+    recordTest('05_recurring_cluster_integrity', { recurringClusterVerified: true });
 
-    // 11. Invalid file handling (corrupt JPEG bytes -> clean backend 422 Alert banner, zero crash)
+    // 5. Real NOISE Audio Investigation
+    await navigateDesktopOrMobile(page, 'Investigate');
+    await clearMediaIfVisible(page);
+    await audInput.setInputFiles(NOISE_AUDIO);
+    const [noiseResp] = await Promise.all([
+      page.waitForResponse((r) => r.url().includes('/api/investigate') && r.request().method() === 'POST'),
+      page.getByRole('button', { name: 'Run Full Investigation' }).click(),
+    ]);
+    expect(noiseResp.status()).toBe(200);
+    await expect(page.getByRole('heading', { name: 'Environmental Noise Detected' })).toBeVisible();
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '07_noise_result.png'), fullPage: true });
+    recordTest('06_noise_real_inference', { verified: true });
+
+    // 6. Real Conflicting Multimodal Evidence (Black Drongo Image + Asian Koel Audio)
+    await clearMediaIfVisible(page);
+    await imgInput.setInputFiles(KNOWN_DRONGO_IMAGE);
+    await audInput.setInputFiles(KNOWN_KOEL_AUDIO);
+    const [conflictResp] = await Promise.all([
+      page.waitForResponse((r) => r.url().includes('/api/investigate') && r.request().method() === 'POST'),
+      page.getByRole('button', { name: 'Run Full Investigation' }).click(),
+    ]);
+    expect(conflictResp.status()).toBe(200);
+    await expect(page.getByRole('heading', { name: 'Conflicting Wildlife Evidence' }).first()).toBeVisible();
+    await expect(page.getByText('Visual Candidate', { exact: true }).first()).toBeVisible();
+    await expect(page.getByText('Acoustic Candidate', { exact: true }).first()).toBeVisible();
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '08_conflicting_multimodal.png'), fullPage: true });
+    recordTest('07_conflicting_multimodal_real_inference', { verified: true });
+
+    // 7. Invalid file validation error (422)
     const badFilePath = path.join(os.tmpdir(), 'echoes_corrupt_test.jpg');
     fs.writeFileSync(badFilePath, 'NOT_A_VALID_JPEG_HEADER');
-    await page.getByRole('button', { name: 'Clear Media' }).click();
+    await clearMediaIfVisible(page);
     await imgInput.setInputFiles(badFilePath);
     const consoleCountBeforeInvalid = consoleErrors.length;
     const [badResp] = await Promise.all([
@@ -271,67 +268,58 @@ test.describe('ECHOES Live Full-Stack E2E Verification', () => {
       page.getByRole('button', { name: 'Run Full Investigation' }).click(),
     ]);
     expect(badResp.status()).toBe(422);
-    const alertBanner = page.getByRole('alert');
-    await expect(alertBanner).toBeVisible({ timeout: 15_000 });
-    const alertText = await alertBanner.innerText();
+    await expect(page.getByRole('alert')).toBeVisible({ timeout: 15_000 });
     await page.getByRole('button', { name: 'Dismiss' }).click();
     const unexpectedConsoleErrors = consoleErrors.filter(
-      (msg, idx) =>
-        !(idx >= consoleCountBeforeInvalid && msg.includes('status of 422'))
+      (msg, idx) => !(idx >= consoleCountBeforeInvalid && msg.includes('status of 422'))
     );
     fs.rmSync(badFilePath, { force: true });
-    recordTest('11_invalid_file_handling', { httpStatus: 422, errorBannerText: alertText });
 
-    // 7. Observation history + Inspect modal
+    // 8. Observations History & Modal Inspection (5 independent observations)
     await navigateDesktopOrMobile(page, 'Observations');
-    await expect(page.getByText(/Showing 1–3 of 3 observations/i)).toBeVisible();
+    await expect(page.getByText(/Showing 1–5 of 5 observations/i)).toBeVisible();
+    await expect(page.getByText('Environmental Noise Detected').first()).toBeVisible();
     await page.getByRole('button', { name: 'Inspect' }).first().click();
     await expect(page.getByRole('heading', { name: 'Observation Evidence Inspection' })).toBeVisible();
-    await expect(page.locator('.fixed').getByRole('button', { name: 'Download PDF Report' })).toBeVisible();
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '09_history_modal_desktop.png'), fullPage: true });
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '09_history_modal.png'), fullPage: true });
     await page.getByRole('button', { name: 'Close' }).click();
-    recordTest('07_observation_history', { rowSummary: 'Showing 1–3 of 3 observations', inspectModalOk: true });
+    recordTest('08_history_retrieval', { totalIndependent: 5 });
 
-    // 8. Dashboard statistics updates (Desktop & Mobile + Interactive Chart hover)
+    // 9. Dashboard Scientific Correctness (strict KNOWN distribution + separated KPIs)
     await navigateDesktopOrMobile(page, 'Analytics Dashboard');
-    await expect(page.getByText('Total Observations', { exact: true })).toBeVisible();
-    await expect(page.locator('.font-mono-code', { hasText: /^3$/ }).first()).toBeVisible();
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '10_dashboard_populated_desktop.png'), fullPage: true });
+    await expect(page.getByText('Known Species Distribution')).toBeVisible();
+    await expect(page.getByText('Unfamiliar Evidence (Closest Known Reference)')).toBeVisible();
+    await expect(page.getByText('Investigation Priorities')).toBeVisible();
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '10_dashboard_scientific_stats.png'), fullPage: true });
 
-    await page.setViewportSize({ width: 390, height: 844 });
-    await assertNoHorizontalOverflow(page, 'Dashboard Mobile');
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '11_dashboard_mobile.png'), fullPage: true });
-    await page.setViewportSize({ width: 1440, height: 900 });
-    recordTest('08_dashboard_statistics_updates', { totalObservations: 3 });
+    for (const vp of [
+      { width: 375, height: 812, name: 'Dashboard 375px' },
+      { width: 768, height: 1024, name: 'Dashboard 768px' },
+      { width: 1920, height: 1080, name: 'Dashboard 1920px' },
+    ]) {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      await assertNoHorizontalOverflow(page, vp.name);
+    }
+    await page.setViewportSize({ width: 1366, height: 850 });
+    recordTest('09_dashboard_and_responsive_layouts', { verified: true });
 
-    // 9. Discovery clusters and alerts
-    await navigateDesktopOrMobile(page, 'Clusters & Alerts');
-    await expect(page.getByRole('heading', { name: /Unfamiliar Clusters/i })).toBeVisible();
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '12_clusters_alerts_desktop.png'), fullPage: true });
-    recordTest('09_discovery_clusters_and_alerts', { pageRendered: true });
-
-    // Model Intelligence check
+    // 9b. Model Intelligence & Adaption AI Evaluation Dashboard
     await navigateDesktopOrMobile(page, 'Model Intelligence');
-    await expect(page.getByRole('heading', { name: /Model Intelligence/i })).toBeVisible();
-    await expect(page.getByText(/Supported Closed-Set Known Species \(10\)/i)).toBeVisible();
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '13_model_intelligence_desktop.png'), fullPage: true });
+    await expect(
+      page.getByText('Adaption AI AutoScientist Model & Evaluation Intelligence').first()
+    ).toBeVisible();
+    await expect(page.getByText('B. Curated Dataset Transformation Pipeline').first()).toBeVisible();
+    await assertNoHorizontalOverflow(page, 'Model Intelligence Desktop');
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '12_model_intelligence_adaption.png'), fullPage: true });
 
-    // 10. Session isolation verification
+    // 10. Session Isolation Check
     const oldSession = await page.locator('aside code').first().innerText();
     await page.locator('aside button', { hasText: 'New' }).first().click();
     const newSession = await page.locator('aside code').first().innerText();
     expect(newSession).not.toBe(oldSession);
     await navigateDesktopOrMobile(page, 'Analytics Dashboard');
     await expect(page.getByText('No Observations Recorded in This Session')).toBeVisible();
-    recordTest('10_session_isolation', { oldSession, newSession, resetToZero: true });
-
-    // 12. Mobile Drawer Open/Close Verification
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.getByRole('button', { name: 'Open navigation menu' }).click();
-    await expect(page.getByRole('button', { name: 'Close navigation menu' })).toBeVisible();
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '14_mobile_sidebar_drawer.png'), fullPage: true });
-    await page.getByRole('button', { name: 'Close navigation menu' }).click();
-    recordTest('12_mobile_responsiveness', { mobileWidth: 390, drawerOk: true, zeroOverflow: true });
+    recordTest('10_session_isolation', { oldSession, newSession });
 
     telemetry.unexpectedConsoleErrors = unexpectedConsoleErrors;
     telemetry.pageErrors = pageErrors;
@@ -341,8 +329,47 @@ test.describe('ECHOES Live Full-Stack E2E Verification', () => {
       JSON.stringify(telemetry, null, 2)
     );
 
-    expect(pageErrors, `Uncaught page errors: ${pageErrors.join(' | ')}`).toEqual([]);
-    expect(serverErrors, `HTTP 5xx server errors: ${serverErrors.join(' | ')}`).toEqual([]);
-    expect(unexpectedConsoleErrors, `Unexpected console errors: ${unexpectedConsoleErrors.join(' | ')}`).toEqual([]);
+    expect(pageErrors).toEqual([]);
+    expect(serverErrors).toEqual([]);
+    expect(unexpectedConsoleErrors).toEqual([]);
+  });
+
+  test('Cold-start connection failure recovery preserves uploaded evidence files (fixture route simulation)', async ({
+    page,
+  }) => {
+    const netLog: string[] = [];
+    page.on('requestfailed', (req) => netLog.push(`FAIL ${req.url()} :: ${req.failure()?.errorText}`));
+    page.on('response', (res) => {
+      if (res.url().includes('/api/')) netLog.push(`${res.status()} ${res.url()}`);
+    });
+    await page.route('**/api/health', async (route) => {
+      await route.fulfill({
+        status: 503,
+        headers: { 'Access-Control-Allow-Origin': '*' },
+        contentType: 'application/json',
+        body: '{"detail":"Service starting"}',
+      });
+    });
+
+    await page.goto('/');
+    await expect(page.getByText('Preparing the wildlife analysis engine')).toBeVisible({ timeout: 15_000 });
+    await page.getByRole('button', { name: 'Investigate', exact: true }).first().click();
+
+    // User selects a photograph BEFORE backend finishes waking up
+    await page.getByTestId('image-file-input').setInputFiles(KNOWN_KOEL_IMAGE);
+    await expect(page.getByAltText('Uploaded bird observation preview')).toBeVisible();
+
+    // Unroute simulated cold-start failure so live backend responds, then trigger Retry Connection
+    await page.unroute('**/api/health');
+    await page.getByRole('button', { name: 'Retry Connection' }).click();
+    try {
+      await expect(page.getByText(/Live API \(/i).first()).toBeVisible({ timeout: 25_000 });
+    } catch (e) {
+      throw new Error(`${e instanceof Error ? e.message : String(e)} | NET_LOG=${JSON.stringify(netLog)}`);
+    }
+
+    // Selected file MUST remain preserved after connection recovery
+    await expect(page.getByAltText('Uploaded bird observation preview')).toBeVisible();
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '11_cold_start_recovery_preserved_file.png'), fullPage: true });
   });
 });

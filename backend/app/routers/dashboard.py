@@ -9,7 +9,9 @@ from backend.app.db.repository import (
     compute_assessment_distribution,
     compute_daily_timeline,
     compute_dashboard_summary,
+    compute_priority_distribution,
     compute_species_distribution,
+    compute_unfamiliar_reference_distribution,
 )
 from backend.app.deps import get_db, resolve_session_id
 from backend.app.schemas import ApiResponse
@@ -37,10 +39,16 @@ def dashboard_species_distribution(
     db: Session = Depends(get_db),
 ) -> ApiResponse[dict]:
     items = compute_species_distribution(db, session_id=session_id)
+    unfam_refs = compute_unfamiliar_reference_distribution(db, session_id=session_id)
+    priorities = compute_priority_distribution(db, session_id=session_id)
     return ApiResponse(
         request_id=request.state.request_id,
         session_id=session_id,
-        data={"species": items},
+        data={
+            "species": items,
+            "unfamiliar_references": unfam_refs,
+            "priority_distribution": priorities,
+        },
     )
 
 

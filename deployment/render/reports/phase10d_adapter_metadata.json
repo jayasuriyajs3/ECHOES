@@ -1,0 +1,165 @@
+{
+  "retrieved_at_utc": "2026-12-24T08:58:08.316427+00:00",
+  "training_run": {
+    "id": "fcd9a25e-8d04-4d6e-aa16-79d85514d509",
+    "dataset_id": "b8e77853-e39d-4f4f-8c38-4056b9a72620",
+    "model": "google/gemma-3-4b-pt",
+    "status": "succeeded",
+    "created_at": "2026-12-24T07:31:20.081000Z",
+    "completed_at": "2026-12-24T07:53:16.432000Z",
+    "iterations_completed": 1.0,
+    "max_iterations": 3.0,
+    "target_win_rate": 0.7,
+    "best_win_rate": 0.9535,
+    "training_method": "instruction",
+    "alignment_dpo_fraction": null,
+    "best_hyperparams": {
+      "training_type": "lora",
+      "n_epochs": 3.0,
+      "learning_rate": 5e-05,
+      "batch_size": "max",
+      "lora_r": 32.0,
+      "lora_alpha": 64.0,
+      "lora_dropout": 0.0,
+      "lora_trainable_modules": "k_proj,up_proj,o_proj,q_proj,down_proj,v_proj,gate_proj",
+      "lr_scheduler_type": "cosine",
+      "min_lr_ratio": 0.1,
+      "scheduler_num_cycles": 0.5,
+      "warmup_ratio": 0.05,
+      "max_grad_norm": 1.0,
+      "weight_decay": 0.0,
+      "train_on_inputs": false,
+      "dpo_beta": null,
+      "dpo_normalize_logratios_by_length": null,
+      "rpo_alpha": null,
+      "simpo_gamma": null
+    },
+    "column_mapping": {
+      "prompt": "original_prompt",
+      "completion": "original_completion",
+      "reasoning_trace": null,
+      "chosen": null,
+      "rejected": null
+    },
+    "warm_start": null,
+    "download_available": true,
+    "error": null,
+    "score_metric": "win_rate",
+    "best_accuracy": null
+  },
+  "expected_model_name": "adaption_gemma_3_4b_pt_echoes_autoscientist_fcd9a25e",
+  "hosted_inference_investigation": {
+    "hosted_platform_models": [
+      "gemma-4-26b-a4b-it",
+      "gemma-4-31b-it",
+      "glm-5.3-flash",
+      "glm-5.2",
+      "qwen3.5-397b",
+      "qwen4-35b-a3b",
+      "nemotron-SEA-LION-v4.8-120b-a12b",
+      "qwen-SEA-LION-v5-397b-a17b-plus",
+      "deepseek-v4.1-flash-1017"
+    ],
+    "custom_adapter_in_hosted_models_list": false,
+    "existing_stacks_count": 0,
+    "existing_stacks": [],
+    "adaption_ai_inference_connected": false
+  },
+  "artifact": {
+    "archive_path": "models/trained/adaption/adapter.tar.gz",
+    "archive_format": "tar.zst (Zstandard)",
+    "downloaded_fresh": false,
+    "archive_size_bytes": 226202747,
+    "archive_size_mb": 215.724,
+    "archive_sha256": "e85a4d074665e53d2b227e96987ab4ee85553806f29205a5ce8e35af09f61d13",
+    "extract_dir": "models/trained/adaption/extracted",
+    "extracted_file_count": 9,
+    "extracted_files": [
+      {
+        "relative_path": "adapter_config.json",
+        "size_bytes": 860,
+        "sha256": "f9bf07801a6cc435becde0e32532ea6e9d86dd1873a8f443b4772ae901599bfc"
+      },
+      {
+        "relative_path": "adapter_model.safetensors",
+        "size_bytes": 238484000,
+        "sha256": "a434e0cf8b88e30bf81ffc5505e94e606c0a274e516b4ac7d6a3f442f15373ea"
+      },
+      {
+        "relative_path": "chat_template.jinja",
+        "size_bytes": 747,
+        "sha256": "cad4a1c21dd417990af9bb25f51b064555fdd99841bccc65f5f7abe61773f5e6"
+      },
+      {
+        "relative_path": "config.json",
+        "size_bytes": 1974,
+        "sha256": "baba9081b9697ad4e6ce87a554741b497250b3f38c052cb971673fe7f45f041f"
+      },
+      {
+        "relative_path": "README.md",
+        "size_bytes": 5104,
+        "sha256": "4bbf0c0fdf1f439dd1480a8ae85d343fda875cdc902a6bd742588c967bb1b6b3"
+      },
+      {
+        "relative_path": "special_tokens_map.json",
+        "size_bytes": 231,
+        "sha256": "5136a9b1a4a6ed4beef90a45520b0511ee7ab5638b5957ef51c6354007f823e0"
+      },
+      {
+        "relative_path": "tokenizer.json",
+        "size_bytes": 33384567,
+        "sha256": "daab2354f8a74e70d70b4d1f804939b68a8c9624dd06cb7858e52dd8970e9726"
+      },
+      {
+        "relative_path": "tokenizer_config.json",
+        "size_bytes": 745,
+        "sha256": "728ba7ad9036ddb78fe7e8fda6bd45a12b8b37677f27f96d480f6ec5ad5834ac"
+      },
+      {
+        "relative_path": "trainer_state.json",
+        "size_bytes": 15765,
+        "sha256": "75b42b5dc53532b9a7a2fa4af90c063b2569d5858ebd5958749299d17f013ad9"
+      }
+    ],
+    "adapter_config": {
+      "alpha_pattern": {},
+      "auto_mapping": null,
+      "base_model_name_or_path": "togethercomputer/gemma-3-4b-pt",
+      "bias": "none",
+      "corda_config": null,
+      "eva_config": null,
+      "exclude_modules": [],
+      "fan_in_fan_out": false,
+      "inference_mode": true,
+      "init_lora_weights": true,
+      "layer_replication": null,
+      "layers_pattern": null,
+      "layers_to_transform": null,
+      "loftq_config": {},
+      "lora_alpha": 64,
+      "lora_bias": false,
+      "lora_dropout": 0.0,
+      "megatron_config": null,
+      "megatron_core": "megatron.core",
+      "modules_to_save": null,
+      "peft_type": "LORA",
+      "r": 32,
+      "rank_pattern": {},
+      "revision": null,
+      "target_modules": [
+        "gate_proj",
+        "o_proj",
+        "q_proj",
+        "up_proj",
+        "down_proj",
+        "k_proj",
+        "v_proj"
+      ],
+      "task_type": "CAUSAL_LM",
+      "trainable_token_indices": null,
+      "use_dora": false,
+      "use_rslora": false
+    },
+    "git_ignored": true
+  }
+}

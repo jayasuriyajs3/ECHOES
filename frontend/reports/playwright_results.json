@@ -104,13 +104,13 @@
       "specs": [],
       "suites": [
         {
-          "title": "ECHOES Live Full-Stack E2E Verification",
+          "title": "ECHOES Phase 13D/13E Live Full-Stack Verification",
           "file": "e2e.spec.ts",
-          "line": 68,
+          "line": 93,
           "column": 6,
           "specs": [
             {
-              "title": "End-to-end multimodal inference, dashboard, history, clusters, PDF, session isolation & mobile layout",
+              "title": "End-to-end scientific correctness, duplicates, PDF, clustering, responsiveness & session isolation",
               "ok": true,
               "tags": [],
               "tests": [
@@ -125,12 +125,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 4575,
+                      "duration": 11748,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T06:49:14.010Z",
+                      "startTime": "2026-12-24T16:52:50.021Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -138,9 +138,43 @@
                   "status": "expected"
                 }
               ],
-              "id": "b1c7859d981cc20c96be-064ee3e7b3be8b0a5a6e",
+              "id": "b1c7859d981cc20c96be-28c7555cecd8b5161520",
               "file": "e2e.spec.ts",
-              "line": 78,
+              "line": 110,
+              "column": 3
+            },
+            {
+              "title": "Cold-start connection failure recovery preserves uploaded evidence files (fixture route simulation)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 820,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-24T16:53:01.900Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b1c7859d981cc20c96be-bb3fb4f3f649309cb961",
+              "file": "e2e.spec.ts",
+              "line": 337,
               "column": 3
             }
           ]
@@ -150,9 +184,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-24T06:49:13.509Z",
-    "duration": 5253.208,
-    "expected": 1,
+    "startTime": "2026-12-24T16:52:49.378Z",
+    "duration": 14294.765,
+    "expected": 2,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

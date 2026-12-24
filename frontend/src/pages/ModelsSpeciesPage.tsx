@@ -12,17 +12,20 @@ import {
 } from 'lucide-react';
 import {
   EchoesApiError,
+  fetchAdaptionEvaluation,
   fetchModelInfo,
   fetchReady,
   fetchSpecies,
 } from '../lib/api';
-import { ModelInfoData, ReadyData, SpeciesResponseData } from '../types/api';
+import { AdaptionEvaluationData, ModelInfoData, ReadyData, SpeciesResponseData } from '../types/api';
+import { AdaptionIntelligenceSection } from '../components/AdaptionIntelligenceSection';
 import { AssessmentBadge, ErrorBanner, LoadingCard } from '../components/Badges';
 
 export const ModelsSpeciesPage: React.FC = () => {
   const [ready, setReady] = useState<ReadyData | null>(null);
   const [modelInfo, setModelInfo] = useState<ModelInfoData | null>(null);
   const [speciesData, setSpeciesData] = useState<SpeciesResponseData | null>(null);
+  const [adaptionEval, setAdaptionEval] = useState<AdaptionEvaluationData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -30,14 +33,16 @@ export const ModelsSpeciesPage: React.FC = () => {
     setLoading(true);
     setError(null);
     try {
-      const [r, m, s] = await Promise.all([
+      const [r, m, s, ev] = await Promise.all([
         fetchReady(),
         fetchModelInfo(),
         fetchSpecies(),
+        fetchAdaptionEvaluation().catch(() => null),
       ]);
       setReady(r);
       setModelInfo(m);
       setSpeciesData(s);
+      setAdaptionEval(ev);
     } catch (err) {
       setError(err instanceof EchoesApiError ? err.message : 'Failed to load model intelligence metadata.');
     } finally {
@@ -170,6 +175,9 @@ export const ModelsSpeciesPage: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* Phase 13F Adaption AI Intelligence & Evaluation Dashboard */}
+      {adaptionEval && <AdaptionIntelligenceSection data={adaptionEval} />}
 
       {/* Phase 10A / 10B Adaption AI Dataset Curation & Readiness Card */}
       {modelInfo?.explanation_provider.adaption_dataset_validation?.available && (

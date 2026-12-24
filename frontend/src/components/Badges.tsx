@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
   Compass,
   HelpCircle,
+  Info,
   Loader2,
   ShieldAlert,
   VolumeX,
@@ -24,9 +25,9 @@ const ASSESSMENT_STYLES: Record<AssessmentCategory, { bg: string; text: string; 
     label: 'AMBIGUOUS',
   },
   POTENTIALLY_UNFAMILIAR: {
-    bg: 'bg-[#FCE7F3]',
-    text: 'text-[#9D174D]',
-    border: 'border-[#F9A8D4]',
+    bg: 'bg-[#F5F3FF]',
+    text: 'text-[#5B21B6]',
+    border: 'border-[#C4B5FD]',
     label: 'POTENTIALLY UNFAMILIAR',
   },
   NOISE: {
@@ -36,9 +37,9 @@ const ASSESSMENT_STYLES: Record<AssessmentCategory, { bg: string; text: string; 
     label: 'ENVIRONMENTAL NOISE',
   },
   INSUFFICIENT_EVIDENCE: {
-    bg: 'bg-[#DBEAFE]',
+    bg: 'bg-[#EFF6FF]',
     text: 'text-[#1E40AF]',
-    border: 'border-[#93C5FD]',
+    border: 'border-[#BFDBFE]',
     label: 'INSUFFICIENT EVIDENCE',
   },
 };
@@ -57,15 +58,15 @@ export const AssessmentBadge: React.FC<{ assessment: AssessmentCategory; size?: 
   const st = ASSESSMENT_STYLES[assessment] || ASSESSMENT_STYLES.AMBIGUOUS;
   const icon =
     assessment === 'KNOWN' ? (
-      <CheckCircle2 className="h-3.5 w-3.5" />
+      <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
     ) : assessment === 'POTENTIALLY_UNFAMILIAR' ? (
-      <ShieldAlert className="h-3.5 w-3.5" />
+      <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
     ) : assessment === 'NOISE' ? (
-      <VolumeX className="h-3.5 w-3.5" />
+      <VolumeX className="h-3.5 w-3.5 shrink-0" />
     ) : assessment === 'INSUFFICIENT_EVIDENCE' ? (
-      <Compass className="h-3.5 w-3.5" />
+      <Compass className="h-3.5 w-3.5 shrink-0" />
     ) : (
-      <HelpCircle className="h-3.5 w-3.5" />
+      <HelpCircle className="h-3.5 w-3.5 shrink-0" />
     );
 
   return (
@@ -87,7 +88,7 @@ export const PriorityBadge: React.FC<{ priority: PriorityLevel }> = ({ priority 
         PRIORITY_STYLES[priority] || PRIORITY_STYLES.MEDIUM
       }`}
     >
-      {(priority === 'HIGH' || priority === 'CRITICAL') && <AlertTriangle className="h-3 w-3" />}
+      {(priority === 'HIGH' || priority === 'CRITICAL') && <AlertTriangle className="h-3 w-3 shrink-0" />}
       PRIORITY: {priority}
     </span>
   );
@@ -107,31 +108,78 @@ export const QualityBadge: React.FC<{ severity: string }> = ({ severity }) => {
   );
 };
 
-export const ErrorBanner: React.FC<{ message: string; onDismiss?: () => void }> = ({ message, onDismiss }) => (
+export const InfoTooltip: React.FC<{ label: string; text: string }> = ({ label, text }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <span className="relative inline-flex items-center align-middle">
+      <button
+        type="button"
+        aria-label={`Explain ${label}`}
+        onClick={() => setOpen((v) => !v)}
+        onMouseEnter={() => setOpen(true)}
+        onMouseLeave={() => setOpen(false)}
+        onBlur={() => setOpen(false)}
+        className="ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full text-[#6B7B70] hover:bg-[#E6F2EC] hover:text-[#1B5E3F] focus:outline-none focus:ring-2 focus:ring-[#1B5E3F]"
+      >
+        <Info className="h-3 w-3" />
+      </button>
+      {open && (
+        <span
+          role="tooltip"
+          className="absolute bottom-full left-1/2 z-40 mb-1.5 w-56 -translate-x-1/2 rounded-lg border border-[#DCE2D8] bg-white p-2.5 text-left text-[11px] font-normal leading-relaxed text-[#24352B] shadow-lg"
+        >
+          {text}
+        </span>
+      )}
+    </span>
+  );
+};
+
+export const ErrorBanner: React.FC<{
+  message: string;
+  onDismiss?: () => void;
+  actionLabel?: string;
+  onAction?: () => void;
+}> = ({ message, onDismiss, actionLabel, onAction }) => (
   <div
     role="alert"
-    className="flex items-start justify-between gap-3 rounded-xl border border-[#FCA5A5] bg-[#FEF2F2] px-4 py-3 text-sm text-[#991B1B]"
+    className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-[#FCA5A5] bg-[#FEF2F2] px-4 py-3 text-sm text-[#991B1B]"
   >
     <div className="flex items-start gap-2.5">
       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
       <span>{message}</span>
     </div>
-    {onDismiss && (
-      <button
-        type="button"
-        onClick={onDismiss}
-        className="text-xs font-medium underline hover:opacity-80"
-      >
-        Dismiss
-      </button>
-    )}
+    <div className="flex items-center gap-3">
+      {actionLabel && onAction && (
+        <button
+          type="button"
+          onClick={onAction}
+          className="rounded-md border border-[#FCA5A5] bg-white px-2.5 py-1 text-xs font-semibold text-[#991B1B] hover:bg-[#FEE2E2]"
+        >
+          {actionLabel}
+        </button>
+      )}
+      {onDismiss && (
+        <button
+          type="button"
+          onClick={onDismiss}
+          className="text-xs font-medium underline hover:opacity-80"
+        >
+          Dismiss
+        </button>
+      )}
+    </div>
   </div>
 );
 
-export const LoadingCard: React.FC<{ label?: string }> = ({ label = 'Loading live observatory data...' }) => (
+export const LoadingCard: React.FC<{ label?: string; sublabel?: string }> = ({
+  label = 'Loading live observatory data...',
+  sublabel,
+}) => (
   <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#DCE2D8] bg-white p-12 text-center shadow-xs">
     <Loader2 className="h-7 w-7 animate-spin text-[#1B5E3F]" />
-    <p className="text-sm font-medium text-[#516256]">{label}</p>
+    <p className="text-sm font-medium text-[#16241B]">{label}</p>
+    {sublabel && <p className="max-w-md text-xs text-[#516256]">{sublabel}</p>}
   </div>
 );
 
