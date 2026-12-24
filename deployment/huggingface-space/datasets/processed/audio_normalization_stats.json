@@ -1,0 +1,31 @@
+{
+  "config": {
+    "mono": true,
+    "sample_rate_hz": 32000,
+    "segment_duration_sec": 5.0,
+    "segment_overlap_sec": 0.0,
+    "pad_short": true,
+    "amplitude_norm": "peak",
+    "target_rms": 0.05,
+    "n_fft": 1024,
+    "hop_length": 320,
+    "n_mels": 128,
+    "fmin_hz": 50.0,
+    "fmax_hz": 14000.0,
+    "silence_rms_threshold": 0.002
+  },
+  "fit_split": "TRAIN_ONLY",
+  "train_recordings_sampled": 400,
+  "train_mel_elements": 198796800,
+  "log_mel_mean": -7.990008,
+  "log_mel_std": 1.464222,
+  "segment_counts_by_manifest": {
+    "audio_train": 8025,
+    "audio_validation": 2081,
+    "unfamiliar_audio_test": 1916,
+    "audio_test": 1644
+  },
+  "silent_segments_count": 834,
+  "total_segments": 13666,
+  "segments_manifest_path": "datasets/splits/audio_segments_manifest.csv"
+}

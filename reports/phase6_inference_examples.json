@@ -1,0 +1,1761 @@
+{
+  "1_image_only_known_with_ecology": {
+    "observation_id": "demo_img_only",
+    "assessment": "AMBIGUOUS",
+    "candidate_species": "houcro1",
+    "common_name": "House Crow",
+    "scientific_name": "Corvus splendens",
+    "top3_per_modality": {
+      "image": [
+        {
+          "species_code": "houcro1",
+          "common_name": "House Crow",
+          "scientific_name": "Corvus splendens",
+          "calibrated_prob": 0.393894,
+          "raw_prob": 0.417369
+        },
+        {
+          "species_code": "asikoe2",
+          "common_name": "Asian Koel",
+          "scientific_name": "Eudynamys scolopaceus",
+          "calibrated_prob": 0.348548,
+          "raw_prob": 0.357923
+        },
+        {
+          "species_code": "bladro1",
+          "common_name": "Black Drongo",
+          "scientific_name": "Dicrurus macrocercus",
+          "calibrated_prob": 0.232212,
+          "raw_prob": 0.214886
+        }
+      ]
+    },
+    "confidence": 0.3939,
+    "uncertainty_entropy": 1.199,
+    "uncertainty_margin": 0.0453,
+    "image_evidence": {
+      "modality": "image",
+      "status": "OK",
+      "source_path": "D:\\ooty hacks\\datasets\\raw\\images\\known\\asikoe2\\inat_149898026_258373110.jpeg",
+      "predicted_species": "houcro1",
+      "common_name": "House Crow",
+      "scientific_name": "Corvus splendens",
+      "top3_predictions": [
+        {
+          "species_code": "houcro1",
+          "common_name": "House Crow",
+          "scientific_name": "Corvus splendens",
+          "calibrated_prob": 0.393894,
+          "raw_prob": 0.417369
+        },
+        {
+          "species_code": "asikoe2",
+          "common_name": "Asian Koel",
+          "scientific_name": "Eudynamys scolopaceus",
+          "calibrated_prob": 0.348548,
+          "raw_prob": 0.357923
+        },
+        {
+          "species_code": "bladro1",
+          "common_name": "Black Drongo",
+          "scientific_name": "Dicrurus macrocercus",
+          "calibrated_prob": 0.232212,
+          "raw_prob": 0.214886
+        }
+      ],
+      "calibrated_confidence": 0.393894,
+      "raw_confidence": 0.417369,
+      "margin_top1_vs_top2": 0.045346,
+      "entropy": 1.198975,
+      "normalized_entropy": 0.520708,
+      "raw_logits": [
+        -0.527637,
+        -1.037847,
+        -9.233726,
+        -10.773187,
+        -8.557801,
+        -0.373987,
+        -6.03176,
+        -6.336276,
+        -6.851186,
+        -4.542311
+      ],
+      "embedding_dim": 1280,
+      "embedding": null,
+      "nearest_prototype_species": "bladro1",
+      "max_prototype_cosine_similarity": 0.718617,
+      "prototype_cosine_distance": 0.281383,
+      "predicted_class_cosine_distance": 0.281881,
+      "audio_segment_stats": null,
+      "quality": {
+        "decoding_status": "OK",
+        "severity": "CAUTION",
+        "flags": [
+          "BLURRY_LAPLACIAN_LT_100"
+        ],
+        "metrics": {
+          "width": 1000,
+          "height": 1024,
+          "aspect_ratio": 0.9766,
+          "resolution_px": 1024000,
+          "brightness_mean": 139.06,
+          "contrast_std": 36.52,
+          "blur_laplacian_var": 58.12
+        }
+      },
+      "temperature_used": 1.25628,
+      "latency_ms": 64.5,
+      "checkpoint_path": "models/trained/image_baseline/best_model.pt",
+      "error_message": null
+    },
+    "audio_evidence": null,
+    "image_open_set": {
+      "modality": "image",
+      "assessment": "AMBIGUOUS",
+      "novelty_score": 0.617643,
+      "confidence_uncertainty": 0.606106,
+      "entropy_component": 0.520708,
+      "prototype_distance_component": 0.700067,
+      "calibrated_confidence": 0.393894,
+      "margin_top1_vs_top2": 0.045346,
+      "prototype_cosine_distance": 0.281383,
+      "thresholds_used": {
+        "temperature": 1.25628,
+        "prototype_file": "models/open_set/image_prototypes.npz",
+        "train_prototype_counts": {
+          "asikoe2": 105,
+          "bladro1": 103,
+          "blhori1": 105,
+          "comior1": 105,
+          "gybpri1": 101,
+          "houcro1": 103,
+          "putbab1": 105,
+          "ruftre2": 105,
+          "tibfly3": 105,
+          "whtkin2": 105
+        },
+        "validation_samples": 231,
+        "validation_distance_quantiles": {
+          "p50": 0.271643,
+          "p85": 0.369413,
+          "p90": 0.401937,
+          "p95": 0.450729
+        },
+        "distance_scale": 0.401937,
+        "known_conf_min": 0.65,
+        "known_margin_min": 0.2,
+        "known_novelty_max": 0.5116,
+        "known_dist_max": 0.4019,
+        "unfam_novelty_min": 0.5878,
+        "unfam_dist_min": 0.3442,
+        "unfam_extreme_dist_min": 0.4507,
+        "noise_cues": {
+          "empty_brightness_min": 12.0,
+          "empty_brightness_max": 248.0,
+          "empty_contrast_min": 10.0,
+          "empty_blur_min": 12.0
+        },
+        "noise_validation_reference": {}
+      },
+      "reasons": [
+        "Uncertain known-species separation (conf=0.394, margin=0.045, ent_norm=0.521) without exceeding unfamiliar prototype distance threshold (0.2814 < 0.3442)."
+      ]
+    },
+    "audio_open_set": null,
+    "ecological_plausibility": {
+      "species_code": "houcro1",
+      "interpretation": "SUPPORTED",
+      "geographic_support": "SUPPORTED",
+      "seasonal_support": "SUPPORTED",
+      "elevation_compatibility": "NOT_PROVIDED",
+      "habitat_support": "NOT_PROVIDED",
+      "reference_sample_size": 1333,
+      "data_completeness": {
+        "coordinates_pct": 100.0,
+        "observation_date_pct": 100.0,
+        "month_pct": 100.0,
+        "elevation_pct": 0.0,
+        "habitat_pct": 0.45,
+        "coordinate_uncertainty_pct": 32.71
+      },
+      "supporting_evidence": [
+        "32 cleaned GBIF reference records occur within ~0.75 deg (Nilgiris_bbox=False, WesternGhats_bbox=True).",
+        "Month 3 has verified presence (6 record(s)) and strong quarterly coverage (Q1: 326/1333, 24.5%); low single-month share reflects Phase 3C quarterly GBIF sampling concentration rather than true seasonal absence."
+      ],
+      "limitations": [
+        "Occurrence counts reflect GBIF/citizen-science observation density, not true population abundance.",
+        "Absence of occurrence records in a region or month does not prove biological absence.",
+        "Elevation and habitat metadata are preserved only where recorded and are frequently unpopulated in GBIF citizen records.",
+        "Nilgiris and Western Ghats counts use bounding-box approximations rather than official polygon boundaries.",
+        "GBIF seasonal extract is heavily concentrated in Jan/Apr/Jul/Oct due to reproducible quarterly quota sampling."
+      ]
+    },
+    "evidence_agreement": "SINGLE_MODALITY_IMAGE_ONLY",
+    "investigation_priority": "MEDIUM",
+    "explanation": "Assessment=AMBIGUOUS (Priority=MEDIUM, agreement=SINGLE_MODALITY_IMAGE_ONLY). Leading candidate is House Crow (confidence=0.394) with unresolved uncertainty requiring verification. Image evidence: top1=houcro1 (0.394, margin=0.045, cos_dist=0.2814, open_set=AMBIGUOUS, quality=CAUTION). Audio evidence: not provided. Ecological plausibility (houcro1): SUPPORTED (geographic=SUPPORTED, seasonal=SUPPORTED, reference_n=1333); missing GBIF/habitat fields are preserved as insufficient evidence. Fusion notes: Operating in SINGLE_MODALITY_IMAGE_ONLY; counterpart modality was not supplied. Recommended next action: REQUEST_COMPLEMENTARY_MODALITY_OR_SEGMENT_REVIEW.",
+    "explanation_source": "deterministic_evidence_engine_v1",
+    "recommended_next_action": "REQUEST_COMPLEMENTARY_MODALITY_OR_SEGMENT_REVIEW",
+    "model_and_threshold_provenance": {
+      "device": "cuda",
+      "image_checkpoint": "models/trained/image_baseline/best_model.pt",
+      "audio_checkpoint": "models/trained/audio_baseline/best_model.pt",
+      "calibration_config": "models/calibrated/calibration_config.json",
+      "image_temperature": 1.25628,
+      "audio_temperature": 2.33808,
+      "open_set_thresholds_config": "configs/open_set_thresholds.json",
+      "ecology_profiles_source": "datasets/metadata/known_ecological_profiles.json",
+      "unfamiliar_profiles_blocked": true,
+      "adaption_ai_connected": false
+    },
+    "warnings": [
+      "Single-modality inference (image only)."
+    ]
+  },
+  "2_audio_only_known": {
+    "observation_id": "demo_aud_only",
+    "assessment": "NOISE",
+    "candidate_species": "asikoe2",
+    "common_name": "Asian Koel",
+    "scientific_name": "Eudynamys scolopaceus",
+    "top3_per_modality": {
+      "audio": [
+        {
+          "species_code": "asikoe2",
+          "common_name": "Asian Koel",
+          "scientific_name": "Eudynamys scolopaceus",
+          "calibrated_prob": 0.787613,
+          "raw_prob": 0.99474
+        },
+        {
+          "species_code": "whtkin2",
+          "common_name": "White-throated Kingfisher",
+          "scientific_name": "Halcyon smyrnensis",
+          "calibrated_prob": 0.053531,
+          "raw_prob": 0.001851
+        },
+        {
+          "species_code": "houcro1",
+          "common_name": "House Crow",
+          "scientific_name": "Corvus splendens",
+          "calibrated_prob": 0.052102,
+          "raw_prob": 0.001738
+        }
+      ]
+    },
+    "confidence": 0.7876,
+    "uncertainty_entropy": 0.8916,
+    "uncertainty_margin": 0.7341,
+    "image_evidence": null,
+    "audio_evidence": {
+      "modality": "audio",
+      "status": "OK",
+      "source_path": "D:\\ooty hacks\\datasets\\raw\\audio\\known\\asikoe2\\XC163887.ogg",
+      "predicted_species": "asikoe2",
+      "common_name": "Asian Koel",
+      "scientific_name": "Eudynamys scolopaceus",
+      "top3_predictions": [
+        {
+          "species_code": "asikoe2",
+          "common_name": "Asian Koel",
+          "scientific_name": "Eudynamys scolopaceus",
+          "calibrated_prob": 0.787613,
+          "raw_prob": 0.99474
+        },
+        {
+          "species_code": "whtkin2",
+          "common_name": "White-throated Kingfisher",
+          "scientific_name": "Halcyon smyrnensis",
+          "calibrated_prob": 0.053531,
+          "raw_prob": 0.001851
+        },
+        {
+          "species_code": "houcro1",
+          "common_name": "House Crow",
+          "scientific_name": "Corvus splendens",
+          "calibrated_prob": 0.052102,
+          "raw_prob": 0.001738
+        }
+      ],
+      "calibrated_confidence": 0.787613,
+      "raw_confidence": 0.99474,
+      "margin_top1_vs_top2": 0.734082,
+      "entropy": 0.891608,
+      "normalized_entropy": 0.38722,
+      "raw_logits": [
+        5.179726,
+        -2.435067,
+        -2.552872,
+        -2.035803,
+        -12.929457,
+        -1.170027,
+        -8.623872,
+        -6.614651,
+        -7.148871,
+        -1.106785
+      ],
+      "embedding_dim": 1280,
+      "embedding": null,
+      "nearest_prototype_species": "whtkin2",
+      "max_prototype_cosine_similarity": 0.812678,
+      "prototype_cosine_distance": 0.187322,
+      "predicted_class_cosine_distance": 0.197639,
+      "audio_segment_stats": {
+        "total_segments": 3,
+        "usable_non_silent_segments": 3,
+        "silent_segments": 0,
+        "segment_agreement_ratio": 1.0,
+        "segment_disagreement_score": 0.0,
+        "segment_mean_entropy": 1.07761,
+        "segment_unique_top1_classes": 1,
+        "has_segment_disagreement": false
+      },
+      "quality": {
+        "decoding_status": "OK",
+        "severity": "OK",
+        "flags": [],
+        "metrics": {
+          "duration_sec": 11.568,
+          "sample_rate": 32000,
+          "channels": 1,
+          "rms_energy": 0.058821,
+          "peak_amplitude": 0.302182,
+          "silence_pct": 0.0,
+          "clipping_pct": 0.0,
+          "spectral_centroid_hz": 604.77,
+          "spectral_bandwidth_hz": 1846.58,
+          "spectral_flatness_mean": 0.00851
+        }
+      },
+      "temperature_used": 2.33808,
+      "latency_ms": 139.51,
+      "checkpoint_path": "models/trained/audio_baseline/best_model.pt",
+      "error_message": null
+    },
+    "image_open_set": null,
+    "audio_open_set": {
+      "modality": "audio",
+      "assessment": "NOISE",
+      "novelty_score": 0.541674,
+      "confidence_uncertainty": 0.212387,
+      "entropy_component": 0.38722,
+      "prototype_distance_component": 1.028326,
+      "calibrated_confidence": 0.787613,
+      "margin_top1_vs_top2": 0.734082,
+      "prototype_cosine_distance": 0.187322,
+      "thresholds_used": {
+        "temperature": 2.33808,
+        "prototype_file": "models/open_set/audio_prototypes.npz",
+        "train_prototype_counts": {
+          "asikoe2": 192,
+          "bladro1": 84,
+          "blhori1": 97,
+          "comior1": 106,
+          "gybpri1": 72,
+          "houcro1": 96,
+          "putbab1": 110,
+          "ruftre2": 89,
+          "tibfly3": 59,
+          "whtkin2": 104
+        },
+        "validation_samples": 239,
+        "validation_distance_quantiles": {
+          "p50": 0.105468,
+          "p85": 0.161581,
+          "p90": 0.182162,
+          "p95": 0.206657
+        },
+        "distance_scale": 0.182162,
+        "known_conf_min": 0.6,
+        "known_margin_min": 0.15,
+        "known_novelty_max": 0.5735,
+        "known_dist_max": 0.1822,
+        "unfam_novelty_min": 0.6325,
+        "unfam_dist_min": 0.1526,
+        "unfam_extreme_dist_min": 0.2067,
+        "noise_cues": {
+          "near_silent_silence_pct": 85.0,
+          "near_silent_rms_max": 0.0025,
+          "broadband_flatness_min": 0.0642,
+          "low_centroid_hz_max": 1347.97,
+          "noise_conf_ceiling": 0.72,
+          "noise_dist_min": 0.1616
+        },
+        "noise_validation_reference": {
+          "n_nonbird_val": 368,
+          "bird_val_centroid_p10_hz": 1404.14,
+          "bird_val_flatness_p90": 0.07557
+        }
+      },
+      "reasons": [
+        "Acoustic noise signature (spectral_centroid=604.8 Hz, flatness=0.0085) paired with out-of-cluster distance (0.1873) / low confidence (0.788)."
+      ]
+    },
+    "ecological_plausibility": {
+      "species_code": "asikoe2",
+      "interpretation": "SUPPORTED",
+      "geographic_support": "SUPPORTED",
+      "seasonal_support": "SUPPORTED",
+      "elevation_compatibility": "NOT_PROVIDED",
+      "habitat_support": "NOT_PROVIDED",
+      "reference_sample_size": 1247,
+      "data_completeness": {
+        "coordinates_pct": 100.0,
+        "observation_date_pct": 100.0,
+        "month_pct": 100.0,
+        "elevation_pct": 0.0,
+        "habitat_pct": 0.08,
+        "coordinate_uncertainty_pct": 30.79
+      },
+      "supporting_evidence": [
+        "416 cleaned GBIF reference records occur within ~0.75 deg (Nilgiris_bbox=True, WesternGhats_bbox=True).",
+        "Month 4 accounts for 307/1247 (24.6%) dated reference records."
+      ],
+      "limitations": [
+        "Occurrence counts reflect GBIF/citizen-science observation density, not true population abundance.",
+        "Absence of occurrence records in a region or month does not prove biological absence.",
+        "Elevation and habitat metadata are preserved only where recorded and are frequently unpopulated in GBIF citizen records.",
+        "Nilgiris and Western Ghats counts use bounding-box approximations rather than official polygon boundaries."
+      ]
+    },
+    "evidence_agreement": "SINGLE_MODALITY_AUDIO_ONLY",
+    "investigation_priority": "LOW",
+    "explanation": "Assessment=NOISE (Priority=LOW). Acoustic/signal evidence indicates environmental or non-biological background interference rather than a target avian call. Image evidence: not provided. Audio evidence: top1=asikoe2 (0.788, margin=0.734, cos_dist=0.1873, open_set=NOISE, quality=OK, usable_segments=3, seg_disagree=0.00). Ecological plausibility (asikoe2): SUPPORTED (geographic=SUPPORTED, seasonal=SUPPORTED, reference_n=1247); missing GBIF/habitat fields are preserved as insufficient evidence. Fusion notes: Operating in SINGLE_MODALITY_AUDIO_ONLY; counterpart modality was not supplied. Recommended next action: ARCHIVE_AS_ENVIRONMENTAL_NOISE_AND_EXCLUDE_FROM_SPECIES_COUNTS.",
+    "explanation_source": "deterministic_evidence_engine_v1",
+    "recommended_next_action": "ARCHIVE_AS_ENVIRONMENTAL_NOISE_AND_EXCLUDE_FROM_SPECIES_COUNTS",
+    "model_and_threshold_provenance": {
+      "device": "cuda",
+      "image_checkpoint": "models/trained/image_baseline/best_model.pt",
+      "audio_checkpoint": "models/trained/audio_baseline/best_model.pt",
+      "calibration_config": "models/calibrated/calibration_config.json",
+      "image_temperature": 1.25628,
+      "audio_temperature": 2.33808,
+      "open_set_thresholds_config": "configs/open_set_thresholds.json",
+      "ecology_profiles_source": "datasets/metadata/known_ecological_profiles.json",
+      "unfamiliar_profiles_blocked": true,
+      "adaption_ai_connected": false
+    },
+    "warnings": [
+      "Single-modality inference (audio only)."
+    ]
+  },
+  "3_multimodal_agreeing_known": {
+    "observation_id": "demo_mm_agree",
+    "assessment": "AMBIGUOUS",
+    "candidate_species": "houcro1",
+    "common_name": "House Crow",
+    "scientific_name": "Corvus splendens",
+    "top3_per_modality": {
+      "image": [
+        {
+          "species_code": "houcro1",
+          "common_name": "House Crow",
+          "scientific_name": "Corvus splendens",
+          "calibrated_prob": 0.393894,
+          "raw_prob": 0.417369
+        },
+        {
+          "species_code": "asikoe2",
+          "common_name": "Asian Koel",
+          "scientific_name": "Eudynamys scolopaceus",
+          "calibrated_prob": 0.348548,
+          "raw_prob": 0.357923
+        },
+        {
+          "species_code": "bladro1",
+          "common_name": "Black Drongo",
+          "scientific_name": "Dicrurus macrocercus",
+          "calibrated_prob": 0.232212,
+          "raw_prob": 0.214886
+        }
+      ],
+      "audio": [
+        {
+          "species_code": "asikoe2",
+          "common_name": "Asian Koel",
+          "scientific_name": "Eudynamys scolopaceus",
+          "calibrated_prob": 0.787613,
+          "raw_prob": 0.99474
+        },
+        {
+          "species_code": "whtkin2",
+          "common_name": "White-throated Kingfisher",
+          "scientific_name": "Halcyon smyrnensis",
+          "calibrated_prob": 0.053531,
+          "raw_prob": 0.001851
+        },
+        {
+          "species_code": "houcro1",
+          "common_name": "House Crow",
+          "scientific_name": "Corvus splendens",
+          "calibrated_prob": 0.052102,
+          "raw_prob": 0.001738
+        }
+      ]
+    },
+    "confidence": 0.3939,
+    "uncertainty_entropy": 1.199,
+    "uncertainty_margin": 0.0453,
+    "image_evidence": {
+      "modality": "image",
+      "status": "OK",
+      "source_path": "D:\\ooty hacks\\datasets\\raw\\images\\known\\asikoe2\\inat_149898026_258373110.jpeg",
+      "predicted_species": "houcro1",
+      "common_name": "House Crow",
+      "scientific_name": "Corvus splendens",
+      "top3_predictions": [
+        {
+          "species_code": "houcro1",
+          "common_name": "House Crow",
+          "scientific_name": "Corvus splendens",
+          "calibrated_prob": 0.393894,
+          "raw_prob": 0.417369
+        },
+        {
+          "species_code": "asikoe2",
+          "common_name": "Asian Koel",
+          "scientific_name": "Eudynamys scolopaceus",
+          "calibrated_prob": 0.348548,
+          "raw_prob": 0.357923
+        },
+        {
+          "species_code": "bladro1",
+          "common_name": "Black Drongo",
+          "scientific_name": "Dicrurus macrocercus",
+          "calibrated_prob": 0.232212,
+          "raw_prob": 0.214886
+        }
+      ],
+      "calibrated_confidence": 0.393894,
+      "raw_confidence": 0.417369,
+      "margin_top1_vs_top2": 0.045346,
+      "entropy": 1.198975,
+      "normalized_entropy": 0.520708,
+      "raw_logits": [
+        -0.527637,
+        -1.037847,
+        -9.233726,
+        -10.773187,
+        -8.557801,
+        -0.373987,
+        -6.03176,
+        -6.336276,
+        -6.851186,
+        -4.542311
+      ],
+      "embedding_dim": 1280,
+      "embedding": null,
+      "nearest_prototype_species": "bladro1",
+      "max_prototype_cosine_similarity": 0.718617,
+      "prototype_cosine_distance": 0.281383,
+      "predicted_class_cosine_distance": 0.281881,
+      "audio_segment_stats": null,
+      "quality": {
+        "decoding_status": "OK",
+        "severity": "CAUTION",
+        "flags": [
+          "BLURRY_LAPLACIAN_LT_100"
+        ],
+        "metrics": {
+          "width": 1000,
+          "height": 1024,
+          "aspect_ratio": 0.9766,
+          "resolution_px": 1024000,
+          "brightness_mean": 139.06,
+          "contrast_std": 36.52,
+          "blur_laplacian_var": 58.12
+        }
+      },
+      "temperature_used": 1.25628,
+      "latency_ms": 82.43,
+      "checkpoint_path": "models/trained/image_baseline/best_model.pt",
+      "error_message": null
+    },
+    "audio_evidence": {
+      "modality": "audio",
+      "status": "OK",
+      "source_path": "D:\\ooty hacks\\datasets\\raw\\audio\\known\\asikoe2\\XC163887.ogg",
+      "predicted_species": "asikoe2",
+      "common_name": "Asian Koel",
+      "scientific_name": "Eudynamys scolopaceus",
+      "top3_predictions": [
+        {
+          "species_code": "asikoe2",
+          "common_name": "Asian Koel",
+          "scientific_name": "Eudynamys scolopaceus",
+          "calibrated_prob": 0.787613,
+          "raw_prob": 0.99474
+        },
+        {
+          "species_code": "whtkin2",
+          "common_name": "White-throated Kingfisher",
+          "scientific_name": "Halcyon smyrnensis",
+          "calibrated_prob": 0.053531,
+          "raw_prob": 0.001851
+        },
+        {
+          "species_code": "houcro1",
+          "common_name": "House Crow",
+          "scientific_name": "Corvus splendens",
+          "calibrated_prob": 0.052102,
+          "raw_prob": 0.001738
+        }
+      ],
+      "calibrated_confidence": 0.787613,
+      "raw_confidence": 0.99474,
+      "margin_top1_vs_top2": 0.734082,
+      "entropy": 0.891608,
+      "normalized_entropy": 0.38722,
+      "raw_logits": [
+        5.179726,
+        -2.435067,
+        -2.552872,
+        -2.035803,
+        -12.929457,
+        -1.170027,
+        -8.623872,
+        -6.614651,
+        -7.148871,
+        -1.106785
+      ],
+      "embedding_dim": 1280,
+      "embedding": null,
+      "nearest_prototype_species": "whtkin2",
+      "max_prototype_cosine_similarity": 0.812678,
+      "prototype_cosine_distance": 0.187322,
+      "predicted_class_cosine_distance": 0.197639,
+      "audio_segment_stats": {
+        "total_segments": 3,
+        "usable_non_silent_segments": 3,
+        "silent_segments": 0,
+        "segment_agreement_ratio": 1.0,
+        "segment_disagreement_score": 0.0,
+        "segment_mean_entropy": 1.07761,
+        "segment_unique_top1_classes": 1,
+        "has_segment_disagreement": false
+      },
+      "quality": {
+        "decoding_status": "OK",
+        "severity": "OK",
+        "flags": [],
+        "metrics": {
+          "duration_sec": 11.568,
+          "sample_rate": 32000,
+          "channels": 1,
+          "rms_energy": 0.058821,
+          "peak_amplitude": 0.302182,
+          "silence_pct": 0.0,
+          "clipping_pct": 0.0,
+          "spectral_centroid_hz": 604.77,
+          "spectral_bandwidth_hz": 1846.58,
+          "spectral_flatness_mean": 0.00851
+        }
+      },
+      "temperature_used": 2.33808,
+      "latency_ms": 144.79,
+      "checkpoint_path": "models/trained/audio_baseline/best_model.pt",
+      "error_message": null
+    },
+    "image_open_set": {
+      "modality": "image",
+      "assessment": "AMBIGUOUS",
+      "novelty_score": 0.617643,
+      "confidence_uncertainty": 0.606106,
+      "entropy_component": 0.520708,
+      "prototype_distance_component": 0.700067,
+      "calibrated_confidence": 0.393894,
+      "margin_top1_vs_top2": 0.045346,
+      "prototype_cosine_distance": 0.281383,
+      "thresholds_used": {
+        "temperature": 1.25628,
+        "prototype_file": "models/open_set/image_prototypes.npz",
+        "train_prototype_counts": {
+          "asikoe2": 105,
+          "bladro1": 103,
+          "blhori1": 105,
+          "comior1": 105,
+          "gybpri1": 101,
+          "houcro1": 103,
+          "putbab1": 105,
+          "ruftre2": 105,
+          "tibfly3": 105,
+          "whtkin2": 105
+        },
+        "validation_samples": 231,
+        "validation_distance_quantiles": {
+          "p50": 0.271643,
+          "p85": 0.369413,
+          "p90": 0.401937,
+          "p95": 0.450729
+        },
+        "distance_scale": 0.401937,
+        "known_conf_min": 0.65,
+        "known_margin_min": 0.2,
+        "known_novelty_max": 0.5116,
+        "known_dist_max": 0.4019,
+        "unfam_novelty_min": 0.5878,
+        "unfam_dist_min": 0.3442,
+        "unfam_extreme_dist_min": 0.4507,
+        "noise_cues": {
+          "empty_brightness_min": 12.0,
+          "empty_brightness_max": 248.0,
+          "empty_contrast_min": 10.0,
+          "empty_blur_min": 12.0
+        },
+        "noise_validation_reference": {}
+      },
+      "reasons": [
+        "Uncertain known-species separation (conf=0.394, margin=0.045, ent_norm=0.521) without exceeding unfamiliar prototype distance threshold (0.2814 < 0.3442)."
+      ]
+    },
+    "audio_open_set": {
+      "modality": "audio",
+      "assessment": "NOISE",
+      "novelty_score": 0.541674,
+      "confidence_uncertainty": 0.212387,
+      "entropy_component": 0.38722,
+      "prototype_distance_component": 1.028326,
+      "calibrated_confidence": 0.787613,
+      "margin_top1_vs_top2": 0.734082,
+      "prototype_cosine_distance": 0.187322,
+      "thresholds_used": {
+        "temperature": 2.33808,
+        "prototype_file": "models/open_set/audio_prototypes.npz",
+        "train_prototype_counts": {
+          "asikoe2": 192,
+          "bladro1": 84,
+          "blhori1": 97,
+          "comior1": 106,
+          "gybpri1": 72,
+          "houcro1": 96,
+          "putbab1": 110,
+          "ruftre2": 89,
+          "tibfly3": 59,
+          "whtkin2": 104
+        },
+        "validation_samples": 239,
+        "validation_distance_quantiles": {
+          "p50": 0.105468,
+          "p85": 0.161581,
+          "p90": 0.182162,
+          "p95": 0.206657
+        },
+        "distance_scale": 0.182162,
+        "known_conf_min": 0.6,
+        "known_margin_min": 0.15,
+        "known_novelty_max": 0.5735,
+        "known_dist_max": 0.1822,
+        "unfam_novelty_min": 0.6325,
+        "unfam_dist_min": 0.1526,
+        "unfam_extreme_dist_min": 0.2067,
+        "noise_cues": {
+          "near_silent_silence_pct": 85.0,
+          "near_silent_rms_max": 0.0025,
+          "broadband_flatness_min": 0.0642,
+          "low_centroid_hz_max": 1347.97,
+          "noise_conf_ceiling": 0.72,
+          "noise_dist_min": 0.1616
+        },
+        "noise_validation_reference": {
+          "n_nonbird_val": 368,
+          "bird_val_centroid_p10_hz": 1404.14,
+          "bird_val_flatness_p90": 0.07557
+        }
+      },
+      "reasons": [
+        "Acoustic noise signature (spectral_centroid=604.8 Hz, flatness=0.0085) paired with out-of-cluster distance (0.1873) / low confidence (0.788)."
+      ]
+    },
+    "ecological_plausibility": {
+      "species_code": "houcro1",
+      "interpretation": "SUPPORTED",
+      "geographic_support": "SUPPORTED",
+      "seasonal_support": "SUPPORTED",
+      "elevation_compatibility": "NOT_PROVIDED",
+      "habitat_support": "NOT_PROVIDED",
+      "reference_sample_size": 1333,
+      "data_completeness": {
+        "coordinates_pct": 100.0,
+        "observation_date_pct": 100.0,
+        "month_pct": 100.0,
+        "elevation_pct": 0.0,
+        "habitat_pct": 0.45,
+        "coordinate_uncertainty_pct": 32.71
+      },
+      "supporting_evidence": [
+        "422 cleaned GBIF reference records occur within ~0.75 deg (Nilgiris_bbox=True, WesternGhats_bbox=True).",
+        "Month 4 accounts for 319/1333 (23.9%) dated reference records."
+      ],
+      "limitations": [
+        "Occurrence counts reflect GBIF/citizen-science observation density, not true population abundance.",
+        "Absence of occurrence records in a region or month does not prove biological absence.",
+        "Elevation and habitat metadata are preserved only where recorded and are frequently unpopulated in GBIF citizen records.",
+        "Nilgiris and Western Ghats counts use bounding-box approximations rather than official polygon boundaries."
+      ]
+    },
+    "evidence_agreement": "IMAGE_VALID_AUDIO_NON_BIOLOGICAL",
+    "investigation_priority": "MEDIUM",
+    "explanation": "Assessment=AMBIGUOUS (Priority=MEDIUM, agreement=IMAGE_VALID_AUDIO_NON_BIOLOGICAL). Leading candidate is House Crow (confidence=0.394) with unresolved uncertainty requiring verification. Image evidence: top1=houcro1 (0.394, margin=0.045, cos_dist=0.2814, open_set=AMBIGUOUS, quality=CAUTION). Audio evidence: top1=asikoe2 (0.788, margin=0.734, cos_dist=0.1873, open_set=NOISE, quality=OK, usable_segments=3, seg_disagree=0.00). Ecological plausibility (houcro1): SUPPORTED (geographic=SUPPORTED, seasonal=SUPPORTED, reference_n=1333); missing GBIF/habitat fields are preserved as insufficient evidence. Fusion notes: Audio modality classified as NOISE; relying on valid image evidence (houcro1, AMBIGUOUS). Recommended next action: REQUEST_COMPLEMENTARY_MODALITY_OR_SEGMENT_REVIEW.",
+    "explanation_source": "deterministic_evidence_engine_v1",
+    "recommended_next_action": "REQUEST_COMPLEMENTARY_MODALITY_OR_SEGMENT_REVIEW",
+    "model_and_threshold_provenance": {
+      "device": "cuda",
+      "image_checkpoint": "models/trained/image_baseline/best_model.pt",
+      "audio_checkpoint": "models/trained/audio_baseline/best_model.pt",
+      "calibration_config": "models/calibrated/calibration_config.json",
+      "image_temperature": 1.25628,
+      "audio_temperature": 2.33808,
+      "open_set_thresholds_config": "configs/open_set_thresholds.json",
+      "ecology_profiles_source": "datasets/metadata/known_ecological_profiles.json",
+      "unfamiliar_profiles_blocked": true,
+      "adaption_ai_connected": false
+    },
+    "warnings": []
+  },
+  "4_multimodal_disagreeing_conflict": {
+    "observation_id": "demo_mm_conflict",
+    "assessment": "AMBIGUOUS",
+    "candidate_species": "bladro1",
+    "common_name": "Black Drongo",
+    "scientific_name": "Dicrurus macrocercus",
+    "top3_per_modality": {
+      "image": [
+        {
+          "species_code": "houcro1",
+          "common_name": "House Crow",
+          "scientific_name": "Corvus splendens",
+          "calibrated_prob": 0.393894,
+          "raw_prob": 0.417369
+        },
+        {
+          "species_code": "asikoe2",
+          "common_name": "Asian Koel",
+          "scientific_name": "Eudynamys scolopaceus",
+          "calibrated_prob": 0.348548,
+          "raw_prob": 0.357923
+        },
+        {
+          "species_code": "bladro1",
+          "common_name": "Black Drongo",
+          "scientific_name": "Dicrurus macrocercus",
+          "calibrated_prob": 0.232212,
+          "raw_prob": 0.214886
+        }
+      ],
+      "audio": [
+        {
+          "species_code": "bladro1",
+          "common_name": "Black Drongo",
+          "scientific_name": "Dicrurus macrocercus",
+          "calibrated_prob": 0.947343,
+          "raw_prob": 0.999302
+        },
+        {
+          "species_code": "blhori1",
+          "common_name": "Black-hooded Oriole",
+          "scientific_name": "Oriolus xanthornus",
+          "calibrated_prob": 0.042165,
+          "raw_prob": 0.000691
+        },
+        {
+          "species_code": "comior1",
+          "common_name": "Common Iora",
+          "scientific_name": "Aegithina tiphia",
+          "calibrated_prob": 0.005064,
+          "raw_prob": 5e-06
+        }
+      ]
+    },
+    "confidence": 0.9473,
+    "uncertainty_entropy": 1.199,
+    "uncertainty_margin": 0.0,
+    "image_evidence": {
+      "modality": "image",
+      "status": "OK",
+      "source_path": "D:\\ooty hacks\\datasets\\raw\\images\\known\\asikoe2\\inat_149898026_258373110.jpeg",
+      "predicted_species": "houcro1",
+      "common_name": "House Crow",
+      "scientific_name": "Corvus splendens",
+      "top3_predictions": [
+        {
+          "species_code": "houcro1",
+          "common_name": "House Crow",
+          "scientific_name": "Corvus splendens",
+          "calibrated_prob": 0.393894,
+          "raw_prob": 0.417369
+        },
+        {
+          "species_code": "asikoe2",
+          "common_name": "Asian Koel",
+          "scientific_name": "Eudynamys scolopaceus",
+          "calibrated_prob": 0.348548,
+          "raw_prob": 0.357923
+        },
+        {
+          "species_code": "bladro1",
+          "common_name": "Black Drongo",
+          "scientific_name": "Dicrurus macrocercus",
+          "calibrated_prob": 0.232212,
+          "raw_prob": 0.214886
+        }
+      ],
+      "calibrated_confidence": 0.393894,
+      "raw_confidence": 0.417369,
+      "margin_top1_vs_top2": 0.045346,
+      "entropy": 1.198975,
+      "normalized_entropy": 0.520708,
+      "raw_logits": [
+        -0.527637,
+        -1.037847,
+        -9.233726,
+        -10.773187,
+        -8.557801,
+        -0.373987,
+        -6.03176,
+        -6.336276,
+        -6.851186,
+        -4.542311
+      ],
+      "embedding_dim": 1280,
+      "embedding": null,
+      "nearest_prototype_species": "bladro1",
+      "max_prototype_cosine_similarity": 0.718617,
+      "prototype_cosine_distance": 0.281383,
+      "predicted_class_cosine_distance": 0.281881,
+      "audio_segment_stats": null,
+      "quality": {
+        "decoding_status": "OK",
+        "severity": "CAUTION",
+        "flags": [
+          "BLURRY_LAPLACIAN_LT_100"
+        ],
+        "metrics": {
+          "width": 1000,
+          "height": 1024,
+          "aspect_ratio": 0.9766,
+          "resolution_px": 1024000,
+          "brightness_mean": 139.06,
+          "contrast_std": 36.52,
+          "blur_laplacian_var": 58.12
+        }
+      },
+      "temperature_used": 1.25628,
+      "latency_ms": 75.51,
+      "checkpoint_path": "models/trained/image_baseline/best_model.pt",
+      "error_message": null
+    },
+    "audio_evidence": {
+      "modality": "audio",
+      "status": "OK",
+      "source_path": "D:\\ooty hacks\\datasets\\raw\\audio\\known\\bladro1\\XC149038.ogg",
+      "predicted_species": "bladro1",
+      "common_name": "Black Drongo",
+      "scientific_name": "Dicrurus macrocercus",
+      "top3_predictions": [
+        {
+          "species_code": "bladro1",
+          "common_name": "Black Drongo",
+          "scientific_name": "Dicrurus macrocercus",
+          "calibrated_prob": 0.947343,
+          "raw_prob": 0.999302
+        },
+        {
+          "species_code": "blhori1",
+          "common_name": "Black-hooded Oriole",
+          "scientific_name": "Oriolus xanthornus",
+          "calibrated_prob": 0.042165,
+          "raw_prob": 0.000691
+        },
+        {
+          "species_code": "comior1",
+          "common_name": "Common Iora",
+          "scientific_name": "Aegithina tiphia",
+          "calibrated_prob": 0.005064,
+          "raw_prob": 5e-06
+        }
+      ],
+      "calibrated_confidence": 0.947343,
+      "raw_confidence": 0.999302,
+      "margin_top1_vs_top2": 0.905178,
+      "entropy": 0.246059,
+      "normalized_entropy": 0.106862,
+      "raw_logits": [
+        1.260745,
+        14.316729,
+        7.040443,
+        2.085128,
+        -13.756128,
+        -5.356289,
+        -4.68235,
+        -2.19999,
+        -4.014349,
+        -5.592763
+      ],
+      "embedding_dim": 1280,
+      "embedding": null,
+      "nearest_prototype_species": "blhori1",
+      "max_prototype_cosine_similarity": 0.913827,
+      "prototype_cosine_distance": 0.086173,
+      "predicted_class_cosine_distance": 0.08668,
+      "audio_segment_stats": {
+        "total_segments": 27,
+        "usable_non_silent_segments": 27,
+        "silent_segments": 0,
+        "segment_agreement_ratio": 0.851852,
+        "segment_disagreement_score": 0.148148,
+        "segment_mean_entropy": 0.44336,
+        "segment_unique_top1_classes": 2,
+        "has_segment_disagreement": true
+      },
+      "quality": {
+        "decoding_status": "OK",
+        "severity": "OK",
+        "flags": [],
+        "metrics": {
+          "duration_sec": 131.1869,
+          "sample_rate": 32000,
+          "channels": 1,
+          "rms_energy": 0.039205,
+          "peak_amplitude": 0.655387,
+          "silence_pct": 0.0,
+          "clipping_pct": 0.0,
+          "spectral_centroid_hz": 3333.04,
+          "spectral_bandwidth_hz": 1285.88,
+          "spectral_flatness_mean": 0.34661
+        }
+      },
+      "temperature_used": 2.33808,
+      "latency_ms": 1253.19,
+      "checkpoint_path": "models/trained/audio_baseline/best_model.pt",
+      "error_message": null
+    },
+    "image_open_set": {
+      "modality": "image",
+      "assessment": "AMBIGUOUS",
+      "novelty_score": 0.617643,
+      "confidence_uncertainty": 0.606106,
+      "entropy_component": 0.520708,
+      "prototype_distance_component": 0.700067,
+      "calibrated_confidence": 0.393894,
+      "margin_top1_vs_top2": 0.045346,
+      "prototype_cosine_distance": 0.281383,
+      "thresholds_used": {
+        "temperature": 1.25628,
+        "prototype_file": "models/open_set/image_prototypes.npz",
+        "train_prototype_counts": {
+          "asikoe2": 105,
+          "bladro1": 103,
+          "blhori1": 105,
+          "comior1": 105,
+          "gybpri1": 101,
+          "houcro1": 103,
+          "putbab1": 105,
+          "ruftre2": 105,
+          "tibfly3": 105,
+          "whtkin2": 105
+        },
+        "validation_samples": 231,
+        "validation_distance_quantiles": {
+          "p50": 0.271643,
+          "p85": 0.369413,
+          "p90": 0.401937,
+          "p95": 0.450729
+        },
+        "distance_scale": 0.401937,
+        "known_conf_min": 0.65,
+        "known_margin_min": 0.2,
+        "known_novelty_max": 0.5116,
+        "known_dist_max": 0.4019,
+        "unfam_novelty_min": 0.5878,
+        "unfam_dist_min": 0.3442,
+        "unfam_extreme_dist_min": 0.4507,
+        "noise_cues": {
+          "empty_brightness_min": 12.0,
+          "empty_brightness_max": 248.0,
+          "empty_contrast_min": 10.0,
+          "empty_blur_min": 12.0
+        },
+        "noise_validation_reference": {}
+      },
+      "reasons": [
+        "Uncertain known-species separation (conf=0.394, margin=0.045, ent_norm=0.521) without exceeding unfamiliar prototype distance threshold (0.2814 < 0.3442)."
+      ]
+    },
+    "audio_open_set": {
+      "modality": "audio",
+      "assessment": "KNOWN",
+      "novelty_score": 0.213348,
+      "confidence_uncertainty": 0.052657,
+      "entropy_component": 0.106862,
+      "prototype_distance_component": 0.473057,
+      "calibrated_confidence": 0.947343,
+      "margin_top1_vs_top2": 0.905178,
+      "prototype_cosine_distance": 0.086173,
+      "thresholds_used": {
+        "temperature": 2.33808,
+        "prototype_file": "models/open_set/audio_prototypes.npz",
+        "train_prototype_counts": {
+          "asikoe2": 192,
+          "bladro1": 84,
+          "blhori1": 97,
+          "comior1": 106,
+          "gybpri1": 72,
+          "houcro1": 96,
+          "putbab1": 110,
+          "ruftre2": 89,
+          "tibfly3": 59,
+          "whtkin2": 104
+        },
+        "validation_samples": 239,
+        "validation_distance_quantiles": {
+          "p50": 0.105468,
+          "p85": 0.161581,
+          "p90": 0.182162,
+          "p95": 0.206657
+        },
+        "distance_scale": 0.182162,
+        "known_conf_min": 0.6,
+        "known_margin_min": 0.15,
+        "known_novelty_max": 0.5735,
+        "known_dist_max": 0.1822,
+        "unfam_novelty_min": 0.6325,
+        "unfam_dist_min": 0.1526,
+        "unfam_extreme_dist_min": 0.2067,
+        "noise_cues": {
+          "near_silent_silence_pct": 85.0,
+          "near_silent_rms_max": 0.0025,
+          "broadband_flatness_min": 0.0642,
+          "low_centroid_hz_max": 1347.97,
+          "noise_conf_ceiling": 0.72,
+          "noise_dist_min": 0.1616
+        },
+        "noise_validation_reference": {
+          "n_nonbird_val": 368,
+          "bird_val_centroid_p10_hz": 1404.14,
+          "bird_val_flatness_p90": 0.07557
+        }
+      },
+      "reasons": [
+        "Calibrated confidence (0.947 >= 0.6), margin (0.905), novelty (0.213), and prototype distance (0.0862) lie inside calibrated known bounds."
+      ]
+    },
+    "ecological_plausibility": {
+      "species_code": "bladro1",
+      "interpretation": "SUPPORTED",
+      "geographic_support": "SUPPORTED",
+      "seasonal_support": "INSUFFICIENT_EVIDENCE",
+      "elevation_compatibility": "NOT_PROVIDED",
+      "habitat_support": "NOT_PROVIDED",
+      "reference_sample_size": 1278,
+      "data_completeness": {
+        "coordinates_pct": 100.0,
+        "observation_date_pct": 100.0,
+        "month_pct": 100.0,
+        "elevation_pct": 0.0,
+        "habitat_pct": 0.16,
+        "coordinate_uncertainty_pct": 35.6
+      },
+      "supporting_evidence": [
+        "407 cleaned GBIF reference records occur within ~0.75 deg (Nilgiris_bbox=True, WesternGhats_bbox=True)."
+      ],
+      "limitations": [
+        "Occurrence counts reflect GBIF/citizen-science observation density, not true population abundance.",
+        "Absence of occurrence records in a region or month does not prove biological absence.",
+        "Elevation and habitat metadata are preserved only where recorded and are frequently unpopulated in GBIF citizen records.",
+        "Nilgiris and Western Ghats counts use bounding-box approximations rather than official polygon boundaries.",
+        "Month unavailable or insufficient dated reference records."
+      ]
+    },
+    "evidence_agreement": "DISAGREE_MULTIMODAL",
+    "investigation_priority": "HIGH",
+    "explanation": "Assessment=AMBIGUOUS (Priority=HIGH, agreement=DISAGREE_MULTIMODAL). Leading candidate is Black Drongo (confidence=0.947) with unresolved uncertainty requiring verification. Image evidence: top1=houcro1 (0.394, margin=0.045, cos_dist=0.2814, open_set=AMBIGUOUS, quality=CAUTION). Audio evidence: top1=bladro1 (0.947, margin=0.905, cos_dist=0.0862, open_set=KNOWN, quality=OK, usable_segments=27, seg_disagree=0.15). Ecological plausibility (bladro1): SUPPORTED (geographic=SUPPORTED, seasonal=INSUFFICIENT_EVIDENCE, reference_n=1278); missing GBIF/habitat fields are preserved as insufficient evidence. Fusion notes: Genuine cross-modal conflict: image predicts houcro1 (0.394) while audio predicts bladro1 (0.947); possible multi-species scene or visual/acoustic misidentification. Recommended next action: EXPERT_VERIFICATION_OF_CROSS_MODAL_OR_ECOLOGICAL_CONFLICT.",
+    "explanation_source": "deterministic_evidence_engine_v1",
+    "recommended_next_action": "EXPERT_VERIFICATION_OF_CROSS_MODAL_OR_ECOLOGICAL_CONFLICT",
+    "model_and_threshold_provenance": {
+      "device": "cuda",
+      "image_checkpoint": "models/trained/image_baseline/best_model.pt",
+      "audio_checkpoint": "models/trained/audio_baseline/best_model.pt",
+      "calibration_config": "models/calibrated/calibration_config.json",
+      "image_temperature": 1.25628,
+      "audio_temperature": 2.33808,
+      "open_set_thresholds_config": "configs/open_set_thresholds.json",
+      "ecology_profiles_source": "datasets/metadata/known_ecological_profiles.json",
+      "unfamiliar_profiles_blocked": true,
+      "adaption_ai_connected": false
+    },
+    "warnings": []
+  },
+  "5_unfamiliar_species_multimodal_alert": {
+    "observation_id": "demo_unfam_alert",
+    "assessment": "POTENTIALLY_UNFAMILIAR",
+    "candidate_species": "houcro1",
+    "common_name": "House Crow",
+    "scientific_name": "Corvus splendens",
+    "top3_per_modality": {
+      "image": [
+        {
+          "species_code": "houcro1",
+          "common_name": "House Crow",
+          "scientific_name": "Corvus splendens",
+          "calibrated_prob": 0.469661,
+          "raw_prob": 0.588933
+        },
+        {
+          "species_code": "ruftre2",
+          "common_name": "Rufous Treepie",
+          "scientific_name": "Dendrocitta vagabunda",
+          "calibrated_prob": 0.128565,
+          "raw_prob": 0.115667
+        },
+        {
+          "species_code": "asikoe2",
+          "common_name": "Asian Koel",
+          "scientific_name": "Eudynamys scolopaceus",
+          "calibrated_prob": 0.10667,
+          "raw_prob": 0.091485
+        }
+      ],
+      "audio": [
+        {
+          "species_code": "whtkin2",
+          "common_name": "White-throated Kingfisher",
+          "scientific_name": "Halcyon smyrnensis",
+          "calibrated_prob": 0.607232,
+          "raw_prob": 0.85472
+        },
+        {
+          "species_code": "gybpri1",
+          "common_name": "Gray-breasted Prinia",
+          "scientific_name": "Prinia hodgsonii",
+          "calibrated_prob": 0.282306,
+          "raw_prob": 0.142593
+        },
+        {
+          "species_code": "ruftre2",
+          "common_name": "Rufous Treepie",
+          "scientific_name": "Dendrocitta vagabunda",
+          "calibrated_prob": 0.044212,
+          "raw_prob": 0.001869
+        }
+      ]
+    },
+    "confidence": 0.4697,
+    "uncertainty_entropy": 1.7716,
+    "uncertainty_margin": 0.3411,
+    "image_evidence": {
+      "modality": "image",
+      "status": "OK",
+      "source_path": "D:\\ooty hacks\\datasets\\raw\\images\\unfamiliar\\ashpri1\\inat_111741151_188671219.jpeg",
+      "predicted_species": "houcro1",
+      "common_name": "House Crow",
+      "scientific_name": "Corvus splendens",
+      "top3_predictions": [
+        {
+          "species_code": "houcro1",
+          "common_name": "House Crow",
+          "scientific_name": "Corvus splendens",
+          "calibrated_prob": 0.469661,
+          "raw_prob": 0.588933
+        },
+        {
+          "species_code": "ruftre2",
+          "common_name": "Rufous Treepie",
+          "scientific_name": "Dendrocitta vagabunda",
+          "calibrated_prob": 0.128565,
+          "raw_prob": 0.115667
+        },
+        {
+          "species_code": "asikoe2",
+          "common_name": "Asian Koel",
+          "scientific_name": "Eudynamys scolopaceus",
+          "calibrated_prob": 0.10667,
+          "raw_prob": 0.091485
+        }
+      ],
+      "calibrated_confidence": 0.469661,
+      "raw_confidence": 0.588933,
+      "margin_top1_vs_top2": 0.341095,
+      "entropy": 1.771568,
+      "normalized_entropy": 0.769382,
+      "raw_logits": [
+        -2.090396,
+        -2.909372,
+        -4.111996,
+        -3.660562,
+        -3.227676,
+        -0.228254,
+        -3.241727,
+        -1.855855,
+        -2.594019,
+        -3.668413
+      ],
+      "embedding_dim": 1280,
+      "embedding": null,
+      "nearest_prototype_species": "houcro1",
+      "max_prototype_cosine_similarity": 0.414318,
+      "prototype_cosine_distance": 0.585682,
+      "predicted_class_cosine_distance": 0.585682,
+      "audio_segment_stats": null,
+      "quality": {
+        "decoding_status": "OK",
+        "severity": "OK",
+        "flags": [],
+        "metrics": {
+          "width": 1024,
+          "height": 570,
+          "aspect_ratio": 1.7965,
+          "resolution_px": 583680,
+          "brightness_mean": 119.94,
+          "contrast_std": 30.59,
+          "blur_laplacian_var": 373.92
+        }
+      },
+      "temperature_used": 1.25628,
+      "latency_ms": 39.7,
+      "checkpoint_path": "models/trained/image_baseline/best_model.pt",
+      "error_message": null
+    },
+    "audio_evidence": {
+      "modality": "audio",
+      "status": "OK",
+      "source_path": "D:\\ooty hacks\\datasets\\raw\\audio\\unfamiliar\\ashpri1\\XC116338.ogg",
+      "predicted_species": "whtkin2",
+      "common_name": "White-throated Kingfisher",
+      "scientific_name": "Halcyon smyrnensis",
+      "top3_predictions": [
+        {
+          "species_code": "whtkin2",
+          "common_name": "White-throated Kingfisher",
+          "scientific_name": "Halcyon smyrnensis",
+          "calibrated_prob": 0.607232,
+          "raw_prob": 0.85472
+        },
+        {
+          "species_code": "gybpri1",
+          "common_name": "Gray-breasted Prinia",
+          "scientific_name": "Prinia hodgsonii",
+          "calibrated_prob": 0.282306,
+          "raw_prob": 0.142593
+        },
+        {
+          "species_code": "ruftre2",
+          "common_name": "Rufous Treepie",
+          "scientific_name": "Dendrocitta vagabunda",
+          "calibrated_prob": 0.044212,
+          "raw_prob": 0.001869
+        }
+      ],
+      "calibrated_confidence": 0.607232,
+      "raw_confidence": 0.85472,
+      "margin_top1_vs_top2": 0.324925,
+      "entropy": 1.078194,
+      "normalized_entropy": 0.468254,
+      "raw_logits": [
+        -3.162165,
+        -1.591352,
+        -9.393391,
+        -1.5585,
+        4.407094,
+        -4.506594,
+        -9.399176,
+        0.072319,
+        -5.744801,
+        6.197871
+      ],
+      "embedding_dim": 1280,
+      "embedding": null,
+      "nearest_prototype_species": "gybpri1",
+      "max_prototype_cosine_similarity": 0.91194,
+      "prototype_cosine_distance": 0.08806,
+      "predicted_class_cosine_distance": 0.092065,
+      "audio_segment_stats": {
+        "total_segments": 6,
+        "usable_non_silent_segments": 6,
+        "silent_segments": 0,
+        "segment_agreement_ratio": 0.5,
+        "segment_disagreement_score": 0.5,
+        "segment_mean_entropy": 1.154823,
+        "segment_unique_top1_classes": 4,
+        "has_segment_disagreement": true
+      },
+      "quality": {
+        "decoding_status": "OK",
+        "severity": "OK",
+        "flags": [],
+        "metrics": {
+          "duration_sec": 25.3388,
+          "sample_rate": 32000,
+          "channels": 1,
+          "rms_energy": 0.078239,
+          "peak_amplitude": 0.547297,
+          "silence_pct": 0.0,
+          "clipping_pct": 0.0,
+          "spectral_centroid_hz": 2503.99,
+          "spectral_bandwidth_hz": 2224.27,
+          "spectral_flatness_mean": 0.11727
+        }
+      },
+      "temperature_used": 2.33808,
+      "latency_ms": 215.22,
+      "checkpoint_path": "models/trained/audio_baseline/best_model.pt",
+      "error_message": null
+    },
+    "image_open_set": {
+      "modality": "image",
+      "assessment": "POTENTIALLY_UNFAMILIAR",
+      "novelty_score": 0.914483,
+      "confidence_uncertainty": 0.530339,
+      "entropy_component": 0.769382,
+      "prototype_distance_component": 1.457149,
+      "calibrated_confidence": 0.469661,
+      "margin_top1_vs_top2": 0.341095,
+      "prototype_cosine_distance": 0.585682,
+      "thresholds_used": {
+        "temperature": 1.25628,
+        "prototype_file": "models/open_set/image_prototypes.npz",
+        "train_prototype_counts": {
+          "asikoe2": 105,
+          "bladro1": 103,
+          "blhori1": 105,
+          "comior1": 105,
+          "gybpri1": 101,
+          "houcro1": 103,
+          "putbab1": 105,
+          "ruftre2": 105,
+          "tibfly3": 105,
+          "whtkin2": 105
+        },
+        "validation_samples": 231,
+        "validation_distance_quantiles": {
+          "p50": 0.271643,
+          "p85": 0.369413,
+          "p90": 0.401937,
+          "p95": 0.450729
+        },
+        "distance_scale": 0.401937,
+        "known_conf_min": 0.65,
+        "known_margin_min": 0.2,
+        "known_novelty_max": 0.5116,
+        "known_dist_max": 0.4019,
+        "unfam_novelty_min": 0.5878,
+        "unfam_dist_min": 0.3442,
+        "unfam_extreme_dist_min": 0.4507,
+        "noise_cues": {
+          "empty_brightness_min": 12.0,
+          "empty_brightness_max": 248.0,
+          "empty_contrast_min": 10.0,
+          "empty_blur_min": 12.0
+        },
+        "noise_validation_reference": {}
+      },
+      "reasons": [
+        "Elevated open-set novelty (0.914 >= 0.588) and embedding distance from known species prototypes (cos_dist=0.5857, nearest=houcro1)."
+      ]
+    },
+    "audio_open_set": {
+      "modality": "audio",
+      "assessment": "NOISE",
+      "novelty_score": 0.443366,
+      "confidence_uncertainty": 0.392768,
+      "entropy_component": 0.468254,
+      "prototype_distance_component": 0.483416,
+      "calibrated_confidence": 0.607232,
+      "margin_top1_vs_top2": 0.324925,
+      "prototype_cosine_distance": 0.08806,
+      "thresholds_used": {
+        "temperature": 2.33808,
+        "prototype_file": "models/open_set/audio_prototypes.npz",
+        "train_prototype_counts": {
+          "asikoe2": 192,
+          "bladro1": 84,
+          "blhori1": 97,
+          "comior1": 106,
+          "gybpri1": 72,
+          "houcro1": 96,
+          "putbab1": 110,
+          "ruftre2": 89,
+          "tibfly3": 59,
+          "whtkin2": 104
+        },
+        "validation_samples": 239,
+        "validation_distance_quantiles": {
+          "p50": 0.105468,
+          "p85": 0.161581,
+          "p90": 0.182162,
+          "p95": 0.206657
+        },
+        "distance_scale": 0.182162,
+        "known_conf_min": 0.6,
+        "known_margin_min": 0.15,
+        "known_novelty_max": 0.5735,
+        "known_dist_max": 0.1822,
+        "unfam_novelty_min": 0.6325,
+        "unfam_dist_min": 0.1526,
+        "unfam_extreme_dist_min": 0.2067,
+        "noise_cues": {
+          "near_silent_silence_pct": 85.0,
+          "near_silent_rms_max": 0.0025,
+          "broadband_flatness_min": 0.0642,
+          "low_centroid_hz_max": 1347.97,
+          "noise_conf_ceiling": 0.72,
+          "noise_dist_min": 0.1616
+        },
+        "noise_validation_reference": {
+          "n_nonbird_val": 368,
+          "bird_val_centroid_p10_hz": 1404.14,
+          "bird_val_flatness_p90": 0.07557
+        }
+      },
+      "reasons": [
+        "Acoustic noise signature (spectral_centroid=2504.0 Hz, flatness=0.1173) paired with out-of-cluster distance (0.0881) / low confidence (0.607)."
+      ]
+    },
+    "ecological_plausibility": {
+      "species_code": "houcro1",
+      "interpretation": "SUPPORTED",
+      "geographic_support": "SUPPORTED",
+      "seasonal_support": "SUPPORTED",
+      "elevation_compatibility": "NOT_PROVIDED",
+      "habitat_support": "NOT_PROVIDED",
+      "reference_sample_size": 1333,
+      "data_completeness": {
+        "coordinates_pct": 100.0,
+        "observation_date_pct": 100.0,
+        "month_pct": 100.0,
+        "elevation_pct": 0.0,
+        "habitat_pct": 0.45,
+        "coordinate_uncertainty_pct": 32.71
+      },
+      "supporting_evidence": [
+        "422 cleaned GBIF reference records occur within ~0.75 deg (Nilgiris_bbox=True, WesternGhats_bbox=True).",
+        "Month 2 accounts for 43/1333 (3.2%) dated reference records."
+      ],
+      "limitations": [
+        "Occurrence counts reflect GBIF/citizen-science observation density, not true population abundance.",
+        "Absence of occurrence records in a region or month does not prove biological absence.",
+        "Elevation and habitat metadata are preserved only where recorded and are frequently unpopulated in GBIF citizen records.",
+        "Nilgiris and Western Ghats counts use bounding-box approximations rather than official polygon boundaries."
+      ]
+    },
+    "evidence_agreement": "IMAGE_VALID_AUDIO_NON_BIOLOGICAL",
+    "investigation_priority": "CRITICAL",
+    "explanation": "Assessment=POTENTIALLY_UNFAMILIAR (Priority=CRITICAL). Closed-set classifiers flagged out-of-distribution patterns (nearest known candidate: House Crow; this must NOT be interpreted as an automatic new-species discovery). Image evidence: top1=houcro1 (0.470, margin=0.341, cos_dist=0.5857, open_set=POTENTIALLY_UNFAMILIAR, quality=OK). Audio evidence: top1=whtkin2 (0.607, margin=0.325, cos_dist=0.0881, open_set=NOISE, quality=OK, usable_segments=6, seg_disagree=0.50). Ecological plausibility (houcro1): SUPPORTED (geographic=SUPPORTED, seasonal=SUPPORTED, reference_n=1333); missing GBIF/habitat fields are preserved as insufficient evidence. Fusion notes: Audio modality classified as NOISE; relying on valid image evidence (houcro1, POTENTIALLY_UNFAMILIAR). Recommended next action: CLUSTER_AND_ESCALATE_FOR_EXPERT_TAXONOMIC_VERIFICATION.",
+    "explanation_source": "deterministic_evidence_engine_v1",
+    "recommended_next_action": "CLUSTER_AND_ESCALATE_FOR_EXPERT_TAXONOMIC_VERIFICATION",
+    "model_and_threshold_provenance": {
+      "device": "cuda",
+      "image_checkpoint": "models/trained/image_baseline/best_model.pt",
+      "audio_checkpoint": "models/trained/audio_baseline/best_model.pt",
+      "calibration_config": "models/calibrated/calibration_config.json",
+      "image_temperature": 1.25628,
+      "audio_temperature": 2.33808,
+      "open_set_thresholds_config": "configs/open_set_thresholds.json",
+      "ecology_profiles_source": "datasets/metadata/known_ecological_profiles.json",
+      "unfamiliar_profiles_blocked": true,
+      "adaption_ai_connected": false
+    },
+    "warnings": [
+      "Never claim discovery of a new species solely from unfamiliar detection."
+    ]
+  },
+  "6_environmental_noise_rejection": {
+    "observation_id": "demo_noise",
+    "assessment": "NOISE",
+    "candidate_species": "comior1",
+    "common_name": "Common Iora",
+    "scientific_name": "Aegithina tiphia",
+    "top3_per_modality": {
+      "audio": [
+        {
+          "species_code": "comior1",
+          "common_name": "Common Iora",
+          "scientific_name": "Aegithina tiphia",
+          "calibrated_prob": 0.272285,
+          "raw_prob": 0.430631
+        },
+        {
+          "species_code": "asikoe2",
+          "common_name": "Asian Koel",
+          "scientific_name": "Eudynamys scolopaceus",
+          "calibrated_prob": 0.213543,
+          "raw_prob": 0.243976
+        },
+        {
+          "species_code": "houcro1",
+          "common_name": "House Crow",
+          "scientific_name": "Corvus splendens",
+          "calibrated_prob": 0.19973,
+          "raw_prob": 0.208661
+        }
+      ]
+    },
+    "confidence": 0.2723,
+    "uncertainty_entropy": 1.8495,
+    "uncertainty_margin": 0.0587,
+    "image_evidence": null,
+    "audio_evidence": {
+      "modality": "audio",
+      "status": "OK",
+      "source_path": "D:\\ooty hacks\\datasets\\raw\\noise\\esc50\\audio\\5-117773-A-16.wav",
+      "predicted_species": "comior1",
+      "common_name": "Common Iora",
+      "scientific_name": "Aegithina tiphia",
+      "top3_predictions": [
+        {
+          "species_code": "comior1",
+          "common_name": "Common Iora",
+          "scientific_name": "Aegithina tiphia",
+          "calibrated_prob": 0.272285,
+          "raw_prob": 0.430631
+        },
+        {
+          "species_code": "asikoe2",
+          "common_name": "Asian Koel",
+          "scientific_name": "Eudynamys scolopaceus",
+          "calibrated_prob": 0.213543,
+          "raw_prob": 0.243976
+        },
+        {
+          "species_code": "houcro1",
+          "common_name": "House Crow",
+          "scientific_name": "Corvus splendens",
+          "calibrated_prob": 0.19973,
+          "raw_prob": 0.208661
+        }
+      ],
+      "calibrated_confidence": 0.272285,
+      "raw_confidence": 0.430631,
+      "margin_top1_vs_top2": 0.058742,
+      "entropy": 1.849486,
+      "normalized_entropy": 0.803222,
+      "raw_logits": [
+        -1.991871,
+        -4.761278,
+        -2.973745,
+        -1.423689,
+        -12.420433,
+        -2.148228,
+        -8.331968,
+        -5.549367,
+        -7.487189,
+        -6.992135
+      ],
+      "embedding_dim": 1280,
+      "embedding": null,
+      "nearest_prototype_species": "ruftre2",
+      "max_prototype_cosine_similarity": 0.675012,
+      "prototype_cosine_distance": 0.324988,
+      "predicted_class_cosine_distance": 0.335826,
+      "audio_segment_stats": {
+        "total_segments": 1,
+        "usable_non_silent_segments": 1,
+        "silent_segments": 0,
+        "segment_agreement_ratio": 1.0,
+        "segment_disagreement_score": 0.0,
+        "segment_mean_entropy": 1.849486,
+        "segment_unique_top1_classes": 1,
+        "has_segment_disagreement": false
+      },
+      "quality": {
+        "decoding_status": "OK",
+        "severity": "OK",
+        "flags": [],
+        "metrics": {
+          "duration_sec": 5.0,
+          "sample_rate": 44100,
+          "channels": 1,
+          "rms_energy": 0.115351,
+          "peak_amplitude": 0.515472,
+          "silence_pct": 0.0,
+          "clipping_pct": 0.0,
+          "spectral_centroid_hz": 124.88,
+          "spectral_bandwidth_hz": 363.81,
+          "spectral_flatness_mean": 0.00043
+        }
+      },
+      "temperature_used": 2.33808,
+      "latency_ms": 111.05,
+      "checkpoint_path": "models/trained/audio_baseline/best_model.pt",
+      "error_message": null
+    },
+    "image_open_set": null,
+    "audio_open_set": {
+      "modality": "audio",
+      "assessment": "NOISE",
+      "novelty_score": 1.116313,
+      "confidence_uncertainty": 0.727715,
+      "entropy_component": 0.803222,
+      "prototype_distance_component": 1.78406,
+      "calibrated_confidence": 0.272285,
+      "margin_top1_vs_top2": 0.058742,
+      "prototype_cosine_distance": 0.324988,
+      "thresholds_used": {
+        "temperature": 2.33808,
+        "prototype_file": "models/open_set/audio_prototypes.npz",
+        "train_prototype_counts": {
+          "asikoe2": 192,
+          "bladro1": 84,
+          "blhori1": 97,
+          "comior1": 106,
+          "gybpri1": 72,
+          "houcro1": 96,
+          "putbab1": 110,
+          "ruftre2": 89,
+          "tibfly3": 59,
+          "whtkin2": 104
+        },
+        "validation_samples": 239,
+        "validation_distance_quantiles": {
+          "p50": 0.105468,
+          "p85": 0.161581,
+          "p90": 0.182162,
+          "p95": 0.206657
+        },
+        "distance_scale": 0.182162,
+        "known_conf_min": 0.6,
+        "known_margin_min": 0.15,
+        "known_novelty_max": 0.5735,
+        "known_dist_max": 0.1822,
+        "unfam_novelty_min": 0.6325,
+        "unfam_dist_min": 0.1526,
+        "unfam_extreme_dist_min": 0.2067,
+        "noise_cues": {
+          "near_silent_silence_pct": 85.0,
+          "near_silent_rms_max": 0.0025,
+          "broadband_flatness_min": 0.0642,
+          "low_centroid_hz_max": 1347.97,
+          "noise_conf_ceiling": 0.72,
+          "noise_dist_min": 0.1616
+        },
+        "noise_validation_reference": {
+          "n_nonbird_val": 368,
+          "bird_val_centroid_p10_hz": 1404.14,
+          "bird_val_flatness_p90": 0.07557
+        }
+      },
+      "reasons": [
+        "Acoustic noise signature (spectral_centroid=124.9 Hz, flatness=0.0004) paired with out-of-cluster distance (0.3250) / low confidence (0.272)."
+      ]
+    },
+    "ecological_plausibility": null,
+    "evidence_agreement": "SINGLE_MODALITY_AUDIO_ONLY",
+    "investigation_priority": "LOW",
+    "explanation": "Assessment=NOISE (Priority=LOW). Acoustic/signal evidence indicates environmental or non-biological background interference rather than a target avian call. Image evidence: not provided. Audio evidence: top1=comior1 (0.272, margin=0.059, cos_dist=0.3250, open_set=NOISE, quality=OK, usable_segments=1, seg_disagree=0.00). Fusion notes: Operating in SINGLE_MODALITY_AUDIO_ONLY; counterpart modality was not supplied. Recommended next action: ARCHIVE_AS_ENVIRONMENTAL_NOISE_AND_EXCLUDE_FROM_SPECIES_COUNTS.",
+    "explanation_source": "deterministic_evidence_engine_v1",
+    "recommended_next_action": "ARCHIVE_AS_ENVIRONMENTAL_NOISE_AND_EXCLUDE_FROM_SPECIES_COUNTS",
+    "model_and_threshold_provenance": {
+      "device": "cuda",
+      "image_checkpoint": "models/trained/image_baseline/best_model.pt",
+      "audio_checkpoint": "models/trained/audio_baseline/best_model.pt",
+      "calibration_config": "models/calibrated/calibration_config.json",
+      "image_temperature": 1.25628,
+      "audio_temperature": 2.33808,
+      "open_set_thresholds_config": "configs/open_set_thresholds.json",
+      "ecology_profiles_source": "datasets/metadata/known_ecological_profiles.json",
+      "unfamiliar_profiles_blocked": true,
+      "adaption_ai_connected": false
+    },
+    "warnings": [
+      "Single-modality inference (audio only)."
+    ]
+  }
+}

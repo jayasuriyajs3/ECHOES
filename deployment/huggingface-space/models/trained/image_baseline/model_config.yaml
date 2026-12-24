@@ -1,0 +1,23 @@
+architecture: efficientnet_b0
+pretrained_weights: IMAGENET1K_V1
+num_classes: 10
+embedding_dim: 1280
+dropout_rate: 0.3
+unfreeze_last_n_feature_blocks: 3
+training_config:
+  batch_size: 16
+  min_batch_size: 4
+  stage1_epochs: 5
+  max_total_epochs: 25
+  stage1_lr_head: 0.001
+  stage2_lr_head: 0.0001
+  stage2_lr_backbone: 1.0e-05
+  weight_decay: 0.01
+  early_stopping_patience: 5
+  unfreeze_last_n_blocks: 3
+  dropout_rate: 0.3
+  grad_clip_norm: 1.0
+  mixed_precision: true
+  num_workers: 0
+  random_seed: 42
+device_trained_on: NVIDIA GeForce RTX 4050 Laptop GPU

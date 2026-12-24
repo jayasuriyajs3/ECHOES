@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23T05:34:25.705894+00:00",
+  "generated_at_utc": "2026-12-24T09:07:06.429409+00:00",
   "project_root": "D:\\ooty hacks",
   "system": {
     "os": {
@@ -16,8 +16,8 @@
     },
     "memory": {
       "total_gb": 15.64,
-      "available_gb": 2.63,
-      "used_percent": 83.2
+      "available_gb": 2.06,
+      "used_percent": 86.9
     },
     "gpu": {
       "available": true,
@@ -31,7 +31,7 @@
       "cuda_driver_version": "13.3"
     },
     "storage": {
-      "workspace_drive_free_gb": 220.82,
+      "workspace_drive_free_gb": 218.24,
       "workspace_drive_total_gb": 234.37,
       "partitions": [
         {
@@ -39,16 +39,16 @@
           "mountpoint": "C:\\",
           "fstype": "NTFS",
           "total_gb": 241.53,
-          "free_gb": 39.54,
-          "used_percent": 83.6
+          "free_gb": 35.81,
+          "used_percent": 85.2
         },
         {
           "device": "D:\\",
           "mountpoint": "D:\\",
           "fstype": "NTFS",
           "total_gb": 234.37,
-          "free_gb": 220.82,
-          "used_percent": 5.8
+          "free_gb": 218.24,
+          "used_percent": 6.9
         }
       ]
     },

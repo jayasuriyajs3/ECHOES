@@ -1,0 +1,47 @@
+{
+  "timestamp_utc": "2026-12-24T07:22:41.121487+00:00",
+  "dataset_id": "b8e77853-e39d-4f4f-8c38-4056b9a72620",
+  "reused_existing_upload": true,
+  "processing_mode": "raw",
+  "column_mapping": {
+    "prompt": "prompt",
+    "completion": "completion"
+  },
+  "synthetic_expansion_performed": false,
+  "additional_adaptation_performed": false,
+  "autoscientist_training_initiated": false,
+  "git_security_check": {
+    "gitignore_has_env_rule": true,
+    "git_check_ignore_env": true
+  },
+  "preflight": {
+    "csv_path": "datasets/adaption/final/echoes_autoscientist.csv",
+    "sha256": "d0d5a4b733219ad219d5b9bf9f7a807dd45c7f01bc54ab71ffe302f73b6212fd",
+    "file_size_bytes": 6142298,
+    "columns": [
+      "prompt",
+      "completion"
+    ],
+    "row_count": 1709,
+    "enhanced_count": 207,
+    "unique_prompts": 1709
+  },
+  "remote_status": {
+    "dataset_id": "b8e77853-e39d-4f4f-8c38-4056b9a72620",
+    "name": "echoes_autoscientist",
+    "kind": "uploaded",
+    "status": "succeeded",
+    "row_count": 1709,
+    "progress": {
+      "percent": 100,
+      "processed_rows": 1709,
+      "total_rows": 1709
+    },
+    "configured_column_mapping": null,
+    "error_message": null,
+    "created_at": "2026-12-24 07:21:43.843000+00:00",
+    "updated_at": "2026-12-24 07:22:00.793000+00:00"
+  },
+  "training_ready": true,
+  "credits_note": "processing_mode='raw' uploaded 1,709 curated prompt/completion rows without running Adaptive Data optimization or synthetic expansion. Initiating AutoScientist fine-tuning (client.autoscientist.create) is a paid compute operation billed to your Adaption Labs workspace credits and has NOT been started."
+}

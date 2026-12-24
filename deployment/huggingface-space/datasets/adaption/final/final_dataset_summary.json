@@ -1,0 +1,147 @@
+{
+  "generated_at_utc": "2026-12-24T07:08:31.424058+00:00",
+  "phase": "Phase 10B - Final Adaption AI Training Dataset Preparation",
+  "adaption_ai_inference_connected": false,
+  "fine_tuning_started": false,
+  "composition": {
+    "original_training_total": 1709,
+    "baseline_retained": 1502,
+    "enhanced_incorporated": 207,
+    "final_dataset_total": 1709,
+    "unmatched_enhanced_retained_as_baseline": 0,
+    "unmatched_details": []
+  },
+  "validation": {
+    "unique_contexts": 1709,
+    "duplicate_contexts": 0,
+    "holdout_rows": 342,
+    "holdout_leakage_count": 0,
+    "unfamiliar_species_leakage_count": 0,
+    "ground_truth_leak_in_inputs_count": 0,
+    "valid_standard_completions": 1709,
+    "valid_chat_records": 1709,
+    "validation_error_count": 0,
+    "validation_errors_sample": []
+  },
+  "distributions": {
+    "species": [
+      [
+        "asikoe2",
+        244
+      ],
+      [
+        "houcro1",
+        176
+      ],
+      [
+        "putbab1",
+        175
+      ],
+      [
+        "blhori1",
+        173
+      ],
+      [
+        "whtkin2",
+        168
+      ],
+      [
+        "ruftre2",
+        167
+      ],
+      [
+        "comior1",
+        167
+      ],
+      [
+        "bladro1",
+        164
+      ],
+      [
+        "gybpri1",
+        149
+      ],
+      [
+        "tibfly3",
+        126
+      ]
+    ],
+    "species_breakdown": {
+      "asikoe2": {
+        "baseline_original": 216,
+        "adaption_enhanced": 28,
+        "total": 244
+      },
+      "bladro1": {
+        "baseline_original": 141,
+        "adaption_enhanced": 23,
+        "total": 164
+      },
+      "blhori1": {
+        "baseline_original": 150,
+        "adaption_enhanced": 23,
+        "total": 173
+      },
+      "comior1": {
+        "baseline_original": 151,
+        "adaption_enhanced": 16,
+        "total": 167
+      },
+      "gybpri1": {
+        "baseline_original": 133,
+        "adaption_enhanced": 16,
+        "total": 149
+      },
+      "houcro1": {
+        "baseline_original": 155,
+        "adaption_enhanced": 21,
+        "total": 176
+      },
+      "putbab1": {
+        "baseline_original": 151,
+        "adaption_enhanced": 24,
+        "total": 175
+      },
+      "ruftre2": {
+        "baseline_original": 146,
+        "adaption_enhanced": 21,
+        "total": 167
+      },
+      "tibfly3": {
+        "baseline_original": 112,
+        "adaption_enhanced": 14,
+        "total": 126
+      },
+      "whtkin2": {
+        "baseline_original": 147,
+        "adaption_enhanced": 21,
+        "total": 168
+      }
+    },
+    "assessment": {
+      "AMBIGUOUS": 808,
+      "KNOWN": 901
+    },
+    "assessment_breakdown": {
+      "AMBIGUOUS": {
+        "baseline_original": 691,
+        "adaption_enhanced": 117,
+        "total": 808
+      },
+      "KNOWN": {
+        "baseline_original": 811,
+        "adaption_enhanced": 90,
+        "total": 901
+      }
+    },
+    "modality": {
+      "image": 873,
+      "audio": 836
+    }
+  },
+  "exports": {},
+  "fine_tuning_readiness": {
+    "ready_for_offline_sft": true,
+    "dataset_enhancement_only": true
+  }
+}

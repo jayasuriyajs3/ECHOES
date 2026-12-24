@@ -191,3 +191,52 @@ def test_phase4a_4b_4c_artifacts_untouched_and_unfamiliar_excluded() -> None:
         if p.is_file():
             forbidden_ids = set(pd.read_csv(p, usecols=["observation_id"])["observation_id"].astype(str))
             assert len(oof_ids & forbidden_ids) == 0, f"Leakage with {fname}"
+
+
+def test_upload_export_excludes_holdout_and_preserves_archive() -> None:
+    _require_phase4d_outputs()
+    up_jsonl = PROJECT_ROOT / "datasets" / "adaption" / "upload" / "echoes_training.jsonl"
+    up_csv = PROJECT_ROOT / "datasets" / "adaption" / "upload" / "echoes_training.csv"
+    holdout_jsonl = PROJECT_ROOT / "datasets" / "adaption" / "input" / "echoes_instructions_dev_holdout.jsonl"
+    arch_dir = PROJECT_ROOT / "datasets" / "adaption" / "archive_v1"
+
+    assert up_jsonl.is_file() and up_csv.is_file()
+    assert arch_dir.is_dir() and (arch_dir / "instruction_provenance.csv").is_file()
+
+    def _reject_nan(val: str) -> None:
+        raise ValueError(f"Non-standard JSON constant: {val}")
+
+    up_rows = [json.loads(line, parse_constant=_reject_nan) for line in up_jsonl.read_text(encoding="utf-8").splitlines() if line.strip()]
+    holdout_rows = [json.loads(line, parse_constant=_reject_nan) for line in holdout_jsonl.read_text(encoding="utf-8").splitlines() if line.strip()]
+    up_df = pd.read_csv(up_csv, low_memory=False)
+
+    assert len(up_rows) == 1709
+    assert len(up_df) == 1709
+    assert len(holdout_rows) == 342
+    assert list(up_df.columns) == ["prompt", "context", "completion"]
+
+    up_contexts = {r["context"] for r in up_rows}
+    holdout_contexts = {r["context"] for r in holdout_rows}
+    assert len(up_contexts) == 1709
+    assert len(up_contexts & holdout_contexts) == 0
+    assert len({r["prompt"] for r in up_rows}) >= 4
+
+
+def test_ecological_missing_coverage_returns_insufficient_evidence_not_unusual() -> None:
+    from echoes.ecology.plausibility import EcologicalPlausibilityLookup
+
+    lookup = EcologicalPlausibilityLookup.from_metadata_dir(
+        PROJECT_ROOT / "datasets" / "metadata", allow_unfamiliar_posthoc=False
+    )
+    # Outside India (e.g., Southeast Asia) -> missing reference coverage => INSUFFICIENT_EVIDENCE, NOT UNUSUAL
+    out_india = lookup.assess("asikoe2", latitude=3.14, longitude=101.68, month=None)
+    assert out_india.geographic_support == "INSUFFICIENT_EVIDENCE"
+    assert out_india.interpretation == "INSUFFICIENT_EVIDENCE"
+
+    # Resident species inside Western Ghats in December (sparse monthly sample due to quarterly GBIF sampling,
+    # yet verified Dec sightings + strong Q4 representation) -> SUPPORTED, NOT false UNUSUAL
+    dec_wg = lookup.assess("blhori1", latitude=11.4, longitude=76.7, month=12)
+    assert dec_wg.geographic_support == "SUPPORTED"
+    assert dec_wg.seasonal_support == "SUPPORTED"
+    assert dec_wg.interpretation == "SUPPORTED"
+

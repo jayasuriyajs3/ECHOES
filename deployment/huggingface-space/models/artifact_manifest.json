@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "generated_for": "ECHOES Inference Backend (Phase 5 + Phase 6 + Deployment)",
+  "total_artifacts": 14,
+  "total_size_bytes": 33231488,
+  "artifacts": [
+    {
+      "path": "models/trained/image_baseline/best_model.pt",
+      "role": "checkpoint_image_efficientnet_b0",
+      "required": true,
+      "size_bytes": 16383353,
+      "sha256": "c591ec49ca9d49f723a428868f0d606ecffa5bee67aee3e33df4b2cd22c202d2"
+    },
+    {
+      "path": "models/trained/image_baseline/class_mapping.json",
+      "role": "taxonomy_mapping_image",
+      "required": true,
+      "size_bytes": 2175,
+      "sha256": "af07844478a60913e3c3b0ccee43e8a21a3f119cb1090257414c5cbc5073f8f3"
+    },
+    {
+      "path": "models/trained/image_baseline/model_config.yaml",
+      "role": "model_config_image",
+      "required": true,
+      "size_bytes": 583,
+      "sha256": "b59ac723acf1d82ed3901d819192cfef38675f1c9102b7c012c96c80c2881f90"
+    },
+    {
+      "path": "models/trained/audio_baseline/best_model.pt",
+      "role": "checkpoint_audio_efficientnet_b0_mil",
+      "required": true,
+      "size_bytes": 16382521,
+      "sha256": "09120b75fe0f52074793ecf503653c2d1f80ced71bec9e78ff2d0091e777fb90"
+    },
+    {
+      "path": "models/trained/audio_baseline/class_mapping.json",
+      "role": "taxonomy_mapping_audio",
+      "required": true,
+      "size_bytes": 2175,
+      "sha256": "af07844478a60913e3c3b0ccee43e8a21a3f119cb1090257414c5cbc5073f8f3"
+    },
+    {
+      "path": "models/trained/audio_baseline/model_config.yaml",
+      "role": "model_config_audio",
+      "required": true,
+      "size_bytes": 1758,
+      "sha256": "d832e82164436065d588eafc9363dd8de4c7136b8c6fb3fce49c2ca2b58c8986"
+    },
+    {
+      "path": "models/open_set/image_prototypes.npz",
+      "role": "open_set_prototypes_image",
+      "required": true,
+      "size_bytes": 52000,
+      "sha256": "40e84e54a789d64125b1f3e133224f4d390799e4355569583063dc5c97491cc1"
+    },
+    {
+      "path": "models/open_set/audio_prototypes.npz",
+      "role": "open_set_prototypes_audio",
+      "required": true,
+      "size_bytes": 52000,
+      "sha256": "bec4185b4e8d7e9cc78a0a63925cdb2a10a6d89e658266e9603cc8335b05a977"
+    },
+    {
+      "path": "models/calibrated/calibration_config.json",
+      "role": "temperature_calibration_config",
+      "required": true,
+      "size_bytes": 838,
+      "sha256": "a6c1b9b44f3231962d1e6f8a25b297eb097b481fefcdf95384da777fea6b66ad"
+    },
+    {
+      "path": "configs/open_set_thresholds.json",
+      "role": "open_set_thresholds",
+      "required": true,
+      "size_bytes": 2997,
+      "sha256": "cdfcf2cc44c2a87363d78f203742949e2adb99e8cb70ca9e9338ba76e2adb10f"
+    },
+    {
+      "path": "configs/species.yaml",
+      "role": "species_taxonomy_config",
+      "required": true,
+      "size_bytes": 8002,
+      "sha256": "030bd064a44a5082d0837bae83f647ca7d97ccd749f8b08df5625a8500a51c7d"
+    },
+    {
+      "path": "configs/config.yaml",
+      "role": "primary_project_config",
+      "required": true,
+      "size_bytes": 1901,
+      "sha256": "1f6480e7d2dccab0a5d7f104ce070d9dececb1ee310bf66661da7f29c7a0cc61"
+    },
+    {
+      "path": "datasets/processed/audio_normalization_stats.json",
+      "role": "audio_preprocessing_norm_stats",
+      "required": true,
+      "size_bytes": 822,
+      "sha256": "b227c988c59e7034b251892e2ca650ea69fd38436b7cdcf0efcdcc59de3984d5"
+    },
+    {
+      "path": "datasets/metadata/known_ecological_profiles.json",
+      "role": "ecological_gbif_known_profiles",
+      "required": true,
+      "size_bytes": 340363,
+      "sha256": "11844978888cff485f510f1ed4ff386f7afd6ccb27ddac2a0a68fb8285b4144c"
+    }
+  ]
+}

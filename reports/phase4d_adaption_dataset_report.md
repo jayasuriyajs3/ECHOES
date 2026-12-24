@@ -33,9 +33,9 @@
 - Output Files: `datasets/adaption/input/echoes_real_instructions.jsonl` (`.csv`)
 - Total Clean Instruction Rows: **2051** (0 duplicates, rule-generated supervision strictly separated in `datasets/adaption/audit/instruction_provenance.csv`)
 - Group-Aware Dev Split: **1709** `adaption_train` / **342** `adaption_eval_holdout`
-- Assessments: `{'AMBIGUOUS': 1475, 'KNOWN': 576}`
-- Scenarios: `{'ecologically_unusual_observation': 973, 'supported_known_species': 576, 'ambiguous_low_confidence': 235, 'ambiguous_conflicting_evidence': 126, 'additional_verification_required': 118, 'insufficient_observation_quality': 23}`
-- Investigation Priorities: `{'HIGH': 973, 'LOW': 576, 'MEDIUM_HIGH': 324, 'MEDIUM': 178}`
+- Assessments: `{'KNOWN': 1104, 'AMBIGUOUS': 947}`
+- Scenarios: `{'supported_known_species': 1104, 'ambiguous_low_confidence': 395, 'ambiguous_conflicting_evidence': 259, 'additional_verification_required': 219, 'insufficient_observation_quality': 48, 'ecologically_unusual_observation': 26}`
+- Investigation Priorities: `{'LOW': 1104, 'MEDIUM_HIGH': 592, 'MEDIUM': 329, 'HIGH': 26}`
 
 ## 5. Visualizations Generated (`reports/figures/phase4d/`)
 - `adaption_dataset_modality_balance.png`

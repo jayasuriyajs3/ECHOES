@@ -1,0 +1,71 @@
+architecture: efficientnet_b0_audio_mil
+pretrained_weights: IMAGENET1K_V1
+input_channels: 1
+input_conv_adaptation: sum_rgb_weights_to_1ch
+num_classes: 10
+embedding_dim: 1280
+dropout_rate: 0.3
+mil_pooling: topk_mean
+topk_fraction: 0.5
+unfreeze_last_n_feature_blocks: 3
+training_config:
+  batch_size: 4
+  min_batch_size: 2
+  train_segments_per_recording: 4
+  val_segments_per_recording: null
+  stage1_epochs: 5
+  max_total_epochs: 30
+  stage1_lr_head: 0.001
+  stage2_lr_head: 0.0001
+  stage2_lr_backbone: 1.0e-05
+  weight_decay: 0.01
+  early_stopping_patience: 6
+  unfreeze_last_n_blocks: 3
+  dropout_rate: 0.3
+  mil_pooling: topk_mean
+  topk_fraction: 0.5
+  class_weight_power: 0.5
+  grad_clip_norm: 1.0
+  mixed_precision: true
+  num_workers: 0
+  random_seed: 42
+audio_preprocess_config:
+  mono: true
+  sample_rate_hz: 32000
+  segment_duration_sec: 5.0
+  segment_overlap_sec: 0.0
+  pad_short: true
+  amplitude_norm: peak
+  target_rms: 0.05
+  n_fft: 1024
+  hop_length: 320
+  n_mels: 128
+  fmin_hz: 50.0
+  fmax_hz: 14000.0
+  silence_rms_threshold: 0.002
+train_norm_mean: -7.990008
+train_norm_std: 1.464222
+class_weights:
+  asikoe2: 0.701
+  bladro1: 1.0599
+  blhori1: 0.9863
+  comior1: 0.9435
+  gybpri1: 1.1448
+  houcro1: 0.9914
+  putbab1: 0.9262
+  ruftre2: 1.0297
+  tibfly3: 1.2646
+  whtkin2: 0.9525
+train_bag_stats:
+  recordings: 1009
+  total_segments_indexed: 8025
+  usable_non_silent_segments: 7513
+  silent_segments_excluded: 451
+  all_silent_fallback_recordings: 7
+val_bag_stats:
+  recordings: 239
+  total_segments_indexed: 2081
+  usable_non_silent_segments: 2011
+  silent_segments_excluded: 68
+  all_silent_fallback_recordings: 1
+device_trained_on: NVIDIA GeForce RTX 4050 Laptop GPU

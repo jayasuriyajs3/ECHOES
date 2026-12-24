@@ -1,0 +1,774 @@
+{
+  "thresholds_config": {
+    "calibration_policy": "Prototypes fitted strictly on known TRAIN embeddings. Rejection thresholds calibrated strictly on known VALIDATION data (+ ESC-50 Fold-4 NOISE_VALIDATION for audio acoustic cues). Zero held-out unfamiliar species or test files accessed.",
+    "weights": {
+      "confidence_uncertainty": 0.4,
+      "entropy": 0.25,
+      "prototype_distance": 0.35
+    },
+    "classes": [
+      "asikoe2",
+      "bladro1",
+      "blhori1",
+      "comior1",
+      "gybpri1",
+      "houcro1",
+      "putbab1",
+      "ruftre2",
+      "tibfly3",
+      "whtkin2"
+    ],
+    "modalities": {
+      "image": {
+        "temperature": 1.25628,
+        "prototype_file": "models/open_set/image_prototypes.npz",
+        "train_prototype_counts": {
+          "asikoe2": 105,
+          "bladro1": 103,
+          "blhori1": 105,
+          "comior1": 105,
+          "gybpri1": 101,
+          "houcro1": 103,
+          "putbab1": 105,
+          "ruftre2": 105,
+          "tibfly3": 105,
+          "whtkin2": 105
+        },
+        "validation_samples": 231,
+        "validation_distance_quantiles": {
+          "p50": 0.271643,
+          "p85": 0.369413,
+          "p90": 0.401937,
+          "p95": 0.450729
+        },
+        "distance_scale": 0.401937,
+        "known_conf_min": 0.65,
+        "known_margin_min": 0.2,
+        "known_novelty_max": 0.5116,
+        "known_dist_max": 0.4019,
+        "unfam_novelty_min": 0.5878,
+        "unfam_dist_min": 0.3442,
+        "unfam_extreme_dist_min": 0.4507,
+        "noise_cues": {
+          "empty_brightness_min": 12.0,
+          "empty_brightness_max": 248.0,
+          "empty_contrast_min": 10.0,
+          "empty_blur_min": 12.0
+        },
+        "noise_validation_reference": {}
+      },
+      "audio": {
+        "temperature": 2.33808,
+        "prototype_file": "models/open_set/audio_prototypes.npz",
+        "train_prototype_counts": {
+          "asikoe2": 192,
+          "bladro1": 84,
+          "blhori1": 97,
+          "comior1": 106,
+          "gybpri1": 72,
+          "houcro1": 96,
+          "putbab1": 110,
+          "ruftre2": 89,
+          "tibfly3": 59,
+          "whtkin2": 104
+        },
+        "validation_samples": 239,
+        "validation_distance_quantiles": {
+          "p50": 0.105468,
+          "p85": 0.161581,
+          "p90": 0.182162,
+          "p95": 0.206657
+        },
+        "distance_scale": 0.182162,
+        "known_conf_min": 0.6,
+        "known_margin_min": 0.15,
+        "known_novelty_max": 0.5735,
+        "known_dist_max": 0.1822,
+        "unfam_novelty_min": 0.6325,
+        "unfam_dist_min": 0.1526,
+        "unfam_extreme_dist_min": 0.2067,
+        "noise_cues": {
+          "near_silent_silence_pct": 85.0,
+          "near_silent_rms_max": 0.0025,
+          "broadband_flatness_min": 0.0642,
+          "low_centroid_hz_max": 1347.97,
+          "noise_conf_ceiling": 0.72,
+          "noise_dist_min": 0.1616
+        },
+        "noise_validation_reference": {
+          "n_nonbird_val": 368,
+          "bird_val_centroid_p10_hz": 1404.14,
+          "bird_val_flatness_p90": 0.07557
+        }
+      }
+    }
+  },
+  "image_evaluation": {
+    "known_test_n": 227,
+    "unfamiliar_test_n": 200,
+    "known_closed_set_accuracy": 0.7885,
+    "known_accepted_accuracy": 0.902,
+    "known_acceptance_rate": 0.674,
+    "false_unfamiliar_rate_on_known_test": 0.1233,
+    "known_category_breakdown": {
+      "KNOWN": 153,
+      "AMBIGUOUS": 46,
+      "POTENTIALLY_UNFAMILIAR": 28,
+      "NOISE": 0,
+      "INSUFFICIENT_EVIDENCE": 0
+    },
+    "unfamiliar_category_breakdown": {
+      "KNOWN": 46,
+      "AMBIGUOUS": 75,
+      "POTENTIALLY_UNFAMILIAR": 79,
+      "NOISE": 0,
+      "INSUFFICIENT_EVIDENCE": 0
+    },
+    "unfamiliar_strict_recall": 0.395,
+    "unfamiliar_non_known_rejection_rate": 0.77,
+    "auroc_novelty_score": 0.7972,
+    "auroc_prototype_distance": 0.745,
+    "per_unfamiliar_species_breakdown": {
+      "ashpri1": {
+        "AMBIGUOUS": 16,
+        "KNOWN": 19,
+        "POTENTIALLY_UNFAMILIAR": 15
+      },
+      "grejun2": {
+        "AMBIGUOUS": 15,
+        "KNOWN": 9,
+        "POTENTIALLY_UNFAMILIAR": 26
+      },
+      "mawthr1": {
+        "AMBIGUOUS": 26,
+        "KNOWN": 10,
+        "POTENTIALLY_UNFAMILIAR": 14
+      },
+      "whcbar1": {
+        "AMBIGUOUS": 18,
+        "KNOWN": 8,
+        "POTENTIALLY_UNFAMILIAR": 24
+      }
+    },
+    "known_species_confusion_matrix_classes": [
+      "asikoe2",
+      "bladro1",
+      "blhori1",
+      "comior1",
+      "gybpri1",
+      "houcro1",
+      "putbab1",
+      "ruftre2",
+      "tibfly3",
+      "whtkin2"
+    ],
+    "known_species_confusion_matrix": [
+      [
+        12,
+        5,
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        17,
+        0,
+        1,
+        1,
+        4,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        21,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        19,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        1,
+        1,
+        18,
+        0,
+        3,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        0,
+        16,
+        0,
+        1,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        22,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        19,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        17,
+        1
+      ],
+      [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        18
+      ]
+    ],
+    "unfamiliar_clustering": {
+      "modality": "image",
+      "num_items": 79,
+      "num_clusters": 73,
+      "num_recurring_groups": 4,
+      "mean_recurring_cluster_purity": 1.0,
+      "nmi": 0.4824,
+      "ari": 0.0167,
+      "top_clusters": [
+        {
+          "cluster_id": "image_cluster_001",
+          "modality": "image",
+          "num_related_observations": 4,
+          "is_recurring_group": true,
+          "mean_cosine_similarity": 0.7957,
+          "min_pairwise_cosine_similarity": 0.789,
+          "observation_ids": [
+            "img_grejun2_106662419_179228540",
+            "img_grejun2_248040450_443116277",
+            "img_grejun2_325296798_588943865",
+            "img_grejun2_43905156_69626633"
+          ],
+          "representative_observation_id": "img_grejun2_325296798_588943865",
+          "timestamps": [
+            "2022-02-12",
+            "2024-10-18",
+            "2025-11-05",
+            "2017-02-12"
+          ],
+          "similarity_evidence": "Average-linkage cosine clustering (threshold>=0.78) in 1280-D image embedding space; mean pairwise sim=0.7957, min pairwise sim=0.7890.",
+          "investigation_recommendation": "Recurring image cluster of 4 potentially unfamiliar observations (mean cosine similarity=0.796); prioritize taxonomic/expert verification and bioacoustic/image comparison."
+        },
+        {
+          "cluster_id": "image_cluster_002",
+          "modality": "image",
+          "num_related_observations": 2,
+          "is_recurring_group": true,
+          "mean_cosine_similarity": 0.7941,
+          "min_pairwise_cosine_similarity": 0.7941,
+          "observation_ids": [
+            "img_grejun2_228527608_405537374",
+            "img_grejun2_413343091_760735479"
+          ],
+          "representative_observation_id": "img_grejun2_228527608_405537374",
+          "timestamps": [
+            "2023-04-06",
+            "2017-02-26"
+          ],
+          "similarity_evidence": "Average-linkage cosine clustering (threshold>=0.78) in 1280-D image embedding space; mean pairwise sim=0.7941, min pairwise sim=0.7941.",
+          "investigation_recommendation": "Recurring image cluster of 2 potentially unfamiliar observations (mean cosine similarity=0.794); prioritize taxonomic/expert verification and bioacoustic/image comparison."
+        },
+        {
+          "cluster_id": "image_cluster_003",
+          "modality": "image",
+          "num_related_observations": 2,
+          "is_recurring_group": true,
+          "mean_cosine_similarity": 0.7946,
+          "min_pairwise_cosine_similarity": 0.7946,
+          "observation_ids": [
+            "img_mawthr1_102231888_170847885",
+            "img_mawthr1_336414706_611331474"
+          ],
+          "representative_observation_id": "img_mawthr1_102231888_170847885",
+          "timestamps": [
+            "2019-02-02",
+            "2026-01-24"
+          ],
+          "similarity_evidence": "Average-linkage cosine clustering (threshold>=0.78) in 1280-D image embedding space; mean pairwise sim=0.7946, min pairwise sim=0.7946.",
+          "investigation_recommendation": "Recurring image cluster of 2 potentially unfamiliar observations (mean cosine similarity=0.795); prioritize taxonomic/expert verification and bioacoustic/image comparison."
+        },
+        {
+          "cluster_id": "image_cluster_004",
+          "modality": "image",
+          "num_related_observations": 2,
+          "is_recurring_group": true,
+          "mean_cosine_similarity": 0.7865,
+          "min_pairwise_cosine_similarity": 0.7865,
+          "observation_ids": [
+            "img_mawthr1_312857590_564913388",
+            "img_mawthr1_314791386_568584338"
+          ],
+          "representative_observation_id": "img_mawthr1_312857590_564913388",
+          "timestamps": [
+            "2025-09-07",
+            "2025-09-07"
+          ],
+          "similarity_evidence": "Average-linkage cosine clustering (threshold>=0.78) in 1280-D image embedding space; mean pairwise sim=0.7865, min pairwise sim=0.7865.",
+          "investigation_recommendation": "Recurring image cluster of 2 potentially unfamiliar observations (mean cosine similarity=0.787); prioritize taxonomic/expert verification and bioacoustic/image comparison."
+        },
+        {
+          "cluster_id": "image_cluster_005",
+          "modality": "image",
+          "num_related_observations": 1,
+          "is_recurring_group": false,
+          "mean_cosine_similarity": 1.0,
+          "min_pairwise_cosine_similarity": 1.0,
+          "observation_ids": [
+            "img_ashpri1_111741151_188671219"
+          ],
+          "representative_observation_id": "img_ashpri1_111741151_188671219",
+          "timestamps": [
+            "2022-04-17"
+          ],
+          "similarity_evidence": "Average-linkage cosine clustering (threshold>=0.78) in 1280-D image embedding space; mean pairwise sim=1.0000, min pairwise sim=1.0000.",
+          "investigation_recommendation": "Isolated singleton unfamiliar image observation; monitor for future similar detections before field deployment."
+        }
+      ]
+    }
+  },
+  "audio_evaluation": {
+    "known_test_n": 238,
+    "unfamiliar_test_n": 249,
+    "known_closed_set_accuracy": 0.6303,
+    "known_accepted_accuracy": 0.875,
+    "known_acceptance_rate": 0.437,
+    "false_unfamiliar_rate_on_known_test": 0.084,
+    "known_category_breakdown": {
+      "KNOWN": 104,
+      "AMBIGUOUS": 43,
+      "POTENTIALLY_UNFAMILIAR": 20,
+      "NOISE": 71,
+      "INSUFFICIENT_EVIDENCE": 0
+    },
+    "unfamiliar_category_breakdown": {
+      "KNOWN": 65,
+      "AMBIGUOUS": 67,
+      "POTENTIALLY_UNFAMILIAR": 33,
+      "NOISE": 84,
+      "INSUFFICIENT_EVIDENCE": 0
+    },
+    "unfamiliar_strict_recall": 0.1325,
+    "unfamiliar_non_known_rejection_rate": 0.739,
+    "auroc_novelty_score": 0.6119,
+    "auroc_prototype_distance": 0.5541,
+    "per_unfamiliar_species_breakdown": {
+      "ashpri1": {
+        "AMBIGUOUS": 22,
+        "KNOWN": 31,
+        "NOISE": 23,
+        "POTENTIALLY_UNFAMILIAR": 20
+      },
+      "grejun2": {
+        "AMBIGUOUS": 21,
+        "KNOWN": 4,
+        "NOISE": 20,
+        "POTENTIALLY_UNFAMILIAR": 6
+      },
+      "mawthr1": {
+        "AMBIGUOUS": 14,
+        "KNOWN": 22,
+        "NOISE": 8,
+        "POTENTIALLY_UNFAMILIAR": 2
+      },
+      "whcbar1": {
+        "AMBIGUOUS": 10,
+        "KNOWN": 8,
+        "NOISE": 33,
+        "POTENTIALLY_UNFAMILIAR": 5
+      }
+    },
+    "known_species_confusion_matrix_classes": [
+      "asikoe2",
+      "bladro1",
+      "blhori1",
+      "comior1",
+      "gybpri1",
+      "houcro1",
+      "putbab1",
+      "ruftre2",
+      "tibfly3",
+      "whtkin2"
+    ],
+    "known_species_confusion_matrix": [
+      [
+        26,
+        0,
+        3,
+        7,
+        0,
+        3,
+        0,
+        1,
+        0,
+        2
+      ],
+      [
+        0,
+        10,
+        0,
+        5,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        17,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        15,
+        0,
+        0,
+        4,
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        2,
+        14,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        16,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        4,
+        0,
+        0,
+        15,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        14,
+        0,
+        1
+      ],
+      [
+        0,
+        8,
+        1,
+        5,
+        0,
+        1,
+        1,
+        0,
+        7,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        3,
+        1,
+        1,
+        0,
+        5,
+        0,
+        16
+      ]
+    ],
+    "unfamiliar_clustering": {
+      "modality": "audio",
+      "num_items": 33,
+      "num_clusters": 32,
+      "num_recurring_groups": 1,
+      "mean_recurring_cluster_purity": 1.0,
+      "nmi": 0.4727,
+      "ari": 0.0055,
+      "top_clusters": [
+        {
+          "cluster_id": "audio_cluster_001",
+          "modality": "audio",
+          "num_related_observations": 2,
+          "is_recurring_group": true,
+          "mean_cosine_similarity": 0.8776,
+          "min_pairwise_cosine_similarity": 0.8776,
+          "observation_ids": [
+            "aud_ashpri1_XC322644",
+            "aud_ashpri1_XC754292"
+          ],
+          "representative_observation_id": "aud_ashpri1_XC754292",
+          "timestamps": [
+            null,
+            null
+          ],
+          "similarity_evidence": "Average-linkage cosine clustering (threshold>=0.85) in 1280-D audio embedding space; mean pairwise sim=0.8776, min pairwise sim=0.8776.",
+          "investigation_recommendation": "Recurring audio cluster of 2 potentially unfamiliar observations (mean cosine similarity=0.878); prioritize taxonomic/expert verification and bioacoustic/image comparison."
+        },
+        {
+          "cluster_id": "audio_cluster_002",
+          "modality": "audio",
+          "num_related_observations": 1,
+          "is_recurring_group": false,
+          "mean_cosine_similarity": 1.0,
+          "min_pairwise_cosine_similarity": 1.0,
+          "observation_ids": [
+            "aud_ashpri1_XC116339"
+          ],
+          "representative_observation_id": "aud_ashpri1_XC116339",
+          "timestamps": [
+            null
+          ],
+          "similarity_evidence": "Average-linkage cosine clustering (threshold>=0.85) in 1280-D audio embedding space; mean pairwise sim=1.0000, min pairwise sim=1.0000.",
+          "investigation_recommendation": "Isolated singleton unfamiliar audio observation; monitor for future similar detections before field deployment."
+        },
+        {
+          "cluster_id": "audio_cluster_003",
+          "modality": "audio",
+          "num_related_observations": 1,
+          "is_recurring_group": false,
+          "mean_cosine_similarity": 1.0,
+          "min_pairwise_cosine_similarity": 1.0,
+          "observation_ids": [
+            "aud_ashpri1_XC197604"
+          ],
+          "representative_observation_id": "aud_ashpri1_XC197604",
+          "timestamps": [
+            null
+          ],
+          "similarity_evidence": "Average-linkage cosine clustering (threshold>=0.85) in 1280-D audio embedding space; mean pairwise sim=1.0000, min pairwise sim=1.0000.",
+          "investigation_recommendation": "Isolated singleton unfamiliar audio observation; monitor for future similar detections before field deployment."
+        },
+        {
+          "cluster_id": "audio_cluster_004",
+          "modality": "audio",
+          "num_related_observations": 1,
+          "is_recurring_group": false,
+          "mean_cosine_similarity": 1.0,
+          "min_pairwise_cosine_similarity": 1.0,
+          "observation_ids": [
+            "aud_ashpri1_XC214126"
+          ],
+          "representative_observation_id": "aud_ashpri1_XC214126",
+          "timestamps": [
+            null
+          ],
+          "similarity_evidence": "Average-linkage cosine clustering (threshold>=0.85) in 1280-D audio embedding space; mean pairwise sim=1.0000, min pairwise sim=1.0000.",
+          "investigation_recommendation": "Isolated singleton unfamiliar audio observation; monitor for future similar detections before field deployment."
+        },
+        {
+          "cluster_id": "audio_cluster_005",
+          "modality": "audio",
+          "num_related_observations": 1,
+          "is_recurring_group": false,
+          "mean_cosine_similarity": 1.0,
+          "min_pairwise_cosine_similarity": 1.0,
+          "observation_ids": [
+            "aud_ashpri1_XC309696"
+          ],
+          "representative_observation_id": "aud_ashpri1_XC309696",
+          "timestamps": [
+            null
+          ],
+          "similarity_evidence": "Average-linkage cosine clustering (threshold>=0.85) in 1280-D audio embedding space; mean pairwise sim=1.0000, min pairwise sim=1.0000.",
+          "investigation_recommendation": "Isolated singleton unfamiliar audio observation; monitor for future similar detections before field deployment."
+        }
+      ]
+    }
+  },
+  "esc50_noise_test": {
+    "total_noise_test_n": 400,
+    "non_bird_noise_n": 368,
+    "bird_related_esc50_n": 32,
+    "non_bird_strict_noise_rate": 0.606,
+    "non_bird_non_known_rejection_rate": 0.9864,
+    "non_bird_category_breakdown": {
+      "KNOWN": 5,
+      "AMBIGUOUS": 8,
+      "POTENTIALLY_UNFAMILIAR": 132,
+      "NOISE": 223,
+      "INSUFFICIENT_EVIDENCE": 0
+    },
+    "by_noise_role": {
+      "ANTHROPOGENIC": {
+        "AMBIGUOUS": 3,
+        "KNOWN": 2,
+        "NOISE": 60,
+        "POTENTIALLY_UNFAMILIAR": 23
+      },
+      "NATURAL_ENVIRONMENTAL": {
+        "AMBIGUOUS": 0,
+        "KNOWN": 0,
+        "NOISE": 38,
+        "POTENTIALLY_UNFAMILIAR": 18
+      },
+      "NON_TARGET_BIOLOGICAL": {
+        "AMBIGUOUS": 3,
+        "KNOWN": 1,
+        "NOISE": 40,
+        "POTENTIALLY_UNFAMILIAR": 20
+      },
+      "OTHER": {
+        "AMBIGUOUS": 2,
+        "KNOWN": 2,
+        "NOISE": 85,
+        "POTENTIALLY_UNFAMILIAR": 71
+      }
+    },
+    "bird_related_breakdown": {
+      "KNOWN": 8,
+      "AMBIGUOUS": 5,
+      "POTENTIALLY_UNFAMILIAR": 7,
+      "NOISE": 12,
+      "INSUFFICIENT_EVIDENCE": 0
+    }
+  },
+  "western_ghats_soundscapes": {
+    "note": "Real Western Ghats multi-species field soundscapes with overlapping background chorus (out-of-domain vs single-species focal BirdCLEF training).",
+    "known_annotated_windows_n": 27,
+    "known_top1_accuracy": 0.1852,
+    "known_top3_hit_rate": 0.3333,
+    "known_category_breakdown": {
+      "KNOWN": 2,
+      "AMBIGUOUS": 0,
+      "POTENTIALLY_UNFAMILIAR": 0,
+      "NOISE": 25,
+      "INSUFFICIENT_EVIDENCE": 0
+    },
+    "unfamiliar_annotated_windows_n": 24,
+    "unfamiliar_non_known_rejection_rate": 0.9583,
+    "unfamiliar_strict_recall": 0.0,
+    "unfamiliar_category_breakdown": {
+      "KNOWN": 1,
+      "AMBIGUOUS": 0,
+      "POTENTIALLY_UNFAMILIAR": 0,
+      "NOISE": 23,
+      "INSUFFICIENT_EVIDENCE": 0
+    }
+  },
+  "camera_trap_robustness_subset": {
+    "EMPTY_FRAME": {
+      "n": 30,
+      "non_known_rejection_rate": 1.0,
+      "category_breakdown": {
+        "KNOWN": 0,
+        "AMBIGUOUS": 0,
+        "POTENTIALLY_UNFAMILIAR": 30,
+        "NOISE": 0,
+        "INSUFFICIENT_EVIDENCE": 0
+      }
+    },
+    "SINGLE_ANIMAL_NON_BIRD": {
+      "n": 30,
+      "non_known_rejection_rate": 0.9667,
+      "category_breakdown": {
+        "KNOWN": 1,
+        "AMBIGUOUS": 3,
+        "POTENTIALLY_UNFAMILIAR": 26,
+        "NOISE": 0,
+        "INSUFFICIENT_EVIDENCE": 0
+      }
+    }
+  }
+}

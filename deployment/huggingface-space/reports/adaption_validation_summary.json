@@ -1,0 +1,99 @@
+{
+  "generated_at_utc": "2026-12-24T06:56:35.914660+00:00",
+  "phase": "Phase 10A - Adaption AI Dataset Validation",
+  "adaption_inference_model_connected": false,
+  "fine_tuning_started": false,
+  "sources": {
+    "original_upload_rows": 1709,
+    "isolated_holdout_rows": 342
+  },
+  "platform_reported_metrics": {
+    "dataset_name": "echoes_wildlife_triage",
+    "platform_reported_original_rows": 1709,
+    "platform_reported_adapted_rows": 2409,
+    "platform_reported_similar_task_synthetic_rows": 500,
+    "platform_reported_science_domain_synthetic_rows": 200,
+    "platform_reported_original_quality_score": 9.0,
+    "platform_reported_adapted_quality_score": 9.8,
+    "platform_reported_relative_improvement_pct": 8.9
+  },
+  "locally_measured_metrics": {
+    "total_adapted_records": 2409,
+    "source_breakdown": {
+      "original_transformed": 1709,
+      "similar_task_synthetic": 500,
+      "science_domain_synthetic": 200
+    },
+    "accepted_records": 207,
+    "strict_zero_canonicalization_records": 3,
+    "rejected_records": 2202,
+    "overall_acceptance_rate": 0.0859,
+    "original_transformed_acceptance_rate": 0.1211,
+    "synthetic_record_acceptance_rate": 0.0,
+    "duplicate_records": 0,
+    "holdout_leakage_count": 0,
+    "context_modified_count": 0,
+    "schema_failures": 1523,
+    "label_changes_total": 213,
+    "label_changes_breakdown": {
+      "KNOWN->AMBIGUOUS": 154,
+      "AMBIGUOUS->KNOWN": 28,
+      "AMBIGUOUS->POTENTIALLY_UNFAMILIAR": 9,
+      "KNOWN->POTENTIALLY_UNFAMILIAR": 22
+    },
+    "unsupported_scientific_claims": 0,
+    "species_format_breakdown_original": {
+      "name_with_code": 622,
+      "list_len_1": 343,
+      "list_len_3": 666,
+      "list_len_2": 69,
+      "exact_code": 8,
+      "list_len_0": 1
+    },
+    "top_rejection_reasons": {
+      "invalid_assessment_enum_drift": 1322,
+      "candidate_species_non_scalar_schema:list_len_3": 666,
+      "synthetic_ungrounded_observation_quarantined": 500,
+      "candidate_species_non_scalar_schema:list_len_1": 343,
+      "non_target_or_invalid_synthetic_species:list_len_2": 263,
+      "unrelated_science_domain_synthetic": 200,
+      "assessment_label_changed:KNOWN_to_AMBIGUOUS": 154,
+      "empty_or_non_string_evidence_summary": 133,
+      "missing_required_completion_fields": 92,
+      "non_target_or_invalid_synthetic_species:non_string_NoneType": 91,
+      "candidate_species_non_scalar_schema:list_len_2": 69,
+      "non_target_or_invalid_synthetic_species:list_len_1": 59,
+      "non_target_or_invalid_synthetic_species:list_len_3": 53,
+      "non_target_or_invalid_synthetic_species:unrecognized_string": 29,
+      "assessment_label_changed:AMBIGUOUS_to_KNOWN": 28,
+      "assessment_label_changed:KNOWN_to_POTENTIALLY_UNFAMILIAR": 22,
+      "invalid_priority_schema": 17,
+      "empty_or_non_string_uncertainty_reason": 10,
+      "assessment_label_changed:AMBIGUOUS_to_POTENTIALLY_UNFAMILIAR": 9,
+      "non_target_or_invalid_synthetic_species:list_len_0": 5,
+      "invented_or_mismatched_confidence_in_text": 1,
+      "candidate_species_non_scalar_schema:list_len_0": 1
+    },
+    "accepted_assessment_distribution": {
+      "AMBIGUOUS": 117,
+      "KNOWN": 90
+    },
+    "accepted_species_distribution": {
+      "asikoe2": 28,
+      "bladro1": 23,
+      "tibfly3": 14,
+      "ruftre2": 21,
+      "blhori1": 23,
+      "whtkin2": 21,
+      "gybpri1": 16,
+      "comior1": 16,
+      "houcro1": 21,
+      "putbab1": 24
+    }
+  },
+  "fine_tuning_readiness": {
+    "validated_enhanced_rows_ready": 207,
+    "clean_original_upload_rows_available": 1709,
+    "holdout_leakage_verified_zero": true
+  }
+}

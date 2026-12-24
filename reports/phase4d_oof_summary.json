@@ -263,31 +263,31 @@
     "recordings_with_any_disagreement": 716
   },
   "ecological_plausibility_counts": {
-    "SUPPORTED": 1055,
-    "UNUSUAL": 973,
-    "INSUFFICIENT_EVIDENCE": 23
+    "SUPPORTED": 1402,
+    "INSUFFICIENT_EVIDENCE": 623,
+    "UNUSUAL": 26
   },
   "instruction_dataset": {
     "total_rows": 2051,
     "adaption_train_rows": 1709,
     "adaption_eval_holdout_rows": 342,
     "assessment_counts": {
-      "AMBIGUOUS": 1475,
-      "KNOWN": 576
+      "KNOWN": 1104,
+      "AMBIGUOUS": 947
     },
     "scenario_counts": {
-      "ecologically_unusual_observation": 973,
-      "supported_known_species": 576,
-      "ambiguous_low_confidence": 235,
-      "ambiguous_conflicting_evidence": 126,
-      "additional_verification_required": 118,
-      "insufficient_observation_quality": 23
+      "supported_known_species": 1104,
+      "ambiguous_low_confidence": 395,
+      "ambiguous_conflicting_evidence": 259,
+      "additional_verification_required": 219,
+      "insufficient_observation_quality": 48,
+      "ecologically_unusual_observation": 26
     },
     "priority_counts": {
-      "HIGH": 973,
-      "LOW": 576,
-      "MEDIUM_HIGH": 324,
-      "MEDIUM": 178
+      "LOW": 1104,
+      "MEDIUM_HIGH": 592,
+      "MEDIUM": 329,
+      "HIGH": 26
     }
   },
   "visualizations_generated": [
