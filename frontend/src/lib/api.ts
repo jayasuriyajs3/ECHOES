@@ -547,3 +547,69 @@ export async function downloadReportPdf(id: string): Promise<void> {
   a.remove();
   window.URL.revokeObjectURL(url);
 }
+
+export async function fetchGhostSummary() {
+  const res = await apiRequest<import('../types/api').GhostSummaryResponseData>('/api/ghost/summary');
+  return res.data;
+}
+
+export async function fetchGhostRegionalTrends(region?: string) {
+  const qs = region ? `?region=${encodeURIComponent(region)}` : '';
+  const res = await apiRequest<import('../types/api').GhostRegionalTrendsData>(`/api/ghost/regional-trends${qs}`);
+  return res.data;
+}
+
+export async function fetchGhostModelComparison() {
+  const res = await apiRequest<import('../types/api').GhostModelComparisonData>('/api/ghost/model-comparison');
+  return res.data;
+}
+
+export async function fetchGhostSpecies(partition: 'CAL' | 'BLIND' = 'CAL', region = 'ALL') {
+  const qs = `?partition=${encodeURIComponent(partition)}&region=${encodeURIComponent(region)}`;
+  const res = await apiRequest<{ partition: string; region: string; species: import('../types/api').GhostSpeciesRiskRow[] }>(
+    `/api/ghost/species${qs}`
+  );
+  return res.data;
+}
+
+export async function fetchGhostAuditPlan() {
+  const res = await apiRequest<import('../types/api').GhostAuditPlanData>('/api/ghost/audit-plan');
+  return res.data;
+}
+
+export async function fetchGhostInsights() {
+  const res = await apiRequest<{ insights: import('../types/api').GhostInsightItem[] }>('/api/ghost/insights');
+  return res.data.insights;
+}
+
+export async function downloadGhostReportPdf(): Promise<void> {
+  if (!API_BASE_URL) {
+    throw new EchoesApiError('VITE_API_BASE_URL is not configured.', 0, 'CONFIG_ERROR');
+  }
+  const { signal, cleanup } = mergeAbortSignals(undefined, 90_000);
+  let resp: Response;
+  try {
+    resp = await fetch(`${API_BASE_URL}/api/ghost/report`, { method: 'GET', signal });
+  } catch (err) {
+    cleanup();
+    const isTimeout = err instanceof DOMException && err.name === 'TimeoutError';
+    throw new EchoesApiError(
+      isTimeout ? 'Ghost PDF download timed out.' : 'Unable to reach backend for Ghost PDF download.',
+      isTimeout ? 504 : 0,
+      isTimeout ? 'TIMEOUT_ERROR' : 'NETWORK_ERROR'
+    );
+  }
+  cleanup();
+  if (!resp.ok) {
+    throw new EchoesApiError(friendlyHttpErrorMessage(resp.status), resp.status, `HTTP_${resp.status}`);
+  }
+  const blob = await resp.blob();
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'echoes_ghost_population_scientific_report.pdf';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.URL.revokeObjectURL(url);
+}

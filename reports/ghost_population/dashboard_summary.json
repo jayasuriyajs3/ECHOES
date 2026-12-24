@@ -1,0 +1,425 @@
+{
+  "mission": "THE GHOST POPULATION \u2014 Sampling-Bias Correction & Ecological Intelligence",
+  "dataset_stats": {
+    "total_sites": 120,
+    "cal_sites": 60,
+    "blind_sites": 60,
+    "species": 10,
+    "waves": [
+      "W0",
+      "W1",
+      "W2",
+      "W3"
+    ],
+    "clean_surveys": 5760,
+    "clean_detector_outputs": 57600
+  },
+  "model_comparison": [
+    {
+      "model_name": "Naive_Reported_Rate (Ref)",
+      "algorithm": "Raw uncalibrated replicate positive rate",
+      "features_used": "reported_detection only",
+      "validation_strategy": "5-fold StratifiedGroupKFold (by site_id)",
+      "log_loss": 0.86434,
+      "brier_score": 0.29166,
+      "ece": 0.34156,
+      "roc_auc": 0.88747,
+      "pr_auc": 0.8908,
+      "accuracy_at_05": 0.54583,
+      "f1_at_05": 0.15895,
+      "region_wave_trend_mae": 0.34156,
+      "local_loss_roc_auc": 0.78102,
+      "cv_inference_sec": 0.0,
+      "peak_rss_mb": 153.8,
+      "limitations": "Severe downward bias in NORTH outages and upward F2 FP inflation in SOUTH"
+    },
+    {
+      "model_name": "M1_Simple_Baseline_Logistic",
+      "algorithm": "LogisticRegression on uncalibrated naive summaries",
+      "features_used": "naive_rep_rate, mean/max_model_score, mean_effort_frac",
+      "validation_strategy": "5-fold StratifiedGroupKFold (by site_id)",
+      "log_loss": 0.40848,
+      "brier_score": 0.13051,
+      "ece": 0.01869,
+      "roc_auc": 0.89228,
+      "pr_auc": 0.90426,
+      "accuracy_at_05": 0.82292,
+      "f1_at_05": 0.81286,
+      "region_wave_trend_mae": 0.05257,
+      "local_loss_roc_auc": 0.86268,
+      "cv_inference_sec": 0.0209,
+      "peak_rss_mb": 153.8,
+      "limitations": "No firmware shift correction, no habitat dynamics, no temporal persistence"
+    },
+    {
+      "model_name": "M2_Calibrated_Detector_GBDT",
+      "algorithm": "Fold-isolated Replicate Logistic LLR + HistGBDT & Logistic blend",
+      "features_used": "Calibrated F1/F2 LLR features, habitat, delta-habitat, suitability (32 feats)",
+      "validation_strategy": "5-fold StratifiedGroupKFold (by site_id)",
+      "log_loss": 0.30528,
+      "brier_score": 0.09472,
+      "ece": 0.01444,
+      "roc_auc": 0.94101,
+      "pr_auc": 0.94808,
+      "accuracy_at_05": 0.86667,
+      "f1_at_05": 0.86207,
+      "region_wave_trend_mae": 0.0157,
+      "local_loss_roc_auc": 0.89907,
+      "cv_inference_sec": 0.8319,
+      "peak_rss_mb": 218.96,
+      "limitations": "Single-wave inference ignores temporal autocorrelation across adjacent waves"
+    },
+    {
+      "model_name": "M3_Ablation_HMM_Filter_Only",
+      "algorithm": "Forward-Backward Dynamic HMM Smoother (pure emission + Markov prior)",
+      "features_used": "Dampened Bayes LLR + habitat persistence/colonization priors",
+      "validation_strategy": "5-fold StratifiedGroupKFold (by site_id)",
+      "log_loss": 0.8358,
+      "brier_score": 0.23005,
+      "ece": 0.19398,
+      "roc_auc": 0.79124,
+      "pr_auc": 0.77899,
+      "accuracy_at_05": 0.71708,
+      "f1_at_05": 0.71094,
+      "region_wave_trend_mae": 0.01278,
+      "local_loss_roc_auc": 0.68626,
+      "cv_inference_sec": 0.9053,
+      "peak_rss_mb": 218.96,
+      "limitations": "Correlated replicate LLR variance over-sharpens binary wave posteriors without meta calibration"
+    },
+    {
+      "model_name": "M3_Hybrid_Dynamic_HMM_Bayes (FINAL)",
+      "algorithm": "Forward-Backward HMM Smoother + Calibrated Detector GBDT + Lag Meta-Ensemble",
+      "features_used": "HMM forward/backward posteriors, M2 GBDT logits, lag logits, effort/firmware flags",
+      "validation_strategy": "5-fold StratifiedGroupKFold (by site_id)",
+      "log_loss": 0.28128,
+      "brier_score": 0.0826,
+      "ece": 0.0319,
+      "roc_auc": 0.95145,
+      "pr_auc": 0.95545,
+      "accuracy_at_05": 0.89167,
+      "f1_at_05": 0.88992,
+      "region_wave_trend_mae": 0.01497,
+      "local_loss_roc_auc": 0.90726,
+      "cv_inference_sec": 0.9053,
+      "peak_rss_mb": 218.96,
+      "limitations": "Trained on 60 CAL sites; relies on stationarity of F1/F2 sensor shift between CAL and BLIND"
+    }
+  ],
+  "improvement_m3_vs_m1": {
+    "log_loss_reduction_pct": 31.14,
+    "brier_reduction_pct": 36.71,
+    "roc_auc_gain": 0.05917,
+    "trend_mae_reduction_pct": 71.52
+  },
+  "cal_trends_w0_to_w3": {
+    "CENTRAL": {
+      "occupied": {
+        "W0": 0.51,
+        "W1": 0.515,
+        "W2": 0.44,
+        "W3": 0.415
+      },
+      "pred_prob": {
+        "W0": 0.5069,
+        "W1": 0.497,
+        "W2": 0.4709,
+        "W3": 0.4114
+      },
+      "naive_rep_rate": {
+        "W0": 0.1626,
+        "W1": 0.1545,
+        "W2": 0.1403,
+        "W3": 0.1132
+      }
+    },
+    "NORTH": {
+      "occupied": {
+        "W0": 0.5,
+        "W1": 0.505,
+        "W2": 0.48,
+        "W3": 0.455
+      },
+      "pred_prob": {
+        "W0": 0.494,
+        "W1": 0.4878,
+        "W2": 0.4552,
+        "W3": 0.426
+      },
+      "naive_rep_rate": {
+        "W0": 0.1595,
+        "W1": 0.1371,
+        "W2": 0.1032,
+        "W3": 0.0968
+      }
+    },
+    "SOUTH": {
+      "occupied": {
+        "W0": 0.54,
+        "W1": 0.555,
+        "W2": 0.525,
+        "W3": 0.525
+      },
+      "pred_prob": {
+        "W0": 0.5264,
+        "W1": 0.5622,
+        "W2": 0.5479,
+        "W3": 0.5214
+      },
+      "naive_rep_rate": {
+        "W0": 0.1758,
+        "W1": 0.158,
+        "W2": 0.2294,
+        "W3": 0.1971
+      }
+    }
+  },
+  "blind_trends_w0_to_w3": {
+    "CENTRAL": {
+      "pred_prob": {
+        "W0": 0.5733,
+        "W1": 0.5664,
+        "W2": 0.4872,
+        "W3": 0.452
+      },
+      "naive_rep_rate": {
+        "W0": 0.1877,
+        "W1": 0.1507,
+        "W2": 0.1536,
+        "W3": 0.1237
+      }
+    },
+    "NORTH": {
+      "pred_prob": {
+        "W0": 0.5509,
+        "W1": 0.5556,
+        "W2": 0.5087,
+        "W3": 0.4418
+      },
+      "naive_rep_rate": {
+        "W0": 0.17,
+        "W1": 0.1482,
+        "W2": 0.109,
+        "W3": 0.0882
+      }
+    },
+    "SOUTH": {
+      "pred_prob": {
+        "W0": 0.5314,
+        "W1": 0.5386,
+        "W2": 0.5397,
+        "W3": 0.5118
+      },
+      "naive_rep_rate": {
+        "W0": 0.1707,
+        "W1": 0.1562,
+        "W2": 0.2255,
+        "W3": 0.1976
+      }
+    }
+  },
+  "field_audit_plan_summary": {
+    "solver_status": "OPTIMAL",
+    "budget_limit": 30,
+    "total_cost_used": 30,
+    "budget_remaining": 0,
+    "selected_sites_count": 20,
+    "min_sites_per_region_required": 2,
+    "region_counts": {
+      "CENTRAL": 4,
+      "NORTH": 8,
+      "SOUTH": 8
+    },
+    "region_costs": {
+      "CENTRAL": 7,
+      "NORTH": 12,
+      "SOUTH": 11
+    },
+    "constraints_satisfied": true,
+    "total_utility": 8.86625,
+    "selected_site_ids": [
+      "SITE-113",
+      "SITE-001",
+      "SITE-041",
+      "SITE-040",
+      "SITE-101",
+      "SITE-114",
+      "SITE-047",
+      "SITE-004",
+      "SITE-026",
+      "SITE-015",
+      "SITE-062",
+      "SITE-077",
+      "SITE-031",
+      "SITE-017",
+      "SITE-028",
+      "SITE-096",
+      "SITE-088",
+      "SITE-009",
+      "SITE-099",
+      "SITE-083"
+    ]
+  },
+  "selected_audit_sites": [
+    {
+      "site_id": "SITE-001",
+      "region": "CENTRAL",
+      "audit_cost": 2,
+      "utility_score": 0.4468,
+      "expected_local_losses": 2.2448,
+      "mean_entropy": 0.2476
+    },
+    {
+      "site_id": "SITE-004",
+      "region": "NORTH",
+      "audit_cost": 1,
+      "utility_score": 0.5479,
+      "expected_local_losses": 2.1224,
+      "mean_entropy": 0.3228
+    },
+    {
+      "site_id": "SITE-009",
+      "region": "SOUTH",
+      "audit_cost": 1,
+      "utility_score": 0.2798,
+      "expected_local_losses": 2.2111,
+      "mean_entropy": 0.2325
+    },
+    {
+      "site_id": "SITE-015",
+      "region": "NORTH",
+      "audit_cost": 2,
+      "utility_score": 0.5035,
+      "expected_local_losses": 2.7093,
+      "mean_entropy": 0.2855
+    },
+    {
+      "site_id": "SITE-017",
+      "region": "SOUTH",
+      "audit_cost": 2,
+      "utility_score": 0.4921,
+      "expected_local_losses": 0.6508,
+      "mean_entropy": 0.3519
+    },
+    {
+      "site_id": "SITE-026",
+      "region": "NORTH",
+      "audit_cost": 1,
+      "utility_score": 0.5206,
+      "expected_local_losses": 2.3745,
+      "mean_entropy": 0.3333
+    },
+    {
+      "site_id": "SITE-028",
+      "region": "SOUTH",
+      "audit_cost": 2,
+      "utility_score": 0.4234,
+      "expected_local_losses": 0.8988,
+      "mean_entropy": 0.293
+    },
+    {
+      "site_id": "SITE-031",
+      "region": "SOUTH",
+      "audit_cost": 2,
+      "utility_score": 0.5884,
+      "expected_local_losses": 2.9,
+      "mean_entropy": 0.3025
+    },
+    {
+      "site_id": "SITE-040",
+      "region": "CENTRAL",
+      "audit_cost": 1,
+      "utility_score": 0.2801,
+      "expected_local_losses": 2.8932,
+      "mean_entropy": 0.208
+    },
+    {
+      "site_id": "SITE-041",
+      "region": "CENTRAL",
+      "audit_cost": 1,
+      "utility_score": 0.3882,
+      "expected_local_losses": 2.071,
+      "mean_entropy": 0.247
+    },
+    {
+      "site_id": "SITE-047",
+      "region": "NORTH",
+      "audit_cost": 2,
+      "utility_score": 0.57,
+      "expected_local_losses": 3.1873,
+      "mean_entropy": 0.3003
+    },
+    {
+      "site_id": "SITE-062",
+      "region": "NORTH",
+      "audit_cost": 1,
+      "utility_score": 0.4385,
+      "expected_local_losses": 3.1338,
+      "mean_entropy": 0.2341
+    },
+    {
+      "site_id": "SITE-077",
+      "region": "NORTH",
+      "audit_cost": 1,
+      "utility_score": 0.2974,
+      "expected_local_losses": 1.9901,
+      "mean_entropy": 0.2531
+    },
+    {
+      "site_id": "SITE-083",
+      "region": "SOUTH",
+      "audit_cost": 1,
+      "utility_score": 0.1982,
+      "expected_local_losses": 0.4148,
+      "mean_entropy": 0.2492
+    },
+    {
+      "site_id": "SITE-088",
+      "region": "SOUTH",
+      "audit_cost": 1,
+      "utility_score": 0.3786,
+      "expected_local_losses": 2.2085,
+      "mean_entropy": 0.2375
+    },
+    {
+      "site_id": "SITE-096",
+      "region": "SOUTH",
+      "audit_cost": 1,
+      "utility_score": 0.4085,
+      "expected_local_losses": 2.1624,
+      "mean_entropy": 0.2472
+    },
+    {
+      "site_id": "SITE-099",
+      "region": "SOUTH",
+      "audit_cost": 1,
+      "utility_score": 0.2475,
+      "expected_local_losses": 0.7119,
+      "mean_entropy": 0.2105
+    },
+    {
+      "site_id": "SITE-101",
+      "region": "NORTH",
+      "audit_cost": 3,
+      "utility_score": 0.6284,
+      "expected_local_losses": 2.6296,
+      "mean_entropy": 0.3362
+    },
+    {
+      "site_id": "SITE-113",
+      "region": "CENTRAL",
+      "audit_cost": 3,
+      "utility_score": 0.6426,
+      "expected_local_losses": 4.62,
+      "mean_entropy": 0.272
+    },
+    {
+      "site_id": "SITE-114",
+      "region": "NORTH",
+      "audit_cost": 1,
+      "utility_score": 0.5859,
+      "expected_local_losses": 2.7388,
+      "mean_entropy": 0.3128
+    }
+  ]
+}

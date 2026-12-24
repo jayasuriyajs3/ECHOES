@@ -1,0 +1,39 @@
+table,column,raw_dtype,is_primary_key,non_null_count,null_count,unique_raw_count,description
+sites,site_id,str,True,120,0,120,Unique monitoring site identifier (SITE-001 to SITE-120)
+sites,region,str,False,120,0,3,"Forest region (CENTRAL, NORTH, SOUTH)"
+sites,elevation_m,int64,False,120,0,118,Site elevation in meters above sea level
+sites,initial_canopy,float64,False,120,0,108,"Baseline canopy cover fraction [0,1]"
+sites,initial_isolation,float64,False,120,0,114,"Baseline habitat isolation index [0,1]"
+sites,audit_cost,int64,False,120,0,5,Field-verification resource units required to audit site
+species,species_id,str,True,10,0,10,Species code (SP01 to SP10)
+species,guild,str,False,10,0,5,"Ecological guild (canopy_bird, understory_bird, ground_mammal, nocturnal_mammal, amphibian)"
+species,audio_suitability,float64,False,10,0,10,"Relative acoustic detectability suitability [0,1]"
+species,camera_suitability,float64,False,10,0,10,"Relative camera-trap detectability suitability [0,1]"
+species,conservation_weight,int64,False,10,0,4,Conservation priority weight (1–4)
+habitat_by_wave,site_id,str,True,492,0,136,Foreign key to sites.site_id
+habitat_by_wave,wave,str,True,492,0,8,"Monitoring wave period (W0, W1, W2, W3)"
+habitat_by_wave,canopy_fraction,float64,False,486,6,355,"Wave-specific canopy fraction [0,1] (contains out-of-range sentinel noise)"
+habitat_by_wave,fragmentation,float64,False,478,14,365,"Wave-specific landscape fragmentation [0,1]"
+habitat_by_wave,disturbance_index,float64,False,482,10,344,"Wave-specific anthropogenic/edge disturbance [0,1]"
+habitat_by_wave,water_availability,float64,False,477,15,343,"Wave-specific hydrological availability [0,1]"
+surveys,survey_id,str,True,5864,0,5760,Unique replicate survey ID (SITE-XXX-WY-VZZ)
+surveys,site_id,str,False,5864,0,208,Foreign key to sites.site_id
+surveys,wave,str,False,5864,0,16,Survey wave (W0..W3)
+surveys,replicate,int64,False,5864,0,12,Within-wave replicate index (1..12)
+surveys,modality,str,False,5864,0,6,Autonomous sensor modality (audio or camera)
+surveys,scheduled_minutes,int64,False,5864,0,2,Planned monitoring duration in minutes (60 or 240)
+surveys,active_minutes,float64,False,5807,57,235,Actual operational sensor duration (0 indicates failure/outage)
+surveys,noise_index,float64,False,5734,130,835,"Ambient acoustic/background noise level [0,1]"
+surveys,obstruction_index,float64,False,5709,155,800,"Visual/physical occlusion level [0,1]"
+surveys,rain_index,float64,False,5721,143,877,"Rainfall interference severity [0,1]"
+surveys,firmware,str,False,5864,0,8,"Detector firmware release (F1 baseline, F2 W2–W3 rollout)"
+surveys,time_of_day,str,False,5864,0,9,"Diel window (dawn, day, night)"
+detector_outputs,survey_id,str,True,58637,0,6407,Foreign key to surveys.survey_id
+detector_outputs,species_id,str,True,58637,0,40,Foreign key to species.species_id
+detector_outputs,reported_detection,str,False,53838,4799,4,Binary detector alert (contains 0/1 and 'false'/'true'; NaN during outages)
+detector_outputs,model_score,str,False,53453,5184,9168,Continuous raw classifier confidence (contains '%' strings & out-of-bounds noise)
+detector_outputs,event_count,str,False,53849,4788,16,Detected event triggers per replicate (contains negative sentinels)
+reference_occupancy,site_id,str,True,2400,0,60,CAL site identifier (60 sites only)
+reference_occupancy,species_id,str,True,2400,0,10,Target species identifier (SP01..SP10)
+reference_occupancy,wave,str,True,2400,0,4,Wave period (W0..W3)
+reference_occupancy,occupied,int64,False,2400,0,2,True latent species occupancy (0 or 1; withheld for BLIND sites)

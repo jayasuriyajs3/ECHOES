@@ -1,0 +1,7 @@
+relative_path,extension,size_bytes,size_kb,sha256,row_count,column_count,partition_role
+detector_outputs.csv,.csv,1885176,1840.99,7cded8799249d8c6f3e91d7465a6abc9f460c066aed07a138a3755788ed5571b,58637,5,CAL_AND_BLIND
+habitat_by_wave.csv,.csv,17832,17.41,99fccdd016e7fe5a5de703b2ad709f90e67bdda6a861b4efb64e1e825b48db32,492,6,CAL_AND_BLIND
+reference_occupancy.csv,.csv,48034,46.91,93fcb9fc67d123f4667a9e9eb2506577b3841f2d72dbf3e8b5c46972290c69a9,2400,4,CAL_LABELS_ONLY
+sites.csv,.csv,4296,4.2,c497d83131fd2ae5bf79d35074fb2ff6ada4882632979d21d5dc4d6728f78b88,120,6,STATIC_SHARED
+species.csv,.csv,410,0.4,20cc16b07183065cd8cef8ed7df0b6967784555c6f6ff7e0dd1dc664dc01796a,10,5,STATIC_SHARED
+surveys.csv,.csv,411060,401.43,bf04dc22fd0f18dd545d3288f7c13ece713a0204d5f86f5252f60b65d0ccb911,5864,12,CAL_AND_BLIND

@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "exact_row_count_2400": true,
+    "no_missing_predictions": true,
+    "no_infinite_values": true,
+    "probabilities_in_unit_interval": true,
+    "unique_composite_keys": true,
+    "strictly_blind_sites_only": true,
+    "labelled_unevaluated_blind": true,
+    "audit_covers_all_60_blind_sites": true,
+    "audit_binary_selection": true,
+    "audit_total_cost_within_budget_30": true,
+    "audit_min_2_sites_every_region": true,
+    "all_passed": true
+  },
+  "blind_prediction_rows": 2400,
+  "audit_selected_sites": 20,
+  "audit_total_cost": 30,
+  "audit_region_counts": {
+    "NORTH": 8,
+    "SOUTH": 8,
+    "CENTRAL": 4
+  }
+}

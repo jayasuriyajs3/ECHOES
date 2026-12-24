@@ -1,0 +1,382 @@
+{
+  "validation_design": "5-fold StratifiedGroupKFold grouped strictly by site_id across 60 CAL sites (2,400 observations)",
+  "blind_partition_notice": "60 BLIND sites (2,400 site x species x wave pairs) have zero ground truth; blind scores are never fabricated.",
+  "best_model": "M3_Hybrid_Dynamic_HMM_Bayes",
+  "best_hyperparams": {
+    "llr_shrinkage": 0.14,
+    "hmm_weight": 0.2,
+    "log_loss": 0.28128
+  },
+  "models": {
+    "naive_reported_rate": {
+      "n_observations": 2400,
+      "log_loss": 0.86434,
+      "brier_score": 0.29166,
+      "ece": 0.34156,
+      "roc_auc": 0.88747,
+      "pr_auc": 0.8908,
+      "accuracy_at_05": 0.54583,
+      "f1_at_05": 0.15895,
+      "region_wave_trend_mae": 0.34156,
+      "region_wave_trend_rmse": 0.34296,
+      "local_loss_roc_auc": 0.78102,
+      "local_loss_pr_auc": 0.40059,
+      "regional_delta_errors": {
+        "CENTRAL": {
+          "true_w3_minus_w0": -0.095,
+          "pred_w3_minus_w0": -0.0485,
+          "delta_abs_error": 0.0465
+        },
+        "NORTH": {
+          "true_w3_minus_w0": -0.045,
+          "pred_w3_minus_w0": -0.0622,
+          "delta_abs_error": 0.0172
+        },
+        "SOUTH": {
+          "true_w3_minus_w0": -0.015,
+          "pred_w3_minus_w0": 0.0198,
+          "delta_abs_error": 0.0348
+        }
+      },
+      "w3_pred_loss_f1_at_035": 0.28387
+    },
+    "model_1_baseline": {
+      "n_observations": 2400,
+      "log_loss": 0.40848,
+      "brier_score": 0.13051,
+      "ece": 0.01869,
+      "roc_auc": 0.89228,
+      "pr_auc": 0.90426,
+      "accuracy_at_05": 0.82292,
+      "f1_at_05": 0.81286,
+      "region_wave_trend_mae": 0.05257,
+      "region_wave_trend_rmse": 0.06349,
+      "local_loss_roc_auc": 0.86268,
+      "local_loss_pr_auc": 0.56056,
+      "regional_delta_errors": {
+        "CENTRAL": {
+          "true_w3_minus_w0": -0.095,
+          "pred_w3_minus_w0": -0.0535,
+          "delta_abs_error": 0.0415
+        },
+        "NORTH": {
+          "true_w3_minus_w0": -0.045,
+          "pred_w3_minus_w0": -0.0431,
+          "delta_abs_error": 0.0019
+        },
+        "SOUTH": {
+          "true_w3_minus_w0": -0.015,
+          "pred_w3_minus_w0": 0.1213,
+          "delta_abs_error": 0.1363
+        }
+      },
+      "w3_pred_loss_f1_at_035": 0.57384
+    },
+    "model_2_detector_gbdt": {
+      "n_observations": 2400,
+      "log_loss": 0.30528,
+      "brier_score": 0.09472,
+      "ece": 0.01444,
+      "roc_auc": 0.94101,
+      "pr_auc": 0.94808,
+      "accuracy_at_05": 0.86667,
+      "f1_at_05": 0.86207,
+      "region_wave_trend_mae": 0.0157,
+      "region_wave_trend_rmse": 0.02021,
+      "local_loss_roc_auc": 0.89907,
+      "local_loss_pr_auc": 0.67411,
+      "regional_delta_errors": {
+        "CENTRAL": {
+          "true_w3_minus_w0": -0.095,
+          "pred_w3_minus_w0": -0.0996,
+          "delta_abs_error": 0.0046
+        },
+        "NORTH": {
+          "true_w3_minus_w0": -0.045,
+          "pred_w3_minus_w0": -0.0751,
+          "delta_abs_error": 0.0301
+        },
+        "SOUTH": {
+          "true_w3_minus_w0": -0.015,
+          "pred_w3_minus_w0": -0.0015,
+          "delta_abs_error": 0.0135
+        }
+      },
+      "w3_pred_loss_f1_at_035": 0.62551
+    },
+    "hmm_filter_ablation": {
+      "n_observations": 2400,
+      "log_loss": 0.8358,
+      "brier_score": 0.23005,
+      "ece": 0.19398,
+      "roc_auc": 0.79124,
+      "pr_auc": 0.77899,
+      "accuracy_at_05": 0.71708,
+      "f1_at_05": 0.71094,
+      "region_wave_trend_mae": 0.01278,
+      "region_wave_trend_rmse": 0.01631,
+      "local_loss_roc_auc": 0.68626,
+      "local_loss_pr_auc": 0.31929,
+      "regional_delta_errors": {
+        "CENTRAL": {
+          "true_w3_minus_w0": -0.095,
+          "pred_w3_minus_w0": -0.0603,
+          "delta_abs_error": 0.0347
+        },
+        "NORTH": {
+          "true_w3_minus_w0": -0.045,
+          "pred_w3_minus_w0": -0.0259,
+          "delta_abs_error": 0.0191
+        },
+        "SOUTH": {
+          "true_w3_minus_w0": -0.015,
+          "pred_w3_minus_w0": -0.0015,
+          "delta_abs_error": 0.0135
+        }
+      },
+      "w3_pred_loss_f1_at_035": 0.19549
+    },
+    "model_3_hybrid_hmm_bayes": {
+      "n_observations": 2400,
+      "log_loss": 0.28128,
+      "brier_score": 0.0826,
+      "ece": 0.0319,
+      "roc_auc": 0.95145,
+      "pr_auc": 0.95545,
+      "accuracy_at_05": 0.89167,
+      "f1_at_05": 0.88992,
+      "region_wave_trend_mae": 0.01497,
+      "region_wave_trend_rmse": 0.01792,
+      "local_loss_roc_auc": 0.90726,
+      "local_loss_pr_auc": 0.66823,
+      "regional_delta_errors": {
+        "CENTRAL": {
+          "true_w3_minus_w0": -0.095,
+          "pred_w3_minus_w0": -0.0955,
+          "delta_abs_error": 0.0005
+        },
+        "NORTH": {
+          "true_w3_minus_w0": -0.045,
+          "pred_w3_minus_w0": -0.068,
+          "delta_abs_error": 0.023
+        },
+        "SOUTH": {
+          "true_w3_minus_w0": -0.015,
+          "pred_w3_minus_w0": -0.005,
+          "delta_abs_error": 0.01
+        }
+      },
+      "w3_pred_loss_f1_at_035": 0.68122
+    }
+  },
+  "improvement_m3_vs_m1": {
+    "log_loss_reduction_pct": 31.14,
+    "brier_reduction_pct": 36.71,
+    "roc_auc_gain": 0.05917,
+    "trend_mae_reduction_pct": 71.52
+  },
+  "subgroup_analysis_cal_m3": {
+    "by_region": {
+      "CENTRAL": {
+        "n": 800,
+        "brier": 0.0907,
+        "acc": 0.8912,
+        "mean_entropy": 0.2533,
+        "bias_pred_minus_true": 0.0015
+      },
+      "NORTH": {
+        "n": 800,
+        "brier": 0.0904,
+        "acc": 0.87,
+        "mean_entropy": 0.2743,
+        "bias_pred_minus_true": -0.0192
+      },
+      "SOUTH": {
+        "n": 800,
+        "brier": 0.0667,
+        "acc": 0.9137,
+        "mean_entropy": 0.2413,
+        "bias_pred_minus_true": 0.0032
+      }
+    },
+    "by_wave": {
+      "W0": {
+        "n": 600,
+        "brier": 0.061,
+        "acc": 0.9283,
+        "mean_entropy": 0.2288,
+        "bias_pred_minus_true": -0.0076
+      },
+      "W1": {
+        "n": 600,
+        "brier": 0.067,
+        "acc": 0.9183,
+        "mean_entropy": 0.254,
+        "bias_pred_minus_true": -0.0093
+      },
+      "W2": {
+        "n": 600,
+        "brier": 0.0847,
+        "acc": 0.8883,
+        "mean_entropy": 0.2672,
+        "bias_pred_minus_true": 0.0097
+      },
+      "W3": {
+        "n": 600,
+        "brier": 0.1176,
+        "acc": 0.8317,
+        "mean_entropy": 0.2751,
+        "bias_pred_minus_true": -0.012
+      }
+    },
+    "by_effort_bucket": {
+      "Low (<0.45)": {
+        "n": 480,
+        "brier": 0.1214,
+        "acc": 0.8229,
+        "mean_entropy": 0.3083,
+        "bias_pred_minus_true": -0.0115
+      },
+      "Moderate/High (>=0.45)": {
+        "n": 1920,
+        "brier": 0.0729,
+        "acc": 0.9089,
+        "mean_entropy": 0.2433,
+        "bias_pred_minus_true": -0.0031
+      }
+    },
+    "by_guild": {
+      "amphibian": {
+        "n": 480,
+        "brier": 0.0902,
+        "acc": 0.8792,
+        "mean_entropy": 0.2727,
+        "bias_pred_minus_true": -0.0024
+      },
+      "canopy_bird": {
+        "n": 480,
+        "brier": 0.0624,
+        "acc": 0.9229,
+        "mean_entropy": 0.1863,
+        "bias_pred_minus_true": -0.0019
+      },
+      "ground_mammal": {
+        "n": 480,
+        "brier": 0.0967,
+        "acc": 0.8604,
+        "mean_entropy": 0.2986,
+        "bias_pred_minus_true": 0.0077
+      },
+      "nocturnal_mammal": {
+        "n": 480,
+        "brier": 0.1036,
+        "acc": 0.8729,
+        "mean_entropy": 0.31,
+        "bias_pred_minus_true": -0.0326
+      },
+      "understory_bird": {
+        "n": 480,
+        "brier": 0.06,
+        "acc": 0.9229,
+        "mean_entropy": 0.2138,
+        "bias_pred_minus_true": 0.0051
+      }
+    }
+  },
+  "blind_regional_trends_m3": {
+    "CENTRAL": {
+      "pred_prob": {
+        "W0": 0.5733,
+        "W1": 0.5664,
+        "W2": 0.4872,
+        "W3": 0.452
+      },
+      "naive_rep_rate": {
+        "W0": 0.1877,
+        "W1": 0.1507,
+        "W2": 0.1536,
+        "W3": 0.1237
+      }
+    },
+    "NORTH": {
+      "pred_prob": {
+        "W0": 0.5509,
+        "W1": 0.5556,
+        "W2": 0.5087,
+        "W3": 0.4418
+      },
+      "naive_rep_rate": {
+        "W0": 0.17,
+        "W1": 0.1482,
+        "W2": 0.109,
+        "W3": 0.0882
+      }
+    },
+    "SOUTH": {
+      "pred_prob": {
+        "W0": 0.5314,
+        "W1": 0.5386,
+        "W2": 0.5397,
+        "W3": 0.5118
+      },
+      "naive_rep_rate": {
+        "W0": 0.1707,
+        "W1": 0.1562,
+        "W2": 0.2255,
+        "W3": 0.1976
+      }
+    }
+  },
+  "blind_field_audit_optimization": {
+    "solver_status": "OPTIMAL",
+    "budget_limit": 30,
+    "total_cost_used": 30,
+    "budget_remaining": 0,
+    "selected_sites_count": 20,
+    "min_sites_per_region_required": 2,
+    "region_counts": {
+      "CENTRAL": 4,
+      "NORTH": 8,
+      "SOUTH": 8
+    },
+    "region_costs": {
+      "CENTRAL": 7,
+      "NORTH": 12,
+      "SOUTH": 11
+    },
+    "constraints_satisfied": true,
+    "total_utility": 8.86625,
+    "selected_site_ids": [
+      "SITE-113",
+      "SITE-001",
+      "SITE-041",
+      "SITE-040",
+      "SITE-101",
+      "SITE-114",
+      "SITE-047",
+      "SITE-004",
+      "SITE-026",
+      "SITE-015",
+      "SITE-062",
+      "SITE-077",
+      "SITE-031",
+      "SITE-017",
+      "SITE-028",
+      "SITE-096",
+      "SITE-088",
+      "SITE-009",
+      "SITE-099",
+      "SITE-083"
+    ]
+  },
+  "generated_charts": [
+    "01_model_comparison_metrics.png",
+    "02_calibration_reliability_curves.png",
+    "03_actual_vs_predicted_cal_trends.png",
+    "04_error_and_subgroup_analysis.png",
+    "05_feature_importance_and_ablation.png",
+    "06_blind_predictions_and_trends.png",
+    "07_uncertainty_and_ci_calibration.png",
+    "08_milp_audit_optimization.png"
+  ]
+}

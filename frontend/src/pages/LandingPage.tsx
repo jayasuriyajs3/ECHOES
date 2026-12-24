@@ -8,6 +8,7 @@ import {
   FileText,
   Layers,
   Mic,
+  Radar,
   ShieldAlert,
   Sparkles,
 } from 'lucide-react';
@@ -21,6 +22,7 @@ interface Props {
   onStartInvestigation: () => void;
   onOpenDashboard: () => void;
   onOpenModels: () => void;
+  onOpenGhost: () => void;
 }
 
 export const LandingPage: React.FC<Props> = ({
@@ -31,6 +33,7 @@ export const LandingPage: React.FC<Props> = ({
   onStartInvestigation,
   onOpenDashboard,
   onOpenModels,
+  onOpenGhost,
 }) => {
   const knownCount = speciesData?.total_known_species ?? 10;
 
@@ -126,6 +129,38 @@ export const LandingPage: React.FC<Props> = ({
                 ECHOES never autonomously claims new species discovery.
               </span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Bonus Challenge Feature Banner: The Ghost Population */}
+      <section className="rounded-3xl border border-[#B7DBC8] bg-linear-to-r from-[#F8FAF6] via-[#FFFFFF] to-[#E6F2EC]/60 p-6 shadow-xs sm:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-6">
+          <div className="max-w-2xl space-y-2">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#FCD34D] bg-[#FEF3C7] px-3 py-1 text-[11px] font-semibold text-[#92400E]">
+              <Radar className="h-3.5 w-3.5" />
+              Ooty Hacks 2026 &bull; 12th-Hour Bonus Challenge Integrated
+            </div>
+            <h2 className="font-serif-display text-xl font-semibold text-[#16241B] sm:text-2xl">
+              The Ghost Population: Sampling-Bias &amp; Occupancy Intelligence
+            </h2>
+            <p className="text-xs leading-relaxed text-[#516256] sm:text-sm">
+              Discover what is truly disappearing across <strong>120 forest sites</strong>, <strong>10 species</strong>, and{' '}
+              <strong>4 survey waves</strong>. Our Hybrid Dynamic HMM Bayesian model (89.17% CAL CV acc &bull; 0.9515 ROC-AUC)
+              separates sensor outages in NORTH and Firmware F2 false-alarm surges in SOUTH from genuine habitat decline
+              in CENTRAL, paired with an exact <strong>30/30 MILP</strong> verification allocator.
+            </p>
+          </div>
+          <div className="flex flex-col items-start gap-2 sm:items-end">
+            <button
+              type="button"
+              onClick={onOpenGhost}
+              className="inline-flex items-center gap-2 rounded-xl bg-[#16241B] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1B5E3F]"
+            >
+              Explore Ghost Population
+              <ArrowRight className="h-4 w-4" />
+            </button>
+            <span className="text-[11px] text-[#516256]">Precomputed &amp; immediately ready without uploading files</span>
           </div>
         </div>
       </section>

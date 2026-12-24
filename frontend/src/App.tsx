@@ -11,6 +11,7 @@ import {
   Loader2,
   Menu,
   Microscope,
+  Radar,
   RefreshCw,
   X,
 } from 'lucide-react';
@@ -35,8 +36,9 @@ import { DashboardPage } from './pages/DashboardPage';
 import { HistoryPage } from './pages/HistoryPage';
 import { ClustersAlertsPage } from './pages/ClustersAlertsPage';
 import { ModelsSpeciesPage } from './pages/ModelsSpeciesPage';
+import { GhostPopulationPage } from './pages/GhostPopulationPage';
 
-export type TabKey = 'landing' | 'investigate' | 'dashboard' | 'history' | 'clusters' | 'models';
+export type TabKey = 'landing' | 'investigate' | 'dashboard' | 'history' | 'clusters' | 'models' | 'ghost';
 
 const NAV_ITEMS: Array<{ key: TabKey; label: string; icon: React.ReactNode }> = [
   { key: 'landing', label: 'Overview', icon: <Compass className="h-4 w-4" /> },
@@ -45,6 +47,7 @@ const NAV_ITEMS: Array<{ key: TabKey; label: string; icon: React.ReactNode }> = 
   { key: 'history', label: 'Observations', icon: <History className="h-4 w-4" /> },
   { key: 'clusters', label: 'Clusters & Alerts', icon: <Boxes className="h-4 w-4" /> },
   { key: 'models', label: 'Model Intelligence', icon: <Cpu className="h-4 w-4" /> },
+  { key: 'ghost', label: 'Ghost Population', icon: <Radar className="h-4 w-4" /> },
 ];
 
 export function App() {
@@ -323,6 +326,7 @@ export function App() {
               onStartInvestigation={() => selectTab('investigate')}
               onOpenDashboard={() => selectTab('dashboard')}
               onOpenModels={() => selectTab('models')}
+              onOpenGhost={() => selectTab('ghost')}
             />
           )}
           {activeTab === 'investigate' && <InvestigatePage onObservationSaved={bumpRefresh} />}
@@ -346,6 +350,7 @@ export function App() {
             />
           )}
           {activeTab === 'models' && <ModelsSpeciesPage />}
+          {activeTab === 'ghost' && <GhostPopulationPage />}
         </main>
 
         <footer className="border-t border-[#DCE2D8] bg-white px-4 py-4 sm:px-6 lg:px-8">

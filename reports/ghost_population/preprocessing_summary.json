@@ -1,0 +1,48 @@
+{
+  "rows_before_dedup": {
+    "habitat_by_wave": 492,
+    "surveys": 5864,
+    "detector_outputs": 58637
+  },
+  "rows_after_dedup": {
+    "habitat_by_wave": 480,
+    "surveys": 5760,
+    "detector_outputs": 57600
+  },
+  "duplicates_removed": {
+    "habitat_by_wave": 12,
+    "surveys": 104,
+    "detector_outputs": 1037
+  },
+  "oob_quarantined_to_nan": {
+    "habitat_by_wave": {
+      "canopy_fraction": 5,
+      "fragmentation": 0,
+      "disturbance_index": 5,
+      "water_availability": 6
+    },
+    "surveys": {
+      "active_minutes": 35,
+      "noise_index": 37,
+      "obstruction_index": 39,
+      "rain_index": 35
+    },
+    "detector_outputs": {
+      "model_score": 200,
+      "event_count": 138
+    }
+  },
+  "structural_outage_surveys": 443,
+  "orphan_detector_rows_after_normalization": 0,
+  "replicate_feature_shape": [
+    57600,
+    46
+  ],
+  "site_wave_panel_shape": [
+    4800,
+    71
+  ],
+  "cal_panel_rows": 2400,
+  "blind_panel_rows": 2400,
+  "elapsed_seconds": 2.091
+}

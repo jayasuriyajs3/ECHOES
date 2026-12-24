@@ -25,7 +25,7 @@ from backend.app.config import BackendSettings, get_settings
 from backend.app.db.database import DatabaseManager
 from backend.app.deps import SlidingWindowRateLimiter
 from backend.app.providers.explanation import build_explanation_provider
-from backend.app.routers import dashboard, inference, observations, system
+from backend.app.routers import dashboard, ghost_population, inference, observations, system
 from backend.app.schemas import ErrorDetail, ErrorResponse
 
 LOGGER = logging.getLogger("echoes.backend")
@@ -157,6 +157,7 @@ def create_app(settings_override: BackendSettings | None = None) -> FastAPI:
     app.include_router(inference.router)
     app.include_router(observations.router)
     app.include_router(dashboard.router)
+    app.include_router(ghost_population.router)
     return app
 
 

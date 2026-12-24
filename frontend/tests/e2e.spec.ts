@@ -372,4 +372,54 @@ test.describe('ECHOES Phase 13D/13E Live Full-Stack Verification', () => {
     await expect(page.getByAltText('Uploaded bird observation preview')).toBeVisible();
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, '11_cold_start_recovery_preserved_file.png'), fullPage: true });
   });
+
+  test('Ghost Population bonus challenge dashboard, filters, PDF export & mobile layout', async ({
+    page,
+  }) => {
+    const consoleErrors: string[] = [];
+    const pageErrors: string[] = [];
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') consoleErrors.push(msg.text());
+    });
+    page.on('pageerror', (err) => pageErrors.push(String(err)));
+
+    await page.setViewportSize({ width: 1366, height: 850 });
+    await page.goto('/');
+    await expect(page.getByText(/Live API \(/i).first()).toBeVisible({ timeout: 30_000 });
+
+    // Discoverable directly from Landing Page via Explore Ghost Population
+    await page.getByRole('button', { name: 'Explore Ghost Population' }).click();
+    await expect(page.getByRole('heading', { name: 'Ghost Population' })).toBeVisible();
+    await expect(page.getByText('Ooty Hacks 2026 — Bonus Challenge')).toBeVisible();
+    await expect(page.getByText('89.17%').first()).toBeVisible();
+    await expect(page.getByText('30/30').first()).toBeVisible();
+
+    // Interactive filters
+    await page.getByRole('button', { name: 'BLIND (Blind 60)' }).click();
+    await expect(page.getByText('BLIND partition values are unevaluated model estimates', { exact: false })).toBeVisible();
+    await page.getByRole('button', { name: 'CENTRAL', exact: true }).click();
+    await page.getByRole('button', { name: 'CAL (Labelled 60)' }).click();
+    await page.getByRole('button', { name: 'NORTH', exact: true }).click();
+
+    await page.locator('select[aria-label="Species region filter"]').selectOption('CENTRAL');
+    await expect(page.getByText('SP01').first()).toBeVisible();
+    await expect(page.getByText('Constraints Satisfied (20 Sites, 30/30 Units)')).toBeVisible();
+
+    // Verify Ghost PDF download
+    const [dl] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: 'Download Scientific PDF Report' }).click(),
+    ]);
+    expect(dl.suggestedFilename()).toContain('ghost_population');
+
+    await assertNoHorizontalOverflow(page, 'Ghost Population Desktop');
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '13_ghost_population_dashboard.png'), fullPage: true });
+
+    await page.setViewportSize({ width: 375, height: 812 });
+    await assertNoHorizontalOverflow(page, 'Ghost Population Mobile 375px');
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '14_ghost_population_mobile_375.png'), fullPage: true });
+
+    expect(consoleErrors).toEqual([]);
+    expect(pageErrors).toEqual([]);
+  });
 });

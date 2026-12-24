@@ -1,0 +1,81 @@
+# ECHOES Bonus Challenge — The Ghost Population (Sampling-Bias Correction & Ecological Intelligence)
+seed: 2026
+
+paths:
+  raw_dir: datasets/ghost_challenge
+  references_dir: references
+  cache_dir: ghost_population/cache
+  artifacts_dir: ghost_population/models/trained
+  outputs_dir: ghost_population/outputs
+  reports_dir: reports/ghost_population
+  eda_figures_dir: reports/ghost_population/figures/eda
+  results_figures_dir: reports/ghost_population/figures/results
+  submissions_dir: submissions/ghost_population
+
+dataset:
+  expected_files:
+    - sites.csv
+    - species.csv
+    - habitat_by_wave.csv
+    - surveys.csv
+    - detector_outputs.csv
+    - reference_occupancy.csv
+  regions:
+    - CENTRAL
+    - NORTH
+    - SOUTH
+  waves:
+    - W0
+    - W1
+    - W2
+    - W3
+  expected_sites: 120
+  expected_cal_sites: 60
+  expected_blind_sites: 60
+  expected_species: 10
+  replicates_per_site_wave: 12
+
+preprocessing:
+  bounds_unit_interval:
+    habitat:
+      - canopy_fraction
+      - fragmentation
+      - disturbance_index
+      - water_availability
+    survey:
+      - noise_index
+      - obstruction_index
+      - rain_index
+    detector:
+      - model_score
+  non_negative_columns:
+    - active_minutes
+    - event_count
+  duplicate_policy: keep_first_after_canonicalization
+
+validation:
+  n_folds: 5
+  split_by: site_id
+  stratify_by: region
+
+optimization:
+  budget_units: 30
+  min_sites_per_region: 2
+  regions:
+    - CENTRAL
+    - NORTH
+    - SOUTH
+  # Weighting of expected verification utility for field audit allocation
+  alpha_uncertainty: 0.45
+  alpha_genuine_decline: 0.35
+  alpha_conservation_entropy: 0.20
+
+palette:
+  forest_dark: "#16241B"
+  forest_primary: "#1B5E3F"
+  forest_mid: "#2E7D5B"
+  gold_accent: "#C89B3C"
+  amber_warn: "#D97706"
+  slate_muted: "#64748B"
+  crimson_alert: "#B91C1C"
+  cream_bg: "#FAFBF9"

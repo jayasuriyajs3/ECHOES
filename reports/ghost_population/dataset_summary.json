@@ -1,0 +1,196 @@
+{
+  "schema_checks": [
+    {
+      "table": "sites",
+      "present": true,
+      "row_count": 120,
+      "column_count": 6,
+      "missing_columns": [],
+      "extra_columns": [],
+      "ok": true
+    },
+    {
+      "table": "species",
+      "present": true,
+      "row_count": 10,
+      "column_count": 5,
+      "missing_columns": [],
+      "extra_columns": [],
+      "ok": true
+    },
+    {
+      "table": "habitat_by_wave",
+      "present": true,
+      "row_count": 492,
+      "column_count": 6,
+      "missing_columns": [],
+      "extra_columns": [],
+      "ok": true
+    },
+    {
+      "table": "surveys",
+      "present": true,
+      "row_count": 5864,
+      "column_count": 12,
+      "missing_columns": [],
+      "extra_columns": [],
+      "ok": true
+    },
+    {
+      "table": "detector_outputs",
+      "present": true,
+      "row_count": 58637,
+      "column_count": 5,
+      "missing_columns": [],
+      "extra_columns": [],
+      "ok": true
+    },
+    {
+      "table": "reference_occupancy",
+      "present": true,
+      "row_count": 2400,
+      "column_count": 4,
+      "missing_columns": [],
+      "extra_columns": [],
+      "ok": true
+    }
+  ],
+  "partitions": {
+    "total_sites": 120,
+    "cal_sites_count": 60,
+    "blind_sites_count": 60,
+    "regions_cal": {
+      "NORTH": 20,
+      "SOUTH": 20,
+      "CENTRAL": 20
+    },
+    "regions_blind": {
+      "CENTRAL": 20,
+      "NORTH": 20,
+      "SOUTH": 20
+    },
+    "audit_cost_total": 373,
+    "audit_cost_cal": 192,
+    "audit_cost_blind": 181,
+    "waves": [
+      "W0",
+      "W1",
+      "W2",
+      "W3"
+    ],
+    "species_count": 10
+  },
+  "anomalies": {
+    "habitat_by_wave": {
+      "raw_rows": 492,
+      "exact_duplicates": 12,
+      "normalized_key_duplicates": 12,
+      "wave_whitespace_or_case_issues": 9,
+      "out_of_unit_bounds": {
+        "canopy_fraction": 5,
+        "fragmentation": 0,
+        "disturbance_index": 5,
+        "water_availability": 6
+      },
+      "missing_values": {
+        "site_id": 0,
+        "wave": 0,
+        "canopy_fraction": 6,
+        "fragmentation": 14,
+        "disturbance_index": 10,
+        "water_availability": 15
+      }
+    },
+    "surveys": {
+      "raw_rows": 5864,
+      "exact_duplicates": 104,
+      "normalized_key_duplicates": 104,
+      "wave_format_issues": 88,
+      "modality_format_issues": 89,
+      "firmware_format_issues": 113,
+      "time_of_day_format_issues": 55,
+      "out_of_bounds_and_zero_effort": {
+        "active_minutes_negative": 19,
+        "active_minutes_exceeds_scheduled": 16,
+        "active_minutes_zero": 451,
+        "noise_index_oob": 37,
+        "obstruction_index_oob": 39,
+        "rain_index_oob": 35
+      },
+      "missing_values": {
+        "survey_id": 0,
+        "site_id": 0,
+        "wave": 0,
+        "replicate": 0,
+        "modality": 0,
+        "scheduled_minutes": 0,
+        "active_minutes": 57,
+        "noise_index": 130,
+        "obstruction_index": 155,
+        "rain_index": 143,
+        "firmware": 0,
+        "time_of_day": 0
+      }
+    },
+    "detector_outputs": {
+      "raw_rows": 58637,
+      "exact_duplicates": 1037,
+      "normalized_key_duplicates": 1037,
+      "survey_id_raw_mismatch_count": 1652,
+      "survey_id_normalized_orphan_count": 0,
+      "species_id_format_issues": 728,
+      "reported_detection_boolean_strings": 213,
+      "model_score_percentage_strings": 263,
+      "model_score_oob": 200,
+      "event_count_negative": 138,
+      "missing_values": {
+        "reported_detection": 4799,
+        "model_score": 5184,
+        "event_count": 4788
+      }
+    }
+  },
+  "cal_ground_truth_summary": {
+    "total_rows": 2400,
+    "overall_occupancy_rate": 0.4971,
+    "occupancy_by_region_wave": {
+      "W0": {
+        "CENTRAL": 0.51,
+        "NORTH": 0.5,
+        "SOUTH": 0.54
+      },
+      "W1": {
+        "CENTRAL": 0.515,
+        "NORTH": 0.505,
+        "SOUTH": 0.555
+      },
+      "W2": {
+        "CENTRAL": 0.44,
+        "NORTH": 0.48,
+        "SOUTH": 0.525
+      },
+      "W3": {
+        "CENTRAL": 0.415,
+        "NORTH": 0.455,
+        "SOUTH": 0.525
+      }
+    },
+    "occupancy_by_species": {
+      "SP01": 0.25,
+      "SP02": 0.6083,
+      "SP03": 0.4625,
+      "SP04": 0.5125,
+      "SP05": 0.2625,
+      "SP06": 0.7958,
+      "SP07": 0.3292,
+      "SP08": 0.775,
+      "SP09": 0.2917,
+      "SP10": 0.6833
+    }
+  },
+  "leakage_risks": [
+    "Blind evaluation sites (60 sites) have zero labels in reference_occupancy.csv; any cross-validation fitting (scalers, firmware likelihoods, HMM transitions, calibrators, stackers) MUST split strictly by site_id across CAL sites only.",
+    "Duplicate survey_id and (survey_id, species_id) rows must be canonicalized and deduplicated BEFORE split or likelihood summation so replicated dirty rows do not double-count evidence.",
+    "site_id numbering or region-level firmware rollout (100% F2 in SOUTH in W2\u2013W3) must NOT be exploited as shortcut target leakage; predictions must estimate ecological state corrected for sensor bias."
+  ]
+}

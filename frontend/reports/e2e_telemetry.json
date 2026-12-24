@@ -6,15 +6,15 @@
     },
     "02_known_species_real_inference": {
       "status": "PASS",
-      "observationId": "obs_57982404cc46"
+      "observationId": "obs_48810b6032d0"
     },
     "03_pdf_download": {
       "status": "PASS",
-      "filename": "echoes_report_obs_57982404cc46.pdf"
+      "filename": "echoes_report_obs_48810b6032d0.pdf"
     },
     "04_unfamiliar_and_duplicate_warning": {
       "status": "PASS",
-      "unfamiliarId": "obs_d2fba73ca7a5"
+      "unfamiliarId": "obs_46c9e8b285c1"
     },
     "05_recurring_cluster_integrity": {
       "status": "PASS",
@@ -38,8 +38,8 @@
     },
     "10_session_isolation": {
       "status": "PASS",
-      "oldSession": "echoes_0d1a58ff7737467d",
-      "newSession": "echoes_26bc0e6405004020"
+      "oldSession": "echoes_f2d25c584d3b4501",
+      "newSession": "echoes_a0b30270a6dd4c97"
     }
   },
   "unexpectedConsoleErrors": [],

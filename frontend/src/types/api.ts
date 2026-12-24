@@ -521,3 +521,157 @@ export interface AdaptionEvaluationData {
     runtime_load_status?: Record<string, unknown>;
   };
 }
+
+export interface GhostRegionalWavePoint {
+  wave: 'W0' | 'W1' | 'W2' | 'W3';
+  true_occupancy: number | null;
+  estimated_occupancy: number;
+  ci95_low: number;
+  ci95_high: number;
+  raw_detection_rate: number;
+  effort_fraction: number;
+  outage_fraction: number;
+  f2_fraction: number;
+  canopy_fraction: number;
+  fragmentation: number;
+  disturbance_index: number;
+  water_availability: number;
+  mean_entropy_nats: number;
+}
+
+export interface GhostRegionalTrendsData {
+  CAL: Record<'CENTRAL' | 'NORTH' | 'SOUTH', GhostRegionalWavePoint[]>;
+  BLIND: Record<'CENTRAL' | 'NORTH' | 'SOUTH', GhostRegionalWavePoint[]>;
+  note: string;
+}
+
+export interface GhostInsightItem {
+  region: 'NORTH' | 'SOUTH' | 'CENTRAL';
+  headline: string;
+  pattern_type: string;
+  evidence: string;
+  interpretation: string;
+  uncertainty: string;
+  recommended_action: string;
+}
+
+export interface GhostModelMetricRow {
+  model_name: string;
+  algorithm: string;
+  features_used: string;
+  validation_strategy: string;
+  log_loss: number;
+  brier_score: number;
+  ece: number;
+  roc_auc: number;
+  pr_auc: number;
+  accuracy_at_05: number;
+  f1_at_05: number;
+  region_wave_trend_mae: number;
+  local_loss_roc_auc: number;
+  cv_inference_sec: number;
+  peak_rss_mb: number;
+  limitations: string;
+}
+
+export interface GhostModelComparisonData {
+  models: GhostModelMetricRow[];
+  improvement_m3_vs_m1: {
+    log_loss_reduction_pct: number;
+    brier_reduction_pct: number;
+    roc_auc_gain: number;
+    trend_mae_reduction_pct: number;
+  };
+  metric_caveat: string;
+}
+
+export interface GhostSpeciesRiskRow {
+  species_id: string;
+  guild: string;
+  conservation_weight: number;
+  audio_suitability: number;
+  camera_suitability: number;
+  w0_occupancy: number;
+  w3_occupancy: number;
+  estimated_change: number;
+  local_loss_probability: number;
+  uncertainty_entropy: number;
+  posterior_std: number;
+  recommendation: string;
+}
+
+export interface GhostAuditSiteRow {
+  site_id: string;
+  region: 'CENTRAL' | 'NORTH' | 'SOUTH';
+  audit_cost: number;
+  selected: number;
+  utility_score: number;
+  utility_per_cost: number;
+  expected_local_losses: number;
+  weighted_expected_losses: number;
+  mean_entropy: number;
+  mean_outage_frac: number;
+  mean_f2_frac: number;
+}
+
+export interface GhostAuditPlanData {
+  budget_total: number;
+  budget_used: number;
+  budget_remaining: number;
+  selected_sites_count: number;
+  min_sites_per_region: number;
+  region_counts: Record<'CENTRAL' | 'NORTH' | 'SOUTH', number>;
+  region_costs: Record<'CENTRAL' | 'NORTH' | 'SOUTH', number>;
+  constraints_satisfied: boolean;
+  total_utility: number;
+  optimization_explanation: string;
+  selected_sites: GhostAuditSiteRow[];
+}
+
+export interface GhostSummaryResponseData {
+  mission: string;
+  subtitle: string;
+  event_label: string;
+  summary: {
+    total_sites: number;
+    cal_sites: number;
+    blind_sites: number;
+    species_monitored: number;
+    survey_waves: number;
+    clean_surveys: number;
+    clean_detector_records: number;
+    cal_labelled_observations: number;
+    blind_predictions_count: number;
+    selected_model: string;
+    selected_model_id: string;
+    cal_cv_accuracy: number;
+    roc_auc: number;
+    pr_auc: number;
+    log_loss: number;
+    brier_score: number;
+    ece: number;
+    trend_mae: number;
+    verification_sites_selected: number;
+    budget_total: number;
+    budget_used: number;
+    budget_remaining: number;
+    submission_checks_passed: number;
+    submission_checks_total: number;
+    blind_evaluated: boolean;
+  };
+  data_quality: {
+    total_duplicates_resolved: number;
+    total_hab_oob: number;
+    total_surv_oob: number;
+    total_det_oob: number;
+    structural_outage_surveys: number;
+    detector_structural_outage_rows: number;
+    raw_join_mismatch_before_norm: number;
+    raw_join_mismatch_after_norm: number;
+    percentage_string_scores_fixed: number;
+    boolean_string_detections_fixed: number;
+    duplicates_removed: Record<string, number>;
+    rows_after_dedup: Record<string, number>;
+  };
+  methodology_steps: Array<{ id: string; title: string; summary: string }>;
+}

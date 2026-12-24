@@ -188,3 +188,67 @@ PS2_THE_GHOST_POPULATION_Datasets_Final*.zip
 
 # Preserve source code, documentation,
 # aggregate reports and presentation figures
+
+# Explicit Ghost Population bonus exclusions (Phase 14A+)
+datasets/ghost_challenge/
+.venv_ghost/
+ghost_population/outputs/
+ghost_population/cache/
+ghost_population/checkpoints/
+ghost_population/temp/
+ghost_population/artifacts/
+ghost_population/.cache/
+models/ghost_population/
+experiments/ghost_population/
+reports/ghost_population/raw/
+reports/ghost_population/private/
+submissions/ghost_population/private/
+
+# Generated model artifacts
+*.npy
+*.npz
+*.pickle
+*.pkl
+*.joblib
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# Local archives
+datasets/ghost_challenge/**/*.zip
+datasets/ghost_challenge/**/*.tar
+datasets/ghost_challenge/**/*.gz
+datasets/ghost_challenge/**/*.7z
+
+# Explicit Ghost Population bonus exclusions (Phase 14A+)
+datasets/ghost_challenge/
+.venv_ghost/
+ghost_population/outputs/
+ghost_population/cache/
+ghost_population/checkpoints/
+ghost_population/temp/
+ghost_population/artifacts/
+ghost_population/.cache/
+models/ghost_population/
+experiments/ghost_population/
+reports/ghost_population/raw/
+reports/ghost_population/private/
+submissions/ghost_population/private/
+
+# Generated model artifacts
+*.npy
+*.npz
+*.pickle
+*.pkl
+*.joblib
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# Local archives
+datasets/ghost_challenge/**/*.zip
+datasets/ghost_challenge/**/*.tar
+datasets/ghost_challenge/**/*.gz
+datasets/ghost_challenge/**/*.7z
