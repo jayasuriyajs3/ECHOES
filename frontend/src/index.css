@@ -2,15 +2,23 @@
 
 @layer base {
   :root {
-    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --font-serif: "Fraunces", Georgia, serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --echoes-primary: #124734;
+    --echoes-deep: #073B2C;
+    --echoes-accent: #16A36A;
+    --echoes-mint: #E8F5EE;
+    --echoes-ivory: #F8FAF7;
+    --echoes-gold: #C99B45;
+    --echoes-ink: #162D24;
+    --echoes-muted: #64756C;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #f6f7f4;
-    color: #16241b;
+    background-color: var(--echoes-ivory);
+    color: var(--echoes-ink);
   }
 }
 
@@ -20,4 +28,42 @@
 
 .font-mono-code {
   font-family: var(--font-mono);
+}
+
+@keyframes echoes-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes echoes-wave {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: echoes-fade-up 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-wave-bar {
+  transform-origin: center;
+  animation: echoes-wave 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-wave-bar {
+    animation: none !important;
+  }
 }

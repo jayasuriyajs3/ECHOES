@@ -131,7 +131,8 @@ test.describe('ECHOES Phase 13D/13E Live Full-Stack Verification', () => {
     await page.setViewportSize({ width: 1366, height: 850 });
     await page.goto('/');
     const statusText = await page.getByText(/Live API \(/i).first().innerText({ timeout: 30_000 });
-    await expect(page.getByRole('heading', { name: /Multimodal Wildlife Discovery/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Multimodal Biodiversity Discovery/i })).toBeVisible();
+    await expect(page.getByText('57,600').first()).toBeVisible();
     await assertNoHorizontalOverflow(page, 'Landing 1366px');
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, '01_landing_desktop.png'), fullPage: true });
 
@@ -418,6 +419,25 @@ test.describe('ECHOES Phase 13D/13E Live Full-Stack Verification', () => {
     await page.setViewportSize({ width: 375, height: 812 });
     await assertNoHorizontalOverflow(page, 'Ghost Population Mobile 375px');
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, '14_ghost_population_mobile_375.png'), fullPage: true });
+
+    // Dedicated Adaption AI & Species Explorer views + multi-viewport checks
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await navigateDesktopOrMobile(page, 'Adaption AI');
+    await expect(page.getByRole('heading', { name: 'Adaption AI AutoScientist Intelligence' })).toBeVisible();
+    await assertNoHorizontalOverflow(page, 'Adaption AI 1024px');
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '15_adaption_ai_page.png'), fullPage: true });
+
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await navigateDesktopOrMobile(page, 'Species Explorer');
+    await expect(page.getByRole('heading', { name: 'Wildlife Species Explorer' })).toBeVisible();
+    await expect(page.getByText('White-throated Kingfisher').first()).toBeVisible();
+    await assertNoHorizontalOverflow(page, 'Species Explorer 1920px');
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '16_species_explorer_page.png'), fullPage: true });
+
+    await page.setViewportSize({ width: 1366, height: 850 });
+    await navigateDesktopOrMobile(page, 'Investigate');
+    await expect(page.getByText('Step 1: Upload Evidence')).toBeVisible();
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '17_investigate_workbench.png'), fullPage: true });
 
     expect(consoleErrors).toEqual([]);
     expect(pageErrors).toEqual([]);

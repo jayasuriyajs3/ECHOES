@@ -125,12 +125,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 9212,
+                      "duration": 11515,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T17:39:01.225Z",
+                      "startTime": "2026-12-24T17:51:15.675Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -159,12 +159,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 831,
+                      "duration": 840,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T17:39:10.529Z",
+                      "startTime": "2026-12-24T17:51:27.286Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -174,7 +174,7 @@
               ],
               "id": "b1c7859d981cc20c96be-bb3fb4f3f649309cb961",
               "file": "e2e.spec.ts",
-              "line": 337,
+              "line": 338,
               "column": 3
             },
             {
@@ -193,12 +193,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1644,
+                      "duration": 2878,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T17:39:11.364Z",
+                      "startTime": "2026-12-24T17:51:28.131Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -208,7 +208,7 @@
               ],
               "id": "b1c7859d981cc20c96be-dd7a7a176b6f93e517d3",
               "file": "e2e.spec.ts",
-              "line": 376,
+              "line": 377,
               "column": 3
             }
           ]
@@ -218,8 +218,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-24T17:39:00.719Z",
-    "duration": 12391.381,
+    "startTime": "2026-12-24T17:51:15.174Z",
+    "duration": 15906.248000000001,
     "expected": 3,
     "skipped": 0,
     "unexpected": 0,

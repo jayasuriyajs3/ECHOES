@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Activity,
   BarChart3,
+  Bird,
   Boxes,
   Compass,
   Cpu,
@@ -11,8 +12,11 @@ import {
   Loader2,
   Menu,
   Microscope,
+  PanelLeftClose,
+  PanelLeftOpen,
   Radar,
   RefreshCw,
+  Sparkles,
   X,
 } from 'lucide-react';
 import {
@@ -37,22 +41,56 @@ import { HistoryPage } from './pages/HistoryPage';
 import { ClustersAlertsPage } from './pages/ClustersAlertsPage';
 import { ModelsSpeciesPage } from './pages/ModelsSpeciesPage';
 import { GhostPopulationPage } from './pages/GhostPopulationPage';
+import { AdaptionPage } from './pages/AdaptionPage';
+import { SpeciesExplorerPage } from './pages/SpeciesExplorerPage';
 
-export type TabKey = 'landing' | 'investigate' | 'dashboard' | 'history' | 'clusters' | 'models' | 'ghost';
+export type TabKey =
+  | 'landing'
+  | 'investigate'
+  | 'dashboard'
+  | 'history'
+  | 'clusters'
+  | 'ghost'
+  | 'adaption'
+  | 'models'
+  | 'species';
 
-const NAV_ITEMS: Array<{ key: TabKey; label: string; icon: React.ReactNode }> = [
-  { key: 'landing', label: 'Overview', icon: <Compass className="h-4 w-4" /> },
-  { key: 'investigate', label: 'Investigate', icon: <Microscope className="h-4 w-4" /> },
-  { key: 'dashboard', label: 'Analytics Dashboard', icon: <BarChart3 className="h-4 w-4" /> },
-  { key: 'history', label: 'Observations', icon: <History className="h-4 w-4" /> },
-  { key: 'clusters', label: 'Clusters & Alerts', icon: <Boxes className="h-4 w-4" /> },
-  { key: 'models', label: 'Model Intelligence', icon: <Cpu className="h-4 w-4" /> },
-  { key: 'ghost', label: 'Ghost Population', icon: <Radar className="h-4 w-4" /> },
+interface NavGroup {
+  section: string;
+  items: Array<{ key: TabKey; label: string; icon: React.ReactNode }>;
+}
+
+const NAV_GROUPS: NavGroup[] = [
+  {
+    section: 'OVERVIEW',
+    items: [
+      { key: 'landing', label: 'Overview', icon: <Compass className="h-4 w-4 shrink-0" /> },
+      { key: 'dashboard', label: 'Analytics Dashboard', icon: <BarChart3 className="h-4 w-4 shrink-0" /> },
+    ],
+  },
+  {
+    section: 'INVESTIGATION',
+    items: [
+      { key: 'investigate', label: 'Investigate', icon: <Microscope className="h-4 w-4 shrink-0" /> },
+      { key: 'history', label: 'Observations', icon: <History className="h-4 w-4 shrink-0" /> },
+      { key: 'clusters', label: 'Clusters & Alerts', icon: <Boxes className="h-4 w-4 shrink-0" /> },
+    ],
+  },
+  {
+    section: 'RESEARCH',
+    items: [
+      { key: 'ghost', label: 'Ghost Population', icon: <Radar className="h-4 w-4 shrink-0" /> },
+      { key: 'adaption', label: 'Adaption AI', icon: <Sparkles className="h-4 w-4 shrink-0" /> },
+      { key: 'models', label: 'Model Intelligence', icon: <Cpu className="h-4 w-4 shrink-0" /> },
+      { key: 'species', label: 'Species Explorer', icon: <Bird className="h-4 w-4 shrink-0" /> },
+    ],
+  },
 ];
 
 export function App() {
   const [activeTab, setActiveTab] = useState<TabKey>('landing');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [sessionId, setSessionIdState] = useState<string>(() => getOrCreateSessionId());
   const [refreshToken, setRefreshToken] = useState(0);
 
@@ -116,6 +154,7 @@ export function App() {
   const selectTab = (key: TabKey) => {
     setActiveTab(key);
     setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const statusLabel =
@@ -133,11 +172,11 @@ export function App() {
 
   const statusPill = (
     <div
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium ${
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${
         connectionPhase === 'failed'
           ? 'border-[#FCA5A5] bg-[#FEF2F2] text-[#991B1B]'
           : connectionPhase === 'ready' && ready?.ready
-          ? 'border-[#B7DBC8] bg-[#E6F2EC] text-[#166534]'
+          ? 'border-[#B7DBC8] bg-[#E8F5EE] text-[#124734]'
           : 'border-[#FCD34D] bg-[#FEF3C7] text-[#92400E]'
       }`}
       title={`API Base URL: ${API_BASE_URL} — ${connectionDetail}`}
@@ -151,113 +190,155 @@ export function App() {
     </div>
   );
 
-  const sidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-white px-4 py-5">
-      <div className="space-y-6">
-        {/* Brand */}
-        <div className="flex items-center justify-between gap-2 px-1">
-          <button
-            type="button"
-            onClick={() => selectTab('landing')}
-            className="flex items-center gap-2.5 text-left"
-          >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1B5E3F] text-white shadow-xs">
-              <Leaf className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5">
-                <span className="text-base font-bold tracking-tight text-[#16241B]">ECHOES</span>
-                <span className="rounded bg-[#E6F2EC] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#1B5E3F]">
-                  M02
-                </span>
-              </div>
-              <p className="text-[11px] text-[#516256]">Beyond the Canopy</p>
-            </div>
-          </button>
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(false)}
-            aria-label="Close navigation menu"
-            className="rounded-lg p-1.5 text-[#516256] hover:bg-[#F3F6F1] lg:hidden"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-
-        {/* Navigation Links */}
-        <nav className="space-y-1" aria-label="Primary sidebar navigation">
-          {NAV_ITEMS.map((item) => {
-            const active = activeTab === item.key;
-            return (
-              <button
-                key={item.key}
-                type="button"
-                onClick={() => selectTab(item.key)}
-                className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition ${
-                  active
-                    ? 'bg-[#E6F2EC] text-[#1B5E3F] ring-1 ring-[#B7DBC8]'
-                    : 'text-[#516256] hover:bg-[#F6F7F4] hover:text-[#16241B]'
-                }`}
-              >
-                {item.icon}
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </nav>
-      </div>
-
-      {/* Session & Backend Diagnostics */}
-      <div className="space-y-3 border-t border-[#EAEEE8] pt-4">
-        <div>{statusPill}</div>
-        <div className="rounded-xl border border-[#DCE2D8] bg-[#F8FAF6] p-3 text-[11px]">
-          <div className="flex items-center justify-between text-[#516256]">
-            <span className="inline-flex items-center gap-1 font-medium">
-              <KeyRound className="h-3 w-3 text-[#1B5E3F]" />
-              Isolated Session
-            </span>
+  const renderSidebar = (isMobileDrawer = false) => {
+    const collapsed = !isMobileDrawer && sidebarCollapsed;
+    return (
+      <div className="flex h-full flex-col justify-between bg-white px-3.5 py-4 overflow-y-auto">
+        <div className="space-y-5">
+          {/* Brand */}
+          <div className="flex items-center justify-between gap-2 px-1">
             <button
               type="button"
-              onClick={handleRotateSession}
-              className="inline-flex items-center gap-1 rounded bg-white px-2 py-0.5 text-[10px] font-semibold text-[#1B5E3F] ring-1 ring-[#DCE2D8] hover:bg-[#E6F2EC]"
+              onClick={() => selectTab('landing')}
+              className="flex items-center gap-2.5 text-left min-w-0"
+              title="ECHOES Home"
             >
-              <RefreshCw className="h-2.5 w-2.5" />
-              New
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#124734] text-white shadow-xs">
+                <Leaf className="h-5 w-5" />
+              </div>
+              {!collapsed && (
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-serif-display text-base font-bold tracking-tight text-[#162D24]">ECHOES</span>
+                    <span className="rounded bg-[#E8F5EE] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#124734]">
+                      M02
+                    </span>
+                  </div>
+                  <p className="truncate text-[10px] font-medium text-[#64756C]">COGNEXA · OTY114</p>
+                </div>
+              )}
             </button>
+
+            {isMobileDrawer ? (
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close navigation menu"
+                className="rounded-lg p-1.5 text-[#64756C] hover:bg-[#F8FAF7]"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setSidebarCollapsed((c) => !c)}
+                aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                className="hidden lg:inline-flex rounded-lg p-1.5 text-[#64756C] hover:bg-[#F8FAF7] hover:text-[#124734]"
+              >
+                {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
+              </button>
+            )}
           </div>
-          <code className="mt-1.5 block truncate font-mono text-[11px] font-semibold text-[#16241B]">
-            {sessionId}
-          </code>
+
+          {/* Grouped Navigation Links */}
+          <nav className="space-y-4" aria-label="Primary sidebar navigation">
+            {NAV_GROUPS.map((grp) => (
+              <div key={grp.section} className="space-y-1">
+                {!collapsed && (
+                  <div className="px-2.5 text-[10px] font-bold uppercase tracking-widest text-[#64756C]/80">
+                    {grp.section}
+                  </div>
+                )}
+                {grp.items.map((item) => {
+                  const active = activeTab === item.key;
+                  const isBonus = item.key === 'ghost';
+                  return (
+                    <button
+                      key={item.key}
+                      type="button"
+                      onClick={() => selectTab(item.key)}
+                      title={item.label}
+                      className={`flex w-full items-center ${collapsed ? 'justify-center px-2' : 'justify-between px-3'} gap-2.5 rounded-xl py-2 text-left text-xs font-semibold transition duration-150 ${
+                        active
+                          ? 'bg-[#E8F5EE] text-[#124734] ring-1 ring-[#B7DBC8]'
+                          : 'text-[#64756C] hover:bg-[#F8FAF7] hover:text-[#162D24]'
+                      }`}
+                    >
+                      <span className="flex items-center gap-2.5 truncate">
+                        {item.icon}
+                        {!collapsed && <span className="truncate">{item.label}</span>}
+                      </span>
+                      {!collapsed && isBonus && (
+                        <span className="rounded-full bg-[#C99B45]/15 px-1.5 py-0.5 text-[9px] font-bold text-[#92400E]">
+                          BONUS
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+          </nav>
         </div>
-        <div className="truncate font-mono text-[10px] text-[#6B7B70]" title={API_BASE_URL}>
-          API: {API_BASE_URL}
-        </div>
+
+        {/* Session & Backend Diagnostics */}
+        {!collapsed && (
+          <div className="mt-4 space-y-2.5 border-t border-[#EAEEE8] pt-3.5">
+            <div>{statusPill}</div>
+            <div className="rounded-xl border border-[#DCE2D8] bg-[#F8FAF7] p-2.5 text-[11px]">
+              <div className="flex items-center justify-between text-[#64756C]">
+                <span className="inline-flex items-center gap-1 font-medium">
+                  <KeyRound className="h-3 w-3 text-[#124734]" />
+                  Isolated Session
+                </span>
+                <button
+                  type="button"
+                  onClick={handleRotateSession}
+                  className="inline-flex items-center gap-1 rounded bg-white px-2 py-0.5 text-[10px] font-semibold text-[#124734] ring-1 ring-[#DCE2D8] hover:bg-[#E8F5EE]"
+                >
+                  <RefreshCw className="h-2.5 w-2.5" />
+                  New
+                </button>
+              </div>
+              <code className="mt-1 block truncate font-mono-code text-[10px] font-semibold text-[#162D24]">
+                {sessionId}
+              </code>
+            </div>
+            <div className="truncate font-mono-code text-[10px] text-[#64756C]" title={API_BASE_URL}>
+              API: {API_BASE_URL}
+            </div>
+          </div>
+        )}
       </div>
-    </div>
-  );
+    );
+  };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#F6F7F4] text-[#16241B] lg:flex">
-      {/* Desktop Responsive Sidebar */}
-      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:block lg:w-64 lg:border-r lg:border-[#DCE2D8]">
-        {sidebarContent}
+    <div className="min-h-screen overflow-x-hidden bg-[#F8FAF7] text-[#162D24] lg:flex">
+      {/* Desktop Collapsible Sidebar */}
+      <aside
+        className={`hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:block lg:border-r lg:border-[#DCE2D8] transition-all duration-200 ${
+          sidebarCollapsed ? 'lg:w-20' : 'lg:w-64'
+        }`}
+      >
+        {renderSidebar(false)}
       </aside>
 
       {/* Mobile Drawer Overlay */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-[#0F1A13]/40 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#073B2C]/45 backdrop-blur-xs"
             onClick={() => setMobileMenuOpen(false)}
           />
           <aside className="relative z-10 w-72 max-w-[85vw] border-r border-[#DCE2D8] bg-white shadow-xl">
-            {sidebarContent}
+            {renderSidebar(true)}
           </aside>
         </div>
       )}
 
       {/* Main Content Shell */}
-      <div className="flex min-h-screen flex-1 flex-col lg:pl-64">
+      <div className={`flex min-h-screen flex-1 flex-col transition-all duration-200 ${sidebarCollapsed ? 'lg:pl-20' : 'lg:pl-64'}`}>
         {/* Sticky Mobile Header */}
         <header className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-[#DCE2D8] bg-white/95 px-4 py-3 backdrop-blur-xs lg:hidden">
           <div className="flex items-center gap-2.5">
@@ -265,13 +346,13 @@ export function App() {
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="rounded-lg border border-[#DCE2D8] bg-[#F8FAF6] p-2 text-[#16241B]"
+              className="rounded-lg border border-[#DCE2D8] bg-[#F8FAF7] p-2 text-[#162D24]"
             >
               <Menu className="h-4 w-4" />
             </button>
             <div className="flex items-center gap-2">
-              <Leaf className="h-4 w-4 text-[#1B5E3F]" />
-              <span className="text-sm font-bold text-[#16241B]">ECHOES</span>
+              <Leaf className="h-4 w-4 text-[#124734]" />
+              <span className="font-serif-display text-sm font-bold text-[#162D24]">ECHOES</span>
             </div>
           </div>
           {statusPill}
@@ -327,6 +408,8 @@ export function App() {
               onOpenDashboard={() => selectTab('dashboard')}
               onOpenModels={() => selectTab('models')}
               onOpenGhost={() => selectTab('ghost')}
+              onOpenAdaption={() => selectTab('adaption')}
+              onOpenSpecies={() => selectTab('species')}
             />
           )}
           {activeTab === 'investigate' && <InvestigatePage onObservationSaved={bumpRefresh} />}
@@ -349,16 +432,18 @@ export function App() {
               refreshToken={refreshToken}
             />
           )}
-          {activeTab === 'models' && <ModelsSpeciesPage />}
           {activeTab === 'ghost' && <GhostPopulationPage />}
+          {activeTab === 'adaption' && <AdaptionPage />}
+          {activeTab === 'models' && <ModelsSpeciesPage />}
+          {activeTab === 'species' && <SpeciesExplorerPage />}
         </main>
 
         <footer className="border-t border-[#DCE2D8] bg-white px-4 py-4 sm:px-6 lg:px-8">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 text-[11px] text-[#516256]">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 text-[11px] text-[#64756C]">
             <span>
-              ECHOES Multimodal Biodiversity Discovery Platform &bull; Ooty Hacks 2026 &bull; Scientific Verification Only
+              ECHOES Multimodal Biodiversity Discovery Platform &bull; Team COGNEXA (OTY114) &bull; Ooty Hacks 2026
             </span>
-            <span className="font-mono">{API_BASE_URL}</span>
+            <span className="font-mono-code">{API_BASE_URL}</span>
           </div>
         </footer>
       </div>

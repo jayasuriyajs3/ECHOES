@@ -195,21 +195,64 @@ export const InvestigatePage: React.FC<Props> = ({ onObservationSaved }) => {
       })
     : null;
 
+  const hasMedia = Boolean(imageFile || audioFile);
+  const currentStep = loading ? 3 : result || quickStatelessResult ? 4 : hasMedia ? 2 : 1;
+  const statusTag = error
+    ? { lbl: 'Failed', cls: 'border-[#FCA5A5] bg-[#FEF2F2] text-[#991B1B]' }
+    : loading
+    ? { lbl: 'Processing', cls: 'border-[#FCD34D] bg-[#FFFBEB] text-[#92400E]' }
+    : result || quickStatelessResult
+    ? { lbl: 'Completed', cls: 'border-[#86EFAC] bg-[#E8F5EE] text-[#124734]' }
+    : { lbl: 'Ready', cls: 'border-[#B7DBC8] bg-[#E8F5EE] text-[#124734]' };
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-up">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-serif-display text-2xl font-semibold text-[#16241B] sm:text-3xl">
+          <h1 className="font-serif-display text-2xl font-semibold text-[#162D24] sm:text-3xl">
             Wildlife Observation Investigation
           </h1>
-          <p className="mt-1 text-sm text-[#516256]">
+          <p className="mt-1 text-sm text-[#64756C]">
             Upload field photographs and/or acoustic recordings for calibrated closed-set recognition, open-set novelty
             detection, and GBIF ecological plausibility verification.
           </p>
         </div>
-        <span className="rounded-full border border-[#B7DBC8] bg-[#E6F2EC] px-3 py-1 text-xs font-medium text-[#1B5E3F]">
-          {inferredMode}
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${statusTag.cls}`}>
+            {statusTag.lbl}
+          </span>
+          <span className="rounded-full border border-[#B7DBC8] bg-[#E8F5EE] px-3 py-1 text-xs font-medium text-[#124734]">
+            {inferredMode}
+          </span>
+        </div>
+      </div>
+
+      {/* 4-Step Scientific Investigation Tracker */}
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {[
+          [1, 'Step 1: Upload Evidence'],
+          [2, 'Step 2: Add Field Context'],
+          [3, 'Step 3: Run Investigation'],
+          [4, 'Step 4: Review Results'],
+        ].map(([idx, lbl]) => {
+          const num = Number(idx);
+          const active = currentStep === num;
+          const done = currentStep > num;
+          return (
+            <div
+              key={num}
+              className={`rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                active
+                  ? 'border-[#124734] bg-[#E8F5EE] text-[#124734]'
+                  : done
+                  ? 'border-[#B7DBC8] bg-white text-[#124734]'
+                  : 'border-[#DCE2D8] bg-white text-[#64756C]'
+              }`}
+            >
+              {lbl}
+            </div>
+          );
+        })}
       </div>
 
       {error && <ErrorBanner message={error} onDismiss={() => setError(null)} />}

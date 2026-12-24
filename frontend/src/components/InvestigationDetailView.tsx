@@ -269,12 +269,23 @@ export const InvestigationDetailView: React.FC<Props> = ({ result, allowPdfDownl
     .map((s) => s.trim())
     .filter(Boolean);
 
+  const verdictTopBar =
+    result.assessment === 'KNOWN'
+      ? 'border-t-4 border-t-[#16A36A]'
+      : result.assessment === 'AMBIGUOUS'
+      ? 'border-t-4 border-t-[#D97706]'
+      : result.assessment === 'POTENTIALLY_UNFAMILIAR'
+      ? 'border-t-4 border-t-[#7C3AED]'
+      : 'border-t-4 border-t-[#64748B]';
+  const confPctRing =
+    typeof result.confidence === 'number' ? Math.round(Math.max(0, Math.min(1, result.confidence)) * 100) : null;
+
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 animate-fade-up">
       {pdfError && <ErrorBanner message={pdfError} onDismiss={() => setPdfError(null)} />}
 
       {/* Verdict Hero Card */}
-      <div className="rounded-2xl border border-[#DCE2D8] bg-white p-5 shadow-xs">
+      <div className={`rounded-2xl border border-[#DCE2D8] bg-white p-5 shadow-xs ${verdictTopBar}`}>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0 space-y-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -292,7 +303,31 @@ export const InvestigationDetailView: React.FC<Props> = ({ result, allowPdfDownl
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-3">
+            {confPctRing !== null && !isOverallNoise && (
+              <div className="flex items-center gap-2 rounded-xl border border-[#E5EAE2] bg-[#F8FAF7] px-2.5 py-1.5" title="Calibrated Identification Confidence">
+                <svg viewBox="0 0 40 40" className="h-9 w-9 shrink-0">
+                  <circle cx="20" cy="20" r="16" fill="none" stroke="#E5EAE2" strokeWidth="4.5" />
+                  <circle
+                    cx="20"
+                    cy="20"
+                    r="16"
+                    fill="none"
+                    stroke={result.assessment === 'KNOWN' ? '#16A36A' : result.assessment === 'POTENTIALLY_UNFAMILIAR' ? '#7C3AED' : '#D97706'}
+                    strokeWidth="4.5"
+                    strokeDasharray={`${2 * Math.PI * 16 * (confPctRing / 100)} ${2 * Math.PI * 16}`}
+                    transform="rotate(-90 20 20)"
+                    strokeLinecap="round"
+                  />
+                  <text x="20" y="23" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#162D24">
+                    {confPctRing}%
+                  </text>
+                </svg>
+                <span className="text-[10px] font-semibold leading-tight text-[#64756C]">
+                  Calibrated<br />Score
+                </span>
+              </div>
+            )}
             {result.processing_time_ms !== undefined && (
               <div className="flex items-center gap-1.5 rounded-lg border border-[#DCE2D8] bg-[#F6F7F4] px-3 py-1.5 text-xs text-[#516256]">
                 <Clock className="h-3.5 w-3.5 text-[#1B5E3F]" />
@@ -340,6 +375,11 @@ export const InvestigationDetailView: React.FC<Props> = ({ result, allowPdfDownl
         {/* Ambiguous / Conflicting Multimodal Candidates Side-by-Side */}
         {result.assessment === 'AMBIGUOUS' && (outcome.visualCandidateText || outcome.acousticCandidateText) && (
           <div className="mt-4 space-y-2 rounded-xl border border-[#FCD34D] bg-[#FFFBEB] p-3.5 text-xs">
+            {outcome.visualCandidateText && outcome.acousticCandidateText && (
+              <p className="font-semibold text-[#92400E]">
+                The photograph and recording suggest different species.
+              </p>
+            )}
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {outcome.visualCandidateText && (
                 <div className="rounded-lg border border-[#FDE68A] bg-white px-3 py-2">

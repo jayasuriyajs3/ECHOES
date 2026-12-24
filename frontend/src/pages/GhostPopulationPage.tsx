@@ -71,6 +71,7 @@ const RegionalTrendChart: React.FC<{
   region: RegionKey;
   partition: PartitionKey;
 }> = ({ points, region, partition }) => {
+  const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   if (!points || points.length === 0) return null;
   const W = 560;
   const H = 225;
@@ -98,9 +99,10 @@ const RegionalTrendChart: React.FC<{
       .reverse()
       .map((p, revIdx) => `${toX(points.length - 1 - revIdx).toFixed(1)},${toY(p.ci95_low).toFixed(1)}`),
   ].join(' ');
+  const activePt = hoverIdx !== null ? points[hoverIdx] : null;
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-2 relative">
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full overflow-visible rounded-xl bg-[#FAFBF9] border border-[#EAEEE8]">
         {[0, 0.2, 0.4, 0.6].map((tick) => {
           const y = toY(tick);
@@ -113,33 +115,36 @@ const RegionalTrendChart: React.FC<{
             </g>
           );
         })}
-        {/* 95% Uncertainty Ribbon */}
         <polygon points={ciPoly} fill={REGION_META[region].color} fillOpacity="0.14" />
-
-        {/* Raw Detection Rate */}
         <path d={detPath} fill="none" stroke="#C89B3C" strokeWidth="2.4" strokeDasharray="5 4" />
-        {/* Model Estimated Occupancy */}
         <path d={estPath} fill="none" stroke={REGION_META[region].color} strokeWidth="2.8" />
-        {/* CAL Ground Truth */}
         {truthPath && <path d={truthPath} fill="none" stroke="#16241B" strokeWidth="2.0" />}
 
         {points.map((p, i) => {
           const x = toX(i);
+          const isHov = hoverIdx === i;
           return (
-            <g key={p.wave}>
-              <circle cx={x} cy={toY(p.raw_detection_rate)} r="4" fill="#C89B3C" stroke="#FFFFFF" strokeWidth="1.2" />
-              <circle cx={x} cy={toY(p.estimated_occupancy)} r="4.5" fill={REGION_META[region].color} stroke="#FFFFFF" strokeWidth="1.4" />
+            <g
+              key={p.wave}
+              onMouseEnter={() => setHoverIdx(i)}
+              onMouseLeave={() => setHoverIdx(null)}
+              className="cursor-pointer"
+            >
+              {isHov && <line x1={x} y1={padT} x2={x} y2={H - padB} stroke="#124734" strokeWidth="1" strokeDasharray="2 2" />}
+              <circle cx={x} cy={toY(p.raw_detection_rate)} r={isHov ? 5.5 : 4} fill="#C89B3C" stroke="#FFFFFF" strokeWidth="1.2" />
+              <circle cx={x} cy={toY(p.estimated_occupancy)} r={isHov ? 6 : 4.5} fill={REGION_META[region].color} stroke="#FFFFFF" strokeWidth="1.4" />
               {typeof p.true_occupancy === 'number' && (
                 <rect
-                  x={x - 3}
-                  y={toY(p.true_occupancy) - 3}
-                  width="6"
-                  height="6"
+                  x={x - 3.5}
+                  y={toY(p.true_occupancy) - 3.5}
+                  width="7"
+                  height="7"
                   fill="#16241B"
                   stroke="#FFFFFF"
                   strokeWidth="1"
                 />
               )}
+              <rect x={x - 28} y={padT} width="56" height={ph + 12} fill="transparent" />
               <text x={x} y={H - 12} textAnchor="middle" fontSize="10" fontWeight="600" fill="#334439">
                 {p.wave}
               </text>
@@ -147,6 +152,16 @@ const RegionalTrendChart: React.FC<{
           );
         })}
       </svg>
+
+      {activePt && (
+        <div className="rounded-xl border border-[#B7DBC8] bg-[#E8F5EE]/90 px-3 py-2 text-[11px] text-[#162D24] flex flex-wrap items-center gap-x-4 gap-y-1">
+          <strong>{region} &bull; {activePt.wave} ({partition}):</strong>
+          <span>Est. Occ: <strong className="font-mono-code">{(activePt.estimated_occupancy * 100).toFixed(1)}%</strong> [{(activePt.ci95_low * 100).toFixed(1)}–{(activePt.ci95_high * 100).toFixed(1)}%]</span>
+          <span>Raw Det: <strong className="font-mono-code">{(activePt.raw_detection_rate * 100).toFixed(1)}%</strong></span>
+          <span>Effort: <strong className="font-mono-code">{(activePt.effort_fraction * 100).toFixed(0)}%</strong></span>
+          <span>F2 Firmware: <strong className="font-mono-code">{(activePt.f2_fraction * 100).toFixed(0)}%</strong></span>
+        </div>
+      )}
 
       <div className="flex flex-wrap items-center gap-4 text-[11px] text-[#516256]">
         <span className="inline-flex items-center gap-1.5">
@@ -274,33 +289,46 @@ export const GhostPopulationPage: React.FC = () => {
     trends?.[selectedPartition]?.[selectedRegion] || [];
 
   return (
-    <div className="space-y-6">
-      {/* Header + Download CTA */}
-      <div className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-[#DCE2D8] bg-white p-6 shadow-xs">
-        <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#B7DBC8] bg-[#E6F2EC] px-3 py-1 text-[11px] font-semibold text-[#1B5E3F]">
-            <Sparkles className="h-3.5 w-3.5" />
-            {summaryData?.event_label || 'Ooty Hacks 2026 — Bonus Challenge'}
-          </div>
-          <h1 className="font-serif-display text-2xl font-semibold text-[#16241B] sm:text-3xl">
-            Ghost Population
-          </h1>
-          <p className="max-w-2xl text-sm text-[#516256]">
-            {summaryData?.subtitle ||
-              'Distinguishing real biodiversity decline from sensor failures and misleading detection patterns.'}
-          </p>
-        </div>
+    <div className="space-y-6 animate-fade-up">
+      {/* Header Banner + Misty Canopy Landscape + Download CTA */}
+      <div className="relative overflow-hidden rounded-3xl border border-[#124734]/25 bg-[#073B2C] p-6 text-white shadow-md sm:p-8">
+        <img
+          src="/images/ghost-canopy-hero.webp"
+          alt="Western Ghats forest canopy where long-term biodiversity monitoring reveals the Ghost Population"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-45"
+        />
+        <div className="absolute inset-0 bg-linear-to-r from-[#073B2C]/95 via-[#073B2C]/82 to-[#124734]/60" />
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => void handleDownloadPdf()}
-            disabled={pdfDownloading}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#1B5E3F] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#154A31] disabled:opacity-60"
-          >
-            <Download className="h-4 w-4" />
-            {pdfDownloading ? 'Generating A4 Report...' : 'Download Scientific PDF Report'}
-          </button>
+        <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
+          <div className="space-y-2 max-w-2xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#C99B45]/50 bg-white/10 px-3 py-1 text-[11px] font-semibold text-[#FDE68A] backdrop-blur-xs">
+              <Sparkles className="h-3.5 w-3.5 text-[#C99B45]" />
+              {summaryData?.event_label || 'Ooty Hacks 2026 — Bonus Challenge'}
+            </div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C99B45]">THE GHOST POPULATION</p>
+            <h1 className="font-serif-display text-2xl font-semibold text-white sm:text-3xl">
+              Ghost Population
+            </h1>
+            <p className="text-sm font-medium text-[#E8F5EE]">
+              Are species disappearing, or are we simply failing to detect them?
+            </p>
+            <p className="text-xs text-[#E8F5EE]/85">
+              {summaryData?.subtitle ||
+                'Distinguishing real biodiversity decline from sensor failures and misleading detection patterns.'}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => void handleDownloadPdf()}
+              disabled={pdfDownloading}
+              className="inline-flex items-center gap-2 rounded-xl bg-[#C99B45] px-4 py-2.5 text-xs font-semibold text-[#162D24] shadow-sm transition hover:bg-[#d6a953] disabled:opacity-60"
+            >
+              <Download className="h-4 w-4" />
+              {pdfDownloading ? 'Generating A4 Report...' : 'Download Scientific PDF Report'}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -494,6 +522,29 @@ export const GhostPopulationPage: React.FC = () => {
             </div>
           </div>
 
+          {sm && (
+            <div className="grid gap-3 sm:grid-cols-3 text-xs">
+              <div className="rounded-xl border border-[#B7DBC8] bg-[#E8F5EE] px-4 py-3">
+                <div className="text-[#124734]">Calibration Cross-Validation Accuracy</div>
+                <div className="font-mono-code mt-0.5 text-xl font-bold text-[#073B2C]">
+                  {(sm.cal_cv_accuracy * 100).toFixed(2)}%
+                </div>
+              </div>
+              <div className="rounded-xl border border-[#B7DBC8] bg-[#E8F5EE] px-4 py-3">
+                <div className="text-[#124734]">Discrimination Power (ROC-AUC)</div>
+                <div className="font-mono-code mt-0.5 text-xl font-bold text-[#073B2C]">
+                  {sm.roc_auc.toFixed(5)}
+                </div>
+              </div>
+              <div className="rounded-xl border border-[#FCD34D] bg-[#FFFBEB] px-4 py-3">
+                <div className="text-[#92400E]">Log Loss Reduction vs Logistic Baseline</div>
+                <div className="font-mono-code mt-0.5 text-xl font-bold text-[#92400E]">
+                  {modelComp.improvement_m3_vs_m1.log_loss_reduction_pct.toFixed(2)}%
+                </div>
+              </div>
+            </div>
+          )}
+
           <div className="grid gap-3 md:grid-cols-5">
             {modelComp.models.map((m) => {
               const isFinal = m.model_name.includes('FINAL');
@@ -672,31 +723,57 @@ export const GhostPopulationPage: React.FC = () => {
           </div>
 
           <div className="grid gap-4 md:grid-cols-4 text-xs">
-            <div className="rounded-xl border border-[#EAEEE8] bg-[#FAFBF9] p-3.5">
-              <div className="text-[#516256]">Budget Utilisation</div>
-              <div className="font-mono mt-1 text-lg font-bold text-[#1B5E3F]">
-                {auditPlan.budget_used} / {auditPlan.budget_total} units
-              </div>
-              <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#E5EAE2]">
-                <div
-                  className="h-full rounded-full bg-[#1B5E3F]"
-                  style={{ width: `${(auditPlan.budget_used / auditPlan.budget_total) * 100}%` }}
+            <div className="flex items-center gap-3.5 rounded-xl border border-[#EAEEE8] bg-[#FAFBF9] p-3.5">
+              <svg viewBox="0 0 64 64" className="h-14 w-14 shrink-0">
+                <circle cx="32" cy="32" r="26" fill="none" stroke="#E5EAE2" strokeWidth="7" />
+                <circle
+                  cx="32"
+                  cy="32"
+                  r="26"
+                  fill="none"
+                  stroke="#124734"
+                  strokeWidth="7"
+                  strokeDasharray={`${2 * Math.PI * 26 * (auditPlan.budget_used / Math.max(auditPlan.budget_total, 1))} ${2 * Math.PI * 26}`}
+                  transform="rotate(-90 32 32)"
+                  strokeLinecap="round"
                 />
+                <text x="32" y="35" textAnchor="middle" fontSize="11" fontWeight="700" fill="#162D24">
+                  {auditPlan.budget_used}/{auditPlan.budget_total}
+                </text>
+              </svg>
+              <div>
+                <div className="font-semibold text-[#162D24]">Resource Units</div>
+                <div className="text-[11px] text-[#64756C]">
+                  {auditPlan.selected_sites_count} sites &bull; 3 regions
+                </div>
+                <div className="text-[10px] font-semibold text-[#124734]">
+                  {auditPlan.budget_remaining} remaining
+                </div>
               </div>
-              <div className="mt-1 text-[10px] text-[#6B7B70]">Remaining: {auditPlan.budget_remaining} units</div>
             </div>
 
-            {(['CENTRAL', 'NORTH', 'SOUTH'] as RegionKey[]).map((r) => (
-              <div key={r} className="rounded-xl border border-[#EAEEE8] bg-[#FAFBF9] p-3.5">
-                <div className="font-semibold text-[#16241B]">{r} Allocation</div>
-                <div className="font-mono mt-1 text-lg font-bold" style={{ color: REGION_META[r].color }}>
-                  {auditPlan.region_counts[r]} sites
+            {(['CENTRAL', 'NORTH', 'SOUTH'] as RegionKey[]).map((r) => {
+              const costShare = (auditPlan.region_costs[r] / Math.max(auditPlan.budget_total, 1)) * 100;
+              return (
+                <div key={r} className="rounded-xl border border-[#EAEEE8] bg-[#FAFBF9] p-3.5">
+                  <div className="flex items-center justify-between font-semibold text-[#16241B]">
+                    <span>{r}</span>
+                    <span className="font-mono text-sm font-bold" style={{ color: REGION_META[r].color }}>
+                      {auditPlan.region_counts[r]} sites
+                    </span>
+                  </div>
+                  <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#E5EAE2]">
+                    <div
+                      className="h-full rounded-full"
+                      style={{ width: `${Math.max(8, costShare)}%`, backgroundColor: REGION_META[r].color }}
+                    />
+                  </div>
+                  <div className="mt-1.5 text-[11px] text-[#516256]">
+                    {auditPlan.region_costs[r]} units (&ge; {auditPlan.min_sites_per_region} min sites)
+                  </div>
                 </div>
-                <div className="mt-1 text-[11px] text-[#516256]">
-                  Cost: {auditPlan.region_costs[r]} units (&ge; {auditPlan.min_sites_per_region} required)
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           <div className="overflow-x-auto max-h-72 overflow-y-auto rounded-xl border border-[#EAEEE8]">
